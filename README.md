@@ -1,4 +1,4 @@
-# SSOTABOTS • R3
+# SSOTABOTS
 
 Three independently runnable robot simulators share a C++20 motion engine, a mobile console and optional ROS 2 transport. Each directory contains its own sources, configuration, controls, design files, test evidence and Git history bundle.
 
