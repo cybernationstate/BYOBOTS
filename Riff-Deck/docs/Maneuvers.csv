@@ -1,0 +1,14 @@
+id,caption,source or interpretation,fps,frames,seconds
+rise,Take off,PX4 · climb profile,20,40,2.0
+land,Land,ArduPilot · descent,20,360,18.0
+orbit,Orbit,MAVSDK · orbit geometry,20,160,8.0
+box,Square survey,QGroundControl · segments,20,240,12.0
+eight,Figure eight,AirSim · sinusoid,20,200,10.0
+yaw,Panorama,Betaflight · yaw input,20,100,5.0
+sweep,Gimbal sweep,OpenHD · FPV practice,20,100,5.0
+swerve,S-curve,EGO-Planner · spline,20,140,7.0
+spline,Quadratic pass,Fast-Planner · spline,20,140,7.0
+hover,Hover,Crazyflie · level hold,20,80,4.0
+crab,Lateral pass,ESP-Drone · translation,20,100,5.0
+roller,Gear cycle,Riff · deck,20,80,4.0
+mat-hover,Mat hover,Riff · prize exercise,20,24,1.2

@@ -1,0 +1,12 @@
+{
+  "card_gauge_LHT_mm": [
+    350,
+    160,
+    76
+  ],
+  "max_other_intrusion_mm3": 0.0,
+  "components": 100,
+  "checked_count": 100,
+  "clashes_mm3": [],
+  "checked": "OCCT hard parts and reserves only (styling excluded), static home. 0.01 mm3 threshold"
+}

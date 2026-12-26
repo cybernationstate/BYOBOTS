@@ -1,0 +1,15 @@
+ref,value,footprint,population
+J1,3V3 HOST,Radio:HDR_2mm_4,fit
+JP1,TX LINK,Radio:LINK_2mm,open shunt
+U1,Digi XBee 3 TH,Radio:Digi_TH_20,fit
+C1,100n X7R,Radio:0805,fit
+C2,1u X7R,Radio:0805,fit
+J2,50R IF IN,Radio:IF_254,fit
+R1,61R9 1%,Radio:0805,fit
+J3,50R IF OUT,Radio:IF_254,fit
+R2,61R9 1%,Radio:0805,fit
+R3,249R 1%,Radio:0805,fit
+H1,M3,Radio:NPTH,fit
+H2,M3,Radio:NPTH,fit
+H3,M3,Radio:NPTH,fit
+H4,M3,Radio:NPTH,fit

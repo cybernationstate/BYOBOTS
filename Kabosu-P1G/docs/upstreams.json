@@ -1,0 +1,274 @@
+[
+  {
+    "id": 0,
+    "name": "bilawalsidhu/gods-eye-view",
+    "url": "https://github.com/bilawalsidhu/gods-eye-view",
+    "commit": "7a75f73ec010794d7ce458e7bc297a6c790b4c78",
+    "license": "NOASSERTION",
+    "interface": "src/data/localGeojsonCore.js"
+  },
+  {
+    "id": 1,
+    "name": "PX4/PX4-Autopilot",
+    "url": "https://github.com/PX4/PX4-Autopilot",
+    "commit": "8fe762a4514b410efb20b5c9d3b86a7601638aaf",
+    "license": "BSD-3-Clause",
+    "interface": "src/modules/mavlink/streams/GLOBAL_POSITION_INT.hpp"
+  },
+  {
+    "id": 2,
+    "name": "ArduPilot/ardupilot",
+    "url": "https://github.com/ArduPilot/ardupilot",
+    "commit": "1aa0c9c3eb2218dc61606f52722bd6d2da3a3f56",
+    "license": "GPL-3.0",
+    "interface": "libraries/GCS_MAVLink/GCS_Common.cpp"
+  },
+  {
+    "id": 3,
+    "name": "betaflight/betaflight",
+    "url": "https://github.com/betaflight/betaflight",
+    "commit": "165b25bc5305fd3246e810acb953cfdc0128ba52",
+    "license": "GPL-3.0",
+    "interface": "src/main/msp/msp_protocol.h"
+  },
+  {
+    "id": 4,
+    "name": "iNavFlight/inav",
+    "url": "https://github.com/iNavFlight/inav",
+    "commit": "3b49f08b74a75b4e5cda30ce68b5b01cf98e917f",
+    "license": "GPL-3.0",
+    "interface": "src/main/msp/msp_protocol.h"
+  },
+  {
+    "id": 5,
+    "name": "bitcraze/crazyflie-firmware",
+    "url": "https://github.com/bitcraze/crazyflie-firmware",
+    "commit": "570b31b99b279892078309bc63ea3d5ecb11fd63",
+    "license": "GPL-3.0",
+    "interface": "src/modules/src/crtp_commander_rpyt.c"
+  },
+  {
+    "id": 6,
+    "name": "espressif/esp-drone",
+    "url": "https://github.com/espressif/esp-drone",
+    "commit": "9d5a4f85199ea056f40472b2248e10dcb6988b5c",
+    "license": "GPL-3.0",
+    "interface": "components/core/crazyflie/modules/src/crtp_commander_generic.c"
+  },
+  {
+    "id": 7,
+    "name": "ExpressLRS/ExpressLRS",
+    "url": "https://github.com/ExpressLRS/ExpressLRS",
+    "commit": "ae3e588bd24490777c651413b37b9572468883c5",
+    "license": "GPL-3.0",
+    "interface": "src/include/crsf_protocol.h"
+  },
+  {
+    "id": 8,
+    "name": "EdgeTX/edgetx",
+    "url": "https://github.com/EdgeTX/edgetx",
+    "commit": "55c034431b334bc6b0c01dff19f968f67d8b27d7",
+    "license": "GPL-2.0",
+    "interface": "radio/src/usb_joystick.cpp"
+  },
+  {
+    "id": 9,
+    "name": "OpenHD/OpenHD",
+    "url": "https://github.com/OpenHD/OpenHD",
+    "commit": "4aff219e862a489118f99f25b564128756b762fb",
+    "license": "GPL-3.0",
+    "interface": "OpenHD/ohd_common/inc/openhd_global_constants.hpp"
+  },
+  {
+    "id": 10,
+    "name": "mavlink/qgroundcontrol",
+    "url": "https://github.com/mavlink/qgroundcontrol",
+    "commit": "305ec97b00308fa95e942f2a3ae4d44981143603",
+    "license": "Apache-2.0",
+    "interface": "src/MissionManager/MissionItem.cc"
+  },
+  {
+    "id": 11,
+    "name": "mavlink/MAVSDK",
+    "url": "https://github.com/mavlink/MAVSDK",
+    "commit": "8e263d49e1626581214ef249c9313983a4eb8c11",
+    "license": "BSD-3-Clause",
+    "interface": "cpp/src/mavsdk/plugins/telemetry/include/plugins/telemetry/telemetry.hpp"
+  },
+  {
+    "id": 12,
+    "name": "learnsyslab/gym-pybullet-drones",
+    "url": "https://github.com/learnsyslab/gym-pybullet-drones",
+    "commit": "e83aacb76b28986a1794139e9d2a51ce8120b593",
+    "license": "MIT",
+    "interface": "gym_pybullet_drones/envs/BaseAviary.py"
+  },
+  {
+    "id": 13,
+    "name": "microsoft/AirSim",
+    "url": "https://github.com/microsoft/AirSim",
+    "commit": "1ca93f6f77e4e8a39b2b241c1fe2764da4d7dd41",
+    "license": "NOASSERTION",
+    "interface": "PythonClient/airsim/types.py"
+  },
+  {
+    "id": 14,
+    "name": "HKUST-Aerial-Robotics/Fast-Planner",
+    "url": "https://github.com/HKUST-Aerial-Robotics/Fast-Planner",
+    "commit": "41be219fe4ecc43bf0e0c2b42a523f8755ccc0bd",
+    "license": "GPL-3.0",
+    "interface": "fast_planner/plan_manage/msg/Bspline.msg"
+  },
+  {
+    "id": 15,
+    "name": "ZJU-FAST-Lab/ego-planner-swarm",
+    "url": "https://github.com/ZJU-FAST-Lab/ego-planner-swarm",
+    "commit": "92fe9f7227b2da819133eb8e0e8c7fc000f6ae20",
+    "license": "GPL-3.0",
+    "interface": "src/planner/traj_utils/msg/Bspline.msg"
+  },
+  {
+    "id": 16,
+    "name": "uzh-rpg/agilicious",
+    "url": "https://github.com/uzh-rpg/agilicious",
+    "commit": "50bba456156f6f438bea212c643b02e162442fa7",
+    "license": "verify",
+    "interface": "docs/integration/ros.rst"
+  },
+  {
+    "id": 17,
+    "name": "neo4j/neo4j",
+    "url": "https://github.com/neo4j/neo4j",
+    "commit": "60ecacb5367523cd13217e86342047e25c557632",
+    "license": "GPL-3.0",
+    "interface": "README.asciidoc"
+  },
+  {
+    "id": 18,
+    "name": "commaai/openpilot",
+    "url": "https://github.com/commaai/openpilot",
+    "commit": "8acf04083f23506c550aec6d19a8725c7c90a737",
+    "license": "MIT",
+    "interface": "openpilot/cereal/log.capnp"
+  },
+  {
+    "id": 19,
+    "name": "commaai/opendbc",
+    "url": "https://github.com/commaai/opendbc",
+    "commit": "96c175e1b98305ff1e1bacf46004bcfe79306086",
+    "license": "MIT",
+    "interface": "opendbc/can/parser.py"
+  },
+  {
+    "id": 20,
+    "name": "autowarefoundation/autoware",
+    "url": "https://github.com/autowarefoundation/autoware",
+    "commit": "930efdb886b7d9b4a055b0e390503b065ae08787",
+    "license": "Apache-2.0",
+    "interface": "repositories/autoware.repos"
+  },
+  {
+    "id": 21,
+    "name": "ApolloAuto/apollo",
+    "url": "https://github.com/ApolloAuto/apollo",
+    "commit": "706a47a971c1a8d6f671fe86c0bb58c4a35d014e",
+    "license": "Apache-2.0",
+    "interface": "modules/common_msgs/perception_msgs/perception_obstacle.proto"
+  },
+  {
+    "id": 22,
+    "name": "carla-simulator/carla",
+    "url": "https://github.com/carla-simulator/carla",
+    "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+    "license": "MIT",
+    "interface": "PythonAPI/examples/manual_control.py"
+  },
+  {
+    "id": 23,
+    "name": "waymo-research/waymax",
+    "url": "https://github.com/waymo-research/waymax",
+    "commit": "a64dfec9be8576b60d9cecc94f406d9812d4a7d0",
+    "license": "NOASSERTION",
+    "interface": "waymax/datatypes/object_state.py"
+  },
+  {
+    "id": 24,
+    "name": "NVlabs/alpamayo",
+    "url": "https://github.com/NVlabs/alpamayo",
+    "commit": "11a0e01c13a5622377c45ee37d653351453ec43b",
+    "license": "Apache-2.0",
+    "interface": "src/alpamayo_r1/test_inference.py"
+  },
+  {
+    "id": 25,
+    "name": "OpenDriveLab/UniAD",
+    "url": "https://github.com/OpenDriveLab/UniAD",
+    "commit": "609ee083ea51c3521c323f1279dfc4cee0e60467",
+    "license": "Apache-2.0",
+    "interface": "projects/mmdet3d_plugin/uniad/detectors/uniad_e2e.py"
+  },
+  {
+    "id": 26,
+    "name": "ultralytics/ultralytics",
+    "url": "https://github.com/ultralytics/ultralytics",
+    "commit": "e9f47bdc4bd272ecc0c7c32dcf3a4bb120d40649",
+    "license": "AGPL-3.0",
+    "interface": "ultralytics/engine/results.py"
+  },
+  {
+    "id": 27,
+    "name": "hku-mars/FAST_LIO",
+    "url": "https://github.com/hku-mars/FAST_LIO",
+    "commit": "7cc4175de6f8ba2edf34bab02a42195b141027e9",
+    "license": "GPL-2.0",
+    "interface": "src/laserMapping.cpp"
+  },
+  {
+    "id": 28,
+    "name": "AtsushiSakai/PythonRobotics",
+    "url": "https://github.com/AtsushiSakai/PythonRobotics",
+    "commit": "ef64608ceb0012f2a0b3d532fddc80243e807cfa",
+    "license": "NOASSERTION",
+    "interface": "PathPlanning/AStar/a_star.py"
+  },
+  {
+    "id": 29,
+    "name": "ros-navigation/navigation2",
+    "url": "https://github.com/ros-navigation/navigation2",
+    "commit": "b0008676498551f7c02bc8c195349b437e5a0323",
+    "license": "NOASSERTION",
+    "interface": "nav2_simple_commander/nav2_simple_commander/robot_navigator.py"
+  },
+  {
+    "id": 30,
+    "name": "autorope/donkeycar",
+    "url": "https://github.com/autorope/donkeycar",
+    "commit": "8d04d564c138473d6cdde5045276e7ada0781dcd",
+    "license": "MIT",
+    "interface": "donkeycar/parts/tub_v2.py"
+  },
+  {
+    "id": 31,
+    "name": "f1tenth/f1tenth_gym",
+    "url": "https://github.com/f1tenth/f1tenth_gym",
+    "commit": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+    "license": "MIT",
+    "interface": "gym/f110_gym/envs/f110_env.py"
+  },
+  {
+    "id": 32,
+    "name": "nasa-jpl/open-source-rover",
+    "url": "https://github.com/nasa-jpl/open-source-rover",
+    "commit": "725d5b7e10a92ba8dc64480ce287313c68fa150f",
+    "license": "Apache-2.0",
+    "interface": "README.md"
+  },
+  {
+    "id": 33,
+    "name": "linorobot/linorobot2",
+    "url": "https://github.com/linorobot/linorobot2",
+    "commit": "e781faab1f15f6178dc32352419db12170d69c3a",
+    "license": "Apache-2.0",
+    "interface": "linorobot2_base/config/ekf.yaml"
+  }
+]

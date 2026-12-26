@@ -1,0 +1,13 @@
+{
+  "assembly": "Kabosu_P1G_R3.step",
+  "solids": 251,
+  "parts": 251,
+  "xyz_mm": [
+    711.0,
+    870.05,
+    952.1
+  ],
+  "valid": true,
+  "intersections": [],
+  "scope": "OCCT hard parts and reserves only (styling excluded), static home. 0.01 mm3 threshold"
+}

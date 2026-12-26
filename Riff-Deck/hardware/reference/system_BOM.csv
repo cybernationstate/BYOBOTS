@@ -1,0 +1,36 @@
+Reference,Quantity,Unit,Description,Selection or requirement,Disposition,Planning_USD_per_unit,Note
+U3,1,ea,Raspberry Pi 5,16 GB target,Candidate,140,Peak memory measurement required
+SD1,1,ea,Storage,128 GB high endurance microSD,Candidate,19,Local OS and signed content
+HS1,1,ea,Compute cooling,Pi 5 active cooler,Candidate,8,Prove airflow and accessible surface temperatures
+U4,1,ea,Camera,Camera Module 3 standard plus Pi 5 FFC and opaque shutter,Candidate,32,Head mount and lens pocket require fit check
+U5,1,ea,Interactive LCD,Raspberry Pi Touch Display 2 5 inch rotated 90 degrees,Candidate,45,Confirm stack and keepers against display sample
+U6,1,ea,Hub,Self-powered 4-port USB 2 hub with upstream isolation of VBUS,Select,20,No host backfeed
+U7,1,ea,Microphone,USB stereo array with physical disconnect,Select,30,No continuous recording
+U8,1,ea,Audio output,USB class compliant DAC plus limited gain mono class D,Select,18,Match load and test sound pressure
+LS1,1,ea,Speaker,Enclosed 4 ohm 3 W nominal candidate,Select,7,Match amplifier rating
+J4,1,ea,Service extension,USB-A data panel assembly with captive cover,Select,7,Check T4 cutout
+U9,1,ea,Arduino Nano 33 IoT,ABX00027 3.3 V,Candidate,30,Use USB CDC
+U10,1,ea,iCEBreaker,iCE40UP5K SG48 12 MHz board,Candidate,75,Check PMOD 1A mapping against board revision
+P1,1,assembly,Signal interposer,60 x 40 x 1.6 mm FR4 two copper layers 1 oz target,Review,12,Includes 16 resistor parts in Pip_BOM and two 1x09 headers
+P1-H,1,set,Low voltage jumpers,Two 9-way looms plus separate PMOD ground return,Select,9,Only 3.3 V
+PS1,1,ea,Bench supply,Pi 27 W USB-C supply,Candidate,15,Logic trial only
+PS2,1,ea,Aux bench supply,Matched supply for powered USB hub,Select,15,Check hub load and isolation
+BT1,1,assembly,Rechargeable power pack,Protected professionally integrated 24 V class 4 Ah sizing only,Hold,125,No procurement until enclosure and electrical review
+J3,1,ea,Charger,Pack manufacturer matched keyed charging system,Hold,50,Contract includes charge isolation
+U1,1,assembly,Charge interlock,Break before make hardware with separate sense and hard contacts,Hold,35,Select with pack integrator
+U2,1,assembly,Protected distribution,Branch protection plus 5 V 5 A PD and AUX5 and regulated motor supply,Hold,85,Requires surge and regeneration analysis
+S1,1,assembly,Stop and guards,Monitored positive opening power isolation system,Hold,75,Independent of FPGA and Pi
+S2,1,set,Reset and acknowledgement,Local dry contacts for reset healthy and manual clear,Hold,12,No network arming
+K1,1,assembly,Drive disconnect,Monitored manual reset disconnect with feedback,Hold,80,Rate against measured fault energy
+U11,1,assembly,Isolated drive I/O,USB to CAN with isolated step and PWM channels,Hold,75,Industrial module or separate isolated drives required
+U12,1,ea,Dual brushed bridge,Two current limited channels with watchdog feedback,Hold,75,Size after blocked rotor tests
+M1 M2,2,ea,775-class brushed drive,24 V geared with encoders and independent mechanical torque limitation,Hold,42,Motor length and gearbox mounting not released
+M3,1,ea,Precision stepper,NEMA 17 with low backlash 3 to 1 gearing and stops,Hold,36,Validate axis support and homing
+U13,1,ea,Bipolar driver,Current regulated step direction logic with enable,Hold,18,Match phase current
+M4 M5 M6 M7,4,ea,Brushless joint,QDD 24 V CAN integrated encoder and drive,Hold,235,Unitree or CubeMars class subject to torque and dimension selection
+CAN1,1,set,Bus and feedback,CAN twisted pair two end terminations plus encoder and limit harness,Hold,22,Final topology pending
+ME1,2,ea,Wheels,80 mm OD by 22 mm width nonmarking,Hold,14,224 mm track
+ME2,4,ea,Anti-tip supports,26 mm nominal rolling elements,Hold,7,Re-evaluate caster compliance and drive traction
+ME3,1,set,Case fasteners,12 front and 12 rear pilot screws plus standoffs and tamper-resistant retention,Select,24,Verify strip torque and pullout
+ME4,1,set,Mechanical adapters,Bearings couplers joint plates guards flexure attachments strain relief,Hold,95,Design pending selected motors
+ME5,1,lot,Shell and hands,35 made parts per mechanical/parts.csv including A5 slotted hands,Review,70,Planning allowance for materials only

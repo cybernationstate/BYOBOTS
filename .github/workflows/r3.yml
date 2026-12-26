@@ -1,0 +1,30 @@
+name: Verify the three releases
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore local packages and verify SHA-256 manifests
+        run: python3 restore.py
+      - name: Build all C++ hosts and test control and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          for product in Pip Kabosu-P1G Riff-Deck; do
+            cmake -S "$product" -B "build/$product" -DCMAKE_BUILD_TYPE=Release
+            cmake --build "build/$product" --parallel 2
+            ctest --test-dir "build/$product" --output-on-failure
+            "./build/$product/sota" --root "$product" --replay
+            python3 "$product/tests/menu.py"
+            python3 "$product/tests/weights_test.py"
+            python3 "$product/scripts/banks.py" --check
+          done

@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Pip")(type "KiCad")(uri "${KIPRJMOD}/Pip.pretty")(options "")(descr "P1 custom footprints")))

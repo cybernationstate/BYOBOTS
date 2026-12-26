@@ -1,0 +1,1510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/843f132d458b/SOTABOTS-P1/hardware/Harness.kicad_sch</source>
+    <date>2026-12-25T17:14:29</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>P1   /   Module harness</title>
+        <company>SOTABOTS   /   ENGINEERING SAMPLE</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Harness.kicad_sch</source>
+        <comment number="1" value="BENCH REVIEW ONLY  -  SWITCHED MOTOR POWER DISCONNECTED"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="BT1">
+      <value>Protected rechargeable pack</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_BT1" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>34a3d70f-757f-5635-a81e-9896ba11057c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>P1 field header</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_J1" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e76f84db-cc7a-5856-a9e8-caaa47fcb9ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>P1 guard header</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_J2" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77f33830-07f7-51b0-b297-88cf7bdbb4ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>Matched external charger</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_J3" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2eede40-591b-5a13-a3e8-85cc36558eb6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>Captive USB service port</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_J4" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72278df4-3cab-5280-a68e-0bc073e8e9f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K1">
+      <value>Manual restart disconnect</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_K1" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13cb707e-32dd-56c1-a64c-6ad87e92a369</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LS1">
+      <value>Enclosed speaker</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_LS1" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>479f7ba0-2daa-5d4f-b1d6-716d82904417</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M1">
+      <value>775 geared left</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_M1" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b9cf30a6-e66e-54bf-b1b9-c248440a1b48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M2">
+      <value>775 geared right</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_M2" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>293622f2-4f4e-588b-90f3-48bbb44c52b7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M3">
+      <value>NEMA 17 geared neck</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_M3" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0b73e019-2a4f-5b3c-aaa8-a8adb4dd7d3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M4">
+      <value>QDD shoulder L</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_M4" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>838eaaf6-fe69-5805-9c09-0ba1f085c7ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M5">
+      <value>QDD shoulder R</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_M5" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3215a5f0-99b5-5eb1-8774-86f3e47fa876</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M6">
+      <value>QDD leg L</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_M6" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>697678e1-a374-5980-af25-d9b42e29c405</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M7">
+      <value>QDD leg R</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_M7" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>581bc4a6-ee54-55aa-ad63-c523fb877818</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S1">
+      <value>Latching stop and guards</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_S1" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ce3fc15-26d1-5c8f-b7fc-63ecb368128b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S2">
+      <value>Local keys and reset</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_S2" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>caae1b04-0bd2-5061-908f-a17f50cfcab4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>Charge / run interlock</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U1" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a578c3c8-b65a-5c05-9fa7-8d9c11ec8cce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>Protected power distribution</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U2" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>23d2170b-b683-5703-b743-590ae2e1a47a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>Raspberry Pi 5</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U3" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e91eece-ace9-5f8d-9554-4939d38db52e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>Camera + opaque shutter</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U4" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8cbb648-8b2c-51ad-b6f7-256ad611fe36</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>5 in Touch Display 2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U5" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>675a2a76-1661-58cf-a765-20636d8e28b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>Self-powered audio hub</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U6" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b49aade1-6e0d-5b66-849f-2a7ddaa1a4e0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>Mic array + hard mute</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U7" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79966da0-8cea-52d2-a1fb-798a449e5f3b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U8">
+      <value>USB class D audio module</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U8" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d442c0c5-b478-541e-b600-35dfadc9ace9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U9">
+      <value>Nano 33 IoT</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U9" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7c32b4f1-5bd6-507d-8984-85e2d720582c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U10">
+      <value>iCEBreaker UP5K</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U10" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1b29f55-c05a-55ec-86a6-d8e5f2d966b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U11">
+      <value>Isolated motion I/O option</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U11" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>09ad5c21-dd40-5997-aeef-1f490f6c2c2f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U12">
+      <value>Dual current-limited bridge</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U12" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc83ab63-841d-573e-a68f-bc389ef93709</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U13">
+      <value>Bipolar stepper driver</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Harness" part="Module_U13" description=""/>
+      <property name="Sheetname" value="Harness"/>
+      <property name="Sheetfile" value="Harness.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5d53787-da86-586d-b3a3-6eaea53fc26b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Harness" part="Module_BT1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_BT1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT+" type="passive"/>
+        <pin num="2" name="OUT-" type="passive"/>
+        <pin num="3" name="CHG+" type="passive"/>
+        <pin num="4" name="CHG-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_J1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_J1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="P1" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+        <pin num="3" name="P3" type="passive"/>
+        <pin num="4" name="P4" type="passive"/>
+        <pin num="5" name="P5" type="passive"/>
+        <pin num="6" name="P6" type="passive"/>
+        <pin num="7" name="P7" type="passive"/>
+        <pin num="8" name="P8" type="passive"/>
+        <pin num="9" name="P9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_J2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_J2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="P1" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+        <pin num="3" name="P3" type="passive"/>
+        <pin num="4" name="P4" type="passive"/>
+        <pin num="5" name="P5" type="passive"/>
+        <pin num="6" name="P6" type="passive"/>
+        <pin num="7" name="P7" type="passive"/>
+        <pin num="8" name="P8" type="passive"/>
+        <pin num="9" name="P9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_J3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_J3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DC+" type="passive"/>
+        <pin num="2" name="DC-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_J4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_J4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB-A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_K1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_K1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Hard_in" type="passive"/>
+        <pin num="2" name="Coil_RTN" type="passive"/>
+        <pin num="3" name="Feed" type="passive"/>
+        <pin num="4" name="Isolated" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_LS1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_LS1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_M1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_M1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_M2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_M2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_M3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_M3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A+" type="passive"/>
+        <pin num="2" name="A-" type="passive"/>
+        <pin num="3" name="B+" type="passive"/>
+        <pin num="4" name="B-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_M4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_M4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="0V" type="passive"/>
+        <pin num="3" name="H" type="passive"/>
+        <pin num="4" name="L" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_M5">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_M5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="0V" type="passive"/>
+        <pin num="3" name="H" type="passive"/>
+        <pin num="4" name="L" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_M6">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_M6</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="0V" type="passive"/>
+        <pin num="3" name="H" type="passive"/>
+        <pin num="4" name="L" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_M7">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_M7</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="0V" type="passive"/>
+        <pin num="3" name="H" type="passive"/>
+        <pin num="4" name="L" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_S1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_S1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Hard_in" type="passive"/>
+        <pin num="2" name="Hard_NC" type="passive"/>
+        <pin num="3" name="Aux_in" type="passive"/>
+        <pin num="4" name="Aux_NC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_S2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_S2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Input" type="passive"/>
+        <pin num="2" name="Reset_NC" type="passive"/>
+        <pin num="3" name="Acknowledge_NO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CH+" type="passive"/>
+        <pin num="2" name="CH-" type="passive"/>
+        <pin num="3" name="PACK+" type="passive"/>
+        <pin num="4" name="PACK-" type="passive"/>
+        <pin num="5" name="IN+" type="passive"/>
+        <pin num="6" name="IN-" type="passive"/>
+        <pin num="7" name="Fused+" type="passive"/>
+        <pin num="8" name="Return" type="passive"/>
+        <pin num="9" name="Aux_in" type="passive"/>
+        <pin num="10" name="Aux_NC" type="passive"/>
+        <pin num="11" name="Hard_in" type="passive"/>
+        <pin num="12" name="Hard_NC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U10">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U10</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB" type="passive"/>
+        <pin num="2" name="P1A.1" type="passive"/>
+        <pin num="3" name="P1A.2" type="passive"/>
+        <pin num="4" name="P1A.3" type="passive"/>
+        <pin num="5" name="P1A.4" type="passive"/>
+        <pin num="6" name="P1A.7" type="passive"/>
+        <pin num="7" name="P1A.8" type="passive"/>
+        <pin num="8" name="P1A.9" type="passive"/>
+        <pin num="9" name="P1A.10" type="passive"/>
+        <pin num="10" name="P1A.5" type="passive"/>
+        <pin num="11" name="P1A.11" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U11">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U11</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB" type="passive"/>
+        <pin num="2" name="V+" type="passive"/>
+        <pin num="3" name="0V" type="passive"/>
+        <pin num="4" name="CANH" type="passive"/>
+        <pin num="5" name="CANL" type="passive"/>
+        <pin num="6" name="Step" type="passive"/>
+        <pin num="7" name="Dir" type="passive"/>
+        <pin num="8" name="PWM_L" type="passive"/>
+        <pin num="9" name="DIR_L" type="passive"/>
+        <pin num="10" name="PWM_R" type="passive"/>
+        <pin num="11" name="DIR_R" type="passive"/>
+        <pin num="12" name="EN" type="passive"/>
+        <pin num="13" name="COM" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U12">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U12</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="0V" type="passive"/>
+        <pin num="3" name="Enable" type="passive"/>
+        <pin num="4" name="PWM1" type="passive"/>
+        <pin num="5" name="DIR1" type="passive"/>
+        <pin num="6" name="PWM2" type="passive"/>
+        <pin num="7" name="DIR2" type="passive"/>
+        <pin num="8" name="A+" type="passive"/>
+        <pin num="9" name="A-" type="passive"/>
+        <pin num="10" name="B+" type="passive"/>
+        <pin num="11" name="B-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U13">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U13</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="0V" type="passive"/>
+        <pin num="3" name="Enable" type="passive"/>
+        <pin num="4" name="Step" type="passive"/>
+        <pin num="5" name="Dir" type="passive"/>
+        <pin num="6" name="A+" type="passive"/>
+        <pin num="7" name="A-" type="passive"/>
+        <pin num="8" name="B+" type="passive"/>
+        <pin num="9" name="B-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN+" type="passive"/>
+        <pin num="2" name="IN-" type="passive"/>
+        <pin num="3" name="PD5V" type="passive"/>
+        <pin num="4" name="AUX5V" type="passive"/>
+        <pin num="5" name="GND" type="passive"/>
+        <pin num="6" name="DC24" type="passive"/>
+        <pin num="7" name="0V" type="passive"/>
+        <pin num="8" name="Safety+" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB-C" type="passive"/>
+        <pin num="2" name="CAM0" type="passive"/>
+        <pin num="3" name="DSI1" type="passive"/>
+        <pin num="4" name="J8.2" type="passive"/>
+        <pin num="5" name="J8.6" type="passive"/>
+        <pin num="6" name="USB2a" type="passive"/>
+        <pin num="7" name="USB2b" type="passive"/>
+        <pin num="8" name="USB3a" type="passive"/>
+        <pin num="9" name="USB3b" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CSI" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U5">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DSI" type="passive"/>
+        <pin num="2" name="5V" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U6">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U6</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Upstream" type="passive"/>
+        <pin num="2" name="5V" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="DAC" type="passive"/>
+        <pin num="5" name="Microphone" type="passive"/>
+        <pin num="6" name="FPGA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U7">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U7</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U8">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB" type="passive"/>
+        <pin num="2" name="L+" type="passive"/>
+        <pin num="3" name="L-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Harness" part="Module_U9">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Module_U9</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB" type="passive"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="D2" type="passive"/>
+        <pin num="5" name="D3" type="passive"/>
+        <pin num="6" name="D4" type="passive"/>
+        <pin num="7" name="D5" type="passive"/>
+        <pin num="8" name="D6" type="passive"/>
+        <pin num="9" name="D7" type="passive"/>
+        <pin num="10" name="D8" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Harness">
+      <uri>${KIPRJMOD}/Harness.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ARD_CDC" class="Default">
+      <node ref="U3" pin="6" pinfunction="USB2a_6" pintype="passive"/>
+      <node ref="U9" pin="1" pinfunction="USB_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/AUDIO_UP" class="Default">
+      <node ref="U3" pin="7" pinfunction="USB2b_7" pintype="passive"/>
+      <node ref="U6" pin="1" pinfunction="Upstream_1" pintype="passive"/>
+    </net>
+    <net code="3" name="/AUX5" class="Default">
+      <node ref="U11" pin="2" pinfunction="V+_2" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="AUX5V_4" pintype="passive"/>
+      <node ref="U6" pin="2" pinfunction="5V_2" pintype="passive"/>
+    </net>
+    <net code="4" name="/A_CLEAR" class="Default">
+      <node ref="J1" pin="6" pinfunction="P6_6" pintype="passive"/>
+      <node ref="S2" pin="3" pinfunction="Acknowledge_NO_3" pintype="passive"/>
+    </net>
+    <net code="5" name="/A_FAULT" class="Default">
+      <node ref="J1" pin="8" pinfunction="P8_8" pintype="passive"/>
+      <node ref="U9" pin="7" pinfunction="D5_7" pintype="passive"/>
+    </net>
+    <net code="6" name="/A_HEART" class="Default">
+      <node ref="J1" pin="4" pinfunction="P4_4" pintype="passive"/>
+      <node ref="U9" pin="4" pinfunction="D2_4" pintype="passive"/>
+    </net>
+    <net code="7" name="/A_LOOP_OK" class="Default">
+      <node ref="J1" pin="2" pinfunction="P2_2" pintype="passive"/>
+      <node ref="S1" pin="4" pinfunction="Aux_NC_4" pintype="passive"/>
+      <node ref="U9" pin="8" pinfunction="D6_8" pintype="passive"/>
+    </net>
+    <net code="8" name="/A_PERMIT" class="Default">
+      <node ref="J1" pin="7" pinfunction="P7_7" pintype="passive"/>
+      <node ref="U9" pin="6" pinfunction="D4_6" pintype="passive"/>
+    </net>
+    <net code="9" name="/A_REQUEST" class="Default">
+      <node ref="J1" pin="5" pinfunction="P5_5" pintype="passive"/>
+      <node ref="U9" pin="5" pinfunction="D3_5" pintype="passive"/>
+    </net>
+    <net code="10" name="/A_RESET_OK" class="Default">
+      <node ref="J1" pin="1" pinfunction="P1_1" pintype="passive"/>
+      <node ref="S2" pin="2" pinfunction="Reset_NC_2" pintype="passive"/>
+      <node ref="U9" pin="10" pinfunction="D8_10" pintype="passive"/>
+    </net>
+    <net code="11" name="/A_UNDOCKED" class="Default">
+      <node ref="J1" pin="3" pinfunction="P3_3" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="Aux_NC_10" pintype="passive"/>
+      <node ref="U9" pin="9" pinfunction="D7_9" pintype="passive"/>
+    </net>
+    <net code="12" name="/BAT_N" class="Default">
+      <node ref="BT1" pin="2" pinfunction="OUT-_2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="IN-_6" pintype="passive"/>
+    </net>
+    <net code="13" name="/BAT_P" class="Default">
+      <node ref="BT1" pin="1" pinfunction="OUT+_1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="IN+_5" pintype="passive"/>
+    </net>
+    <net code="14" name="/B_CLEAR" class="Default">
+      <node ref="J2" pin="6" pinfunction="P6_6" pintype="passive"/>
+      <node ref="U10" pin="7" pinfunction="P1A.8_7" pintype="passive"/>
+    </net>
+    <net code="15" name="/B_FAULT" class="Default">
+      <node ref="J2" pin="8" pinfunction="P8_8" pintype="passive"/>
+      <node ref="U10" pin="9" pinfunction="P1A.10_9" pintype="passive"/>
+    </net>
+    <net code="16" name="/B_HEART" class="Default">
+      <node ref="J2" pin="4" pinfunction="P4_4" pintype="passive"/>
+      <node ref="U10" pin="5" pinfunction="P1A.4_5" pintype="passive"/>
+    </net>
+    <net code="17" name="/B_LOOP_OK" class="Default">
+      <node ref="J2" pin="2" pinfunction="P2_2" pintype="passive"/>
+      <node ref="U10" pin="3" pinfunction="P1A.2_3" pintype="passive"/>
+    </net>
+    <net code="18" name="/B_PERMIT" class="Default">
+      <node ref="J2" pin="7" pinfunction="P7_7" pintype="passive"/>
+      <node ref="U10" pin="8" pinfunction="P1A.9_8" pintype="passive"/>
+    </net>
+    <net code="19" name="/B_REQUEST" class="Default">
+      <node ref="J2" pin="5" pinfunction="P5_5" pintype="passive"/>
+      <node ref="U10" pin="6" pinfunction="P1A.7_6" pintype="passive"/>
+    </net>
+    <net code="20" name="/B_RESET_OK" class="Default">
+      <node ref="J2" pin="1" pinfunction="P1_1" pintype="passive"/>
+      <node ref="U10" pin="2" pinfunction="P1A.1_2" pintype="passive"/>
+    </net>
+    <net code="21" name="/B_UNDOCKED" class="Default">
+      <node ref="J2" pin="3" pinfunction="P3_3" pintype="passive"/>
+      <node ref="U10" pin="4" pinfunction="P1A.3_4" pintype="passive"/>
+    </net>
+    <net code="22" name="/CAM_FFC" class="Default">
+      <node ref="U3" pin="2" pinfunction="CAM0_2" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="CSI_1" pintype="passive"/>
+    </net>
+    <net code="23" name="/CAN_H" class="Default">
+      <node ref="M4" pin="3" pinfunction="H_3" pintype="passive"/>
+      <node ref="M5" pin="3" pinfunction="H_3" pintype="passive"/>
+      <node ref="M6" pin="3" pinfunction="H_3" pintype="passive"/>
+      <node ref="M7" pin="3" pinfunction="H_3" pintype="passive"/>
+      <node ref="U11" pin="4" pinfunction="CANH_4" pintype="passive"/>
+    </net>
+    <net code="24" name="/CAN_L" class="Default">
+      <node ref="M4" pin="4" pinfunction="L_4" pintype="passive"/>
+      <node ref="M5" pin="4" pinfunction="L_4" pintype="passive"/>
+      <node ref="M6" pin="4" pinfunction="L_4" pintype="passive"/>
+      <node ref="M7" pin="4" pinfunction="L_4" pintype="passive"/>
+      <node ref="U11" pin="5" pinfunction="CANL_5" pintype="passive"/>
+    </net>
+    <net code="25" name="/CHG_N" class="Default">
+      <node ref="BT1" pin="4" pinfunction="CHG-_4" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="PACK-_4" pintype="passive"/>
+    </net>
+    <net code="26" name="/CHG_P" class="Default">
+      <node ref="BT1" pin="3" pinfunction="CHG+_3" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="PACK+_3" pintype="passive"/>
+    </net>
+    <net code="27" name="/COIL_DOCK" class="Default">
+      <node ref="K1" pin="1" pinfunction="Hard_in_1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="Hard_NC_12" pintype="passive"/>
+    </net>
+    <net code="28" name="/COIL_OK" class="Default">
+      <node ref="S1" pin="2" pinfunction="Hard_NC_2" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="Hard_in_11" pintype="passive"/>
+    </net>
+    <net code="29" name="/CTRL_USB" class="Default">
+      <node ref="U11" pin="1" pinfunction="USB_1" pintype="passive"/>
+      <node ref="U3" pin="9" pinfunction="USB3b_9" pintype="passive"/>
+    </net>
+    <net code="30" name="/DAC_USB" class="Default">
+      <node ref="U6" pin="4" pinfunction="DAC_4" pintype="passive"/>
+      <node ref="U8" pin="1" pinfunction="USB_1" pintype="passive"/>
+    </net>
+    <net code="31" name="/DIR" class="Default">
+      <node ref="U11" pin="7" pinfunction="Dir_7" pintype="passive"/>
+      <node ref="U13" pin="5" pinfunction="Dir_5" pintype="passive"/>
+    </net>
+    <net code="32" name="/DIR_L" class="Default">
+      <node ref="U11" pin="9" pinfunction="DIR_L_9" pintype="passive"/>
+      <node ref="U12" pin="5" pinfunction="DIR1_5" pintype="passive"/>
+    </net>
+    <net code="33" name="/DIR_R" class="Default">
+      <node ref="U11" pin="11" pinfunction="DIR_R_11" pintype="passive"/>
+      <node ref="U12" pin="7" pinfunction="DIR2_7" pintype="passive"/>
+    </net>
+    <net code="34" name="/DOCK_N" class="Default">
+      <node ref="J3" pin="2" pinfunction="DC-_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="CH-_2" pintype="passive"/>
+    </net>
+    <net code="35" name="/DOCK_P" class="Default">
+      <node ref="J3" pin="1" pinfunction="DC+_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="CH+_1" pintype="passive"/>
+    </net>
+    <net code="36" name="/DRIVE24" class="Default">
+      <node ref="K1" pin="4" pinfunction="Isolated_4" pintype="passive"/>
+      <node ref="M4" pin="1" pinfunction="VIN_1" pintype="passive"/>
+      <node ref="M5" pin="1" pinfunction="VIN_1" pintype="passive"/>
+      <node ref="M6" pin="1" pinfunction="VIN_1" pintype="passive"/>
+      <node ref="M7" pin="1" pinfunction="VIN_1" pintype="passive"/>
+      <node ref="U12" pin="1" pinfunction="VIN_1" pintype="passive"/>
+      <node ref="U13" pin="1" pinfunction="VIN_1" pintype="passive"/>
+    </net>
+    <net code="37" name="/DRV_EN" class="Default">
+      <node ref="U11" pin="12" pinfunction="EN_12" pintype="passive"/>
+      <node ref="U12" pin="3" pinfunction="Enable_3" pintype="passive"/>
+      <node ref="U13" pin="3" pinfunction="Enable_3" pintype="passive"/>
+    </net>
+    <net code="38" name="/GND" class="Default">
+      <node ref="J1" pin="9" pinfunction="P9_9" pintype="passive"/>
+      <node ref="J2" pin="9" pinfunction="P9_9" pintype="passive"/>
+      <node ref="U10" pin="10" pinfunction="P1A.5_10" pintype="passive"/>
+      <node ref="U10" pin="11" pinfunction="P1A.11_11" pintype="passive"/>
+      <node ref="U11" pin="3" pinfunction="0V_3" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="GND_5" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="J8.6_5" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="U9" pin="3" pinfunction="GND_3" pintype="passive"/>
+    </net>
+    <net code="39" name="/ICE_USB" class="Default">
+      <node ref="U10" pin="1" pinfunction="USB_1" pintype="passive"/>
+      <node ref="U6" pin="6" pinfunction="FPGA_6" pintype="passive"/>
+    </net>
+    <net code="40" name="/LCD5" class="Default">
+      <node ref="U3" pin="4" pinfunction="J8.2_4" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="5V_2" pintype="passive"/>
+    </net>
+    <net code="41" name="/LCD_FFC" class="Default">
+      <node ref="U3" pin="3" pinfunction="DSI1_3" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="DSI_1" pintype="passive"/>
+    </net>
+    <net code="42" name="/LOOP_SUP" class="Default">
+      <node ref="S1" pin="1" pinfunction="Hard_in_1" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="Safety+_8" pintype="passive"/>
+    </net>
+    <net code="43" name="/MIC_USB" class="Default">
+      <node ref="U6" pin="5" pinfunction="Microphone_5" pintype="passive"/>
+      <node ref="U7" pin="1" pinfunction="USB_1" pintype="passive"/>
+    </net>
+    <net code="44" name="/ML_N" class="Default">
+      <node ref="M1" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U12" pin="9" pinfunction="A-_9" pintype="passive"/>
+    </net>
+    <net code="45" name="/ML_P" class="Default">
+      <node ref="M1" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="U12" pin="8" pinfunction="A+_8" pintype="passive"/>
+    </net>
+    <net code="46" name="/MOT_FUSED" class="Default">
+      <node ref="K1" pin="3" pinfunction="Feed_3" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="DC24_6" pintype="passive"/>
+    </net>
+    <net code="47" name="/MOT_RTN" class="Default">
+      <node ref="K1" pin="2" pinfunction="Coil_RTN_2" pintype="passive"/>
+      <node ref="M4" pin="2" pinfunction="0V_2" pintype="passive"/>
+      <node ref="M5" pin="2" pinfunction="0V_2" pintype="passive"/>
+      <node ref="M6" pin="2" pinfunction="0V_2" pintype="passive"/>
+      <node ref="M7" pin="2" pinfunction="0V_2" pintype="passive"/>
+      <node ref="U11" pin="13" pinfunction="COM_13" pintype="passive"/>
+      <node ref="U12" pin="2" pinfunction="0V_2" pintype="passive"/>
+      <node ref="U13" pin="2" pinfunction="0V_2" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="0V_7" pintype="passive"/>
+    </net>
+    <net code="48" name="/MR_N" class="Default">
+      <node ref="M2" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U12" pin="11" pinfunction="B-_11" pintype="passive"/>
+    </net>
+    <net code="49" name="/MR_P" class="Default">
+      <node ref="M2" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="U12" pin="10" pinfunction="B+_10" pintype="passive"/>
+    </net>
+    <net code="50" name="/PI_USB_C" class="Default">
+      <node ref="U2" pin="3" pinfunction="PD5V_3" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="USB-C_1" pintype="passive"/>
+    </net>
+    <net code="51" name="/PWM_L" class="Default">
+      <node ref="U11" pin="8" pinfunction="PWM_L_8" pintype="passive"/>
+      <node ref="U12" pin="4" pinfunction="PWM1_4" pintype="passive"/>
+    </net>
+    <net code="52" name="/PWM_R" class="Default">
+      <node ref="U11" pin="10" pinfunction="PWM_R_10" pintype="passive"/>
+      <node ref="U12" pin="6" pinfunction="PWM2_6" pintype="passive"/>
+    </net>
+    <net code="53" name="/RUN_N" class="Default">
+      <node ref="U1" pin="8" pinfunction="Return_8" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="IN-_2" pintype="passive"/>
+    </net>
+    <net code="54" name="/RUN_P" class="Default">
+      <node ref="U1" pin="7" pinfunction="Fused+_7" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="IN+_1" pintype="passive"/>
+    </net>
+    <net code="55" name="/SP_N" class="Default">
+      <node ref="LS1" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U8" pin="3" pinfunction="L-_3" pintype="passive"/>
+    </net>
+    <net code="56" name="/SP_P" class="Default">
+      <node ref="LS1" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="U8" pin="2" pinfunction="L+_2" pintype="passive"/>
+    </net>
+    <net code="57" name="/STA_N" class="Default">
+      <node ref="M3" pin="2" pinfunction="A-_2" pintype="passive"/>
+      <node ref="U13" pin="7" pinfunction="A-_7" pintype="passive"/>
+    </net>
+    <net code="58" name="/STA_P" class="Default">
+      <node ref="M3" pin="1" pinfunction="A+_1" pintype="passive"/>
+      <node ref="U13" pin="6" pinfunction="A+_6" pintype="passive"/>
+    </net>
+    <net code="59" name="/STB_N" class="Default">
+      <node ref="M3" pin="4" pinfunction="B-_4" pintype="passive"/>
+      <node ref="U13" pin="9" pinfunction="B-_9" pintype="passive"/>
+    </net>
+    <net code="60" name="/STB_P" class="Default">
+      <node ref="M3" pin="3" pinfunction="B+_3" pintype="passive"/>
+      <node ref="U13" pin="8" pinfunction="B+_8" pintype="passive"/>
+    </net>
+    <net code="61" name="/STEP" class="Default">
+      <node ref="U11" pin="6" pinfunction="Step_6" pintype="passive"/>
+      <node ref="U13" pin="4" pinfunction="Step_4" pintype="passive"/>
+    </net>
+    <net code="62" name="/USB_SERVICE" class="Default">
+      <node ref="J4" pin="1" pinfunction="USB-A_1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="USB3a_8" pintype="passive"/>
+    </net>
+    <net code="63" name="/VREF" class="Default">
+      <node ref="S1" pin="3" pinfunction="Aux_in_3" pintype="passive"/>
+      <node ref="S2" pin="1" pinfunction="Input_1" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="Aux_in_9" pintype="passive"/>
+      <node ref="U9" pin="2" pinfunction="3V3_2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

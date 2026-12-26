@@ -1,0 +1,18 @@
+Item,Qty,Module or size,Interface,Procurement status
+U3,1,MSI RTX 3060 Gaming X Trio 12G 323 x 140 x 56 mm,PCIe x16 and 2 x 8 pin,fit reference
+U2,1,Shielded flexible x16 riser,host to card,route bend and bracket TBD
+U1,1,170 x 170 mm mini-ITX x86-64 with CPU and RAM,PCIe x16 plus Ethernet,select after thermal study
+U4,1,NVMe SSD,host M.2,capacity follows model collection
+PS1,1,750 W SFX envelope 125 x 100 x 63.5 mm,docked configuration only,select approved unit and cables
+F1-F2,2,92 x 92 x 25 mm variable speed fans,host PWM,ducting pressure noise and guards TBD
+U5,1,Raspberry Pi 5 on separate logic domain,local Ethernet,retain baseline
+U6-U7,1 each,P1 interposer and Arduino,diagnostics,retain interlock study
+DS1,1,5 inch display 143.5 x 91.5 x 16 mm,Pi display,orientation and mounts TBD
+RAD1,1 optional,Dedicated external DigiPi 2.0-1 node,SSH status and local browser,operator supplied
+RAD2,1 optional,RTL-SDR receiver and matched antenna,USB to RAD1,external to body
+G01,4,20 x 20 x 272 mm corner posts,M4 tap and cross drills,review machining
+G02-G04,6,4 mm cover and wall blanks,see DXF,provisional stock
+G05,4,14 x 12 x 344 mm rails,M4 taps,verify mount loads
+G06-G07,2,4 mm equipment trays,see DXF,vendor mounting holes pending
+LEG,12 candidate,3 axes per leg with absolute position feedback,unpowered,torque and control design outstanding
+PAD,4,Compliant replaceable pads,unpowered,material and tip tests outstanding

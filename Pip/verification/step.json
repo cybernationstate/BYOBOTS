@@ -1,0 +1,13 @@
+{
+  "assembly": "Pip.step",
+  "solids": 100,
+  "parts": 100,
+  "xyz_mm": [
+    564.0,
+    428.0,
+    786.0
+  ],
+  "valid": true,
+  "intersections": [],
+  "scope": "OCCT hard parts and reserves only (styling excluded), static home. 0.01 mm3 threshold"
+}

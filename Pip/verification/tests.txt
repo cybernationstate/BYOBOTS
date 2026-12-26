@@ -1,0 +1,54 @@
+    Start 1: motion_0
+1/8 Test #1: motion_0 .........................   Passed    0.10 sec
+    Start 2: motion_1
+2/8 Test #2: motion_1 .........................   Passed    0.07 sec
+    Start 3: motion_2
+3/8 Test #3: motion_2 .........................   Passed    0.08 sec
+    Start 4: motion_3
+4/8 Test #4: motion_3 .........................   Passed    0.03 sec
+    Start 5: replay
+5/8 Test #5: replay ...........................   Passed    0.14 sec
+    Start 6: fit
+6/8 Test #6: fit ..............................   Passed    0.21 sec
+    Start 7: all_models
+7/8 Test #7: all_models .......................   Passed    0.67 sec
+    Start 8: ros_topic_loop
+8/8 Test #8: ros_topic_loop ...................   Passed    2.29 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =   3.61 sec
+
+2.105 GB in selection
+
+weights.gguf  100.0%
+Range resume, SHA-256, existing-file protection and cache passed
+144 24693 Counter({'On-air': 21015, 'Unknown': 2071, 'Off-air': 1607}) Counter({'OPEN': 23208, 'CLOSED': 1018, 'PRIVATE': 352, '': 95, 'Open': 13, 'Private': 5, 'Closed': 2}) Counter({'Amateur': 23021, 'GMRS': 1672})
+0 menu 25 distinct trajectories 25 aliases []
+1 menu 63 distinct trajectories 61 aliases [{'bittle-balance', 'bittle-up'}, {'bittle-calib', 'bittle-zero'}]
+2 menu 13 distinct trajectories 13 aliases []
+3 menu 1 distinct trajectories 1 aliases []
+C++ IF bench passed • sideband symmetry, LO, pad, notch, CW, FM, blanker
+RX recall with readback, all memory boundaries, MCP draft, operator confirmation and PTY round trip passed
+Ground lock, wrong owner, invalid claim, AI denial, no clearance, valid airborne simulation, replay lock and reload lock passed
+127.0.0.1 - - [26/Dec/2026 08:29:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+OpenAI-style loopback fixture passed
+MCP initialize, tools/list and tools/call passed
+Authenticated TLS, two pilots, replay rejection, watchdog and HTTP MCP passed
+Feedback y=0.330466 mode=0
+
+The local ROS middleware reported getifaddrs permission warnings. The feedback test still passed.
+
+Pip file OK
+Kabosu-P1G file OK
+code image 2890
+claim cycle passed [0, 0, 0.6773597999999343, 0]
+Riff-Deck file OK
+code image 2898
+claim cycle passed [0, 0, 0.7048658988540002, 0]
+Riff-Deck host OK
+
+Preparing to run yowasp-yosys. This might take a while...
+Induction step proven: SUCCESS!
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 62.51 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 56.86 MHz (PASS at 12.00 MHz)

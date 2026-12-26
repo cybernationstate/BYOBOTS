@@ -1,0 +1,22 @@
+{
+  "closed_to_open_mm": 155,
+  "shutter_sweep_intrusions": [],
+  "gravity_exit_intrusions": [],
+  "fully_open_blockage_mm3": 0.0,
+  "cell_mm": [
+    140,
+    124,
+    82
+  ],
+  "rail_throat_mm": [
+    140,
+    118
+  ],
+  "packet_mm": [
+    104,
+    88,
+    36
+  ],
+  "min_side_clearance_mm": 15,
+  "simulation_packet_g": 50
+}

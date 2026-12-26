@@ -1,0 +1,142 @@
+#include "runtime.hpp"
+#include <httplib/httplib.h>
+#ifdef _WIN32
+#include <shellapi.h>
+#endif
+namespace sota {
+string token() {
+  std::random_device r;
+  string t;
+  for (int i = 0; i < 40; i++)
+    t += "0123456789abcdef"[r() & 15];
+  return t;
+}
+int serve(Hub &hub, const J &args) {
+  hub.radio.init(args);
+  string bind = args.value("bind", "127.0.0.1"), key = token();
+  bool tls = args.contains("cert") && args.contains("key");
+  int port = std::stoi(args.value("port", std::to_string(8830 + hub.bot.type)));
+  require(port > 1024 && port <= 65535);
+  require(tls || bind == "127.0.0.1", "LAN requires --cert and --key");
+  std::unique_ptr<httplib::Server> srv;
+#ifdef CPPHTTPLIB_OPENSSL_SUPPORT
+  if (tls)
+    srv = std::make_unique<httplib::SSLServer>(
+        args.at("cert").get<string>().c_str(),
+        args.at("key").get<string>().c_str());
+#else
+  require(!tls, "rebuild with OpenSSL support for LAN");
+#endif
+  if (!srv)
+    srv = std::make_unique<httplib::Server>();
+  auto &s = *srv;
+  require(s.is_valid(), "TLS setup");
+  s.new_task_queue = []() { return new httplib::ThreadPool(6); };
+  s.set_payload_max_length(524288);
+  s.set_read_timeout(3);
+  s.set_write_timeout(3);
+  auto page = raw(hub.root / "Console.html");
+  string base =
+      string(tls ? "https://" : "http://") + bind + ":" + std::to_string(port);
+  s.set_default_headers({{"Cache-Control", "no-store"},
+                         {"X-Frame-Options", "DENY"},
+                         {"Referrer-Policy", "no-referrer"},
+                         {"X-Content-Type-Options", "nosniff"}});
+  s.Get("/", [&](auto &, auto &res) {
+    res.set_content(page, "text/html; charset=utf-8");
+  });
+  auto post = [&](const httplib::Request &req, httplib::Response &res) {
+    auto origin = req.get_header_value("Origin");
+    if ((!origin.empty() && origin != base) ||
+        req.get_header_value("Authorization") != "Bearer " + key) {
+      res.status = 403;
+      return;
+    }
+    try {
+      string id = req.get_header_value("X-Pilot");
+      require(id.size() <= 100);
+      if (req.path == "/camera") {
+        require(args.contains("camera"), "no JPEG source");
+        auto f = fs::path(args.at("camera").get<string>());
+        require(fs::file_size(f) < 6000000 &&
+                    fs::file_time_type::clock::now() - fs::last_write_time(f) <
+                        std::chrono::seconds(2),
+                "camera stale");
+        string body = raw(f);
+        require(body.starts_with("\xff\xd8") && body.ends_with("\xff\xd9"));
+        res.set_content(body, "image/jpeg");
+        return;
+      }
+      auto j = J::parse(req.body);
+      J r;
+      if (req.path == "/mcp") {
+        r = mcp(hub, j, "mcp:" + id);
+        if (r.is_null()) {
+          res.status = 202;
+          return;
+        }
+      } else {
+        require(!id.empty() && j.contains("seq"));
+        r = hub.call(j, "web:" + id);
+      }
+      res.set_content(r.dump(), "application/json");
+    } catch (std::exception &e) {
+      res.status = 400;
+      res.set_content(J{{"error", e.what()}}.dump(), "application/json");
+    }
+  };
+  s.Post("/control", post);
+  s.Post("/mcp", post);
+  s.Post("/camera", post);
+  require(s.bind_to_port(bind, port), "cannot bind address and port");
+  std::cout << "SOTABOTS | bench simulator\n"
+            << base << "/#" << key << "\nPair key " << key << std::endl;
+#ifdef _WIN32
+  if (!args.contains("no-open") && bind == "127.0.0.1")
+    ShellExecuteA(nullptr, "open", (base + "/#" + key).c_str(), nullptr,
+                  nullptr, SW_SHOWNORMAL);
+#endif
+  return s.listen_after_bind() ? 0 : 1;
+}
+J ask(const J &a) {
+  auto get = [](string k) {
+    auto v = std::getenv(k.c_str());
+    return string(v ? v : "");
+  };
+  string url = get("SOTA_API_ORIGIN"), model = get("SOTA_API_MODEL"),
+         secret = get("SOTA_API_KEY");
+  if (url.empty())
+    url = "http://127.0.0.1:8080";
+  if (model.empty())
+    model = "local";
+  require(url.starts_with("http://127.0.0.1:") || url.starts_with("https://"),
+          "use https or loopback");
+  require(url.find('/', 8) == string::npos && url.find('@') == string::npos &&
+          url.find('?') == string::npos && url.find('#') == string::npos &&
+          url.find_first_of("\r\n ") == string::npos);
+  if (url.starts_with("http://")) {
+    auto port = url.substr(17);
+    require(!port.empty() &&
+            port.find_first_not_of("0123456789") == string::npos);
+  }
+  httplib::Client c(url);
+  c.set_connection_timeout(5);
+  c.set_read_timeout(90);
+  c.set_follow_location(false);
+#ifdef CPPHTTPLIB_OPENSSL_SUPPORT
+  c.enable_server_certificate_verification(true);
+#endif
+  if (!secret.empty())
+    c.set_bearer_token_auth(secret);
+  J body = {
+      {"model", model},
+      {"messages", J::array({J{{"role", "user"}, {"content", a.at("ask")}}})},
+      {"max_tokens", 384}};
+  auto reply = c.Post("/v1/chat/completions", body.dump(), "application/json");
+  require(reply && reply->status == 200, "provider unavailable");
+  return {
+      {"advice",
+       J::parse(reply->body).at("choices").at(0).at("message").at("content")},
+      {"actuated", false}};
+}
+} // namespace sota

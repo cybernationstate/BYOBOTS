@@ -1,0 +1,119 @@
+[
+  {
+    "group": "qwen",
+    "source": "unsloth/Qwen2.5-Omni-3B-GGUF",
+    "revision": "9eb5b23b5222c0ec3b81ce932e35a7f21a9b75d3",
+    "path": "Qwen2.5-Omni-3B-Q4_K_M.gguf",
+    "file": "Qwen2.5-Omni-3B-Q4_K_M.gguf",
+    "bytes": 2104932384,
+    "digest": "f08c5521bb08f95f679b8978625863f71677e368ccc872e8debad7789794ec95"
+  },
+  {
+    "group": "projector",
+    "source": "unsloth/Qwen2.5-Omni-3B-GGUF",
+    "revision": "9eb5b23b5222c0ec3b81ce932e35a7f21a9b75d3",
+    "path": "mmproj-F16.gguf",
+    "file": "mmproj-F16.gguf",
+    "bytes": 2623983872,
+    "digest": "241732c25cafbda8f487bc5d060453c650ddfee67f5e2c19750fcfa3e9a6c5a5"
+  },
+  {
+    "group": "ace",
+    "source": "pjhauser/ace-music-v1-flash-webgpu-gguf",
+    "revision": "5937de38b43a3c72791986f7e22b8164e2a81164",
+    "path": "lm-Q4_K_M.gguf",
+    "file": "models/unet_gguf/lm-Q4_K_M.gguf",
+    "bytes": 1547020160,
+    "digest": "e4c4a5abf81a8a882400c40b417f954fdcf72998390d33e5137aa33ae490dab2"
+  },
+  {
+    "group": "ace",
+    "source": "Comfy-Org/ACE-Music-V1-Flash",
+    "revision": "1979a25ee34ef091fe5db38db08f4d6ad0649d0f",
+    "path": "checkpoints/ace_music_v1_flash_int8_convrot.safetensors",
+    "file": "models/checkpoints/ace_music_v1_flash_int8_convrot.safetensors",
+    "bytes": 6916029163,
+    "digest": "488199ccb20e60b094a89b4f0a1e3a1d490a474e82eafe81ccb7c8baaa7fa71f"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "LICENSE",
+    "file": "Alpamayo-R1-10B/LICENSE",
+    "bytes": 2619,
+    "digest": "ec297ac5456384786644013ec196da33b916be97"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "README.md",
+    "file": "Alpamayo-R1-10B/README.md",
+    "bytes": 9976,
+    "digest": "7b1d8d3ac191447958b3f6b1f6909922fe3dd8dc"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "config.json",
+    "file": "Alpamayo-R1-10B/config.json",
+    "bytes": 2947,
+    "digest": "62495d40ac2b011c86c958d1514dd3f9555e55df"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "model-00001-of-00005.safetensors",
+    "file": "Alpamayo-R1-10B/model-00001-of-00005.safetensors",
+    "bytes": 4928204944,
+    "digest": "6aabd8d143cff0295a60b515dfcb5ba6a5b1b5acf7cea1d6c6254ed653d35965"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "model-00002-of-00005.safetensors",
+    "file": "Alpamayo-R1-10B/model-00002-of-00005.safetensors",
+    "bytes": 4915963032,
+    "digest": "e346fcf2bf4ebd75853bd17b5744c4158cf621aba195aad7c7e2f1e484c1ae20"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "model-00003-of-00005.safetensors",
+    "file": "Alpamayo-R1-10B/model-00003-of-00005.safetensors",
+    "bytes": 4983071160,
+    "digest": "7acad9950402f002825aa41048155ea1a8a2fb5f7a00501154d52828291171c9"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "model-00004-of-00005.safetensors",
+    "file": "Alpamayo-R1-10B/model-00004-of-00005.safetensors",
+    "bytes": 4980341192,
+    "digest": "59f3ec7a6983ae2654b7ffe5d79f59d3d523b8a71a0ffc83362816886636ac0a"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "model-00005-of-00005.safetensors",
+    "file": "Alpamayo-R1-10B/model-00005-of-00005.safetensors",
+    "bytes": 2349614880,
+    "digest": "5753b1fd57638b70db4882cc8061eedfa28c2748a37414eb4032e20b1bb2e4c1"
+  },
+  {
+    "group": "alpamayo",
+    "source": "nvidia/Alpamayo-R1-10B",
+    "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
+    "path": "model.safetensors.index.json",
+    "file": "Alpamayo-R1-10B/model.safetensors.index.json",
+    "bytes": 105285,
+    "digest": "9f5a2a672ca0f107b30ab4811dc23de813e0aa2f"
+  }
+]

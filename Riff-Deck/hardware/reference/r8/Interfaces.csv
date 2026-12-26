@@ -1,0 +1,81 @@
+Bundle,Reference,Module,Position,Endpoint
+AMP,U1,Distribution assembly,3,PA
+AMP,U3,Audio converter + inhibit,1,IN
+DSPV,U3,Audio converter + inhibit,2,LOAD
+DSPV,U9,DSP + amp channels,1,PWR
+FCV,FC1,Single autopilot,1,PWR
+FCV,U2,Avionics converters,2,FC
+FPV,DS1,Front imager,1,CSI
+FPV,U8,OpenHD air station,2,CAM
+GNSS,FC1,Single autopilot,3,GPS
+GNSS,U7,GNSS + compass,1,DATA
+HF,U10,Tweeter filter bank,1,IN
+HF,U9,DSP + amp channels,7,HIGH
+HF1,LS5,PRO-TW120B,1,IN
+HF1,U10,Tweeter filter bank,2,A
+HF2,LS6,PRO-TW120B,1,IN
+HF2,U10,Tweeter filter bank,3,B
+HF3,LS7,PRO-TW120B,1,IN
+HF3,U10,Tweeter filter bank,4,C
+HF4,LS8,PRO-TW120B,1,IN
+HF4,U10,Tweeter filter bank,5,D
+HV,BT1,14S pack / BMS,1,PACK
+HV,P1,Isolation + protection,1,PACK
+LF1,LS1,R2SD4-12,1,DVC
+LF1,U9,DSP + amp channels,3,SUB_A
+LF2,LS2,R2SD4-12,1,DVC
+LF2,U9,DSP + amp channels,4,SUB_B
+LINK,FC1,Single autopilot,4,MON
+LINK,U8,OpenHD air station,3,TLM
+LV,U1,Distribution assembly,2,AV
+LV,U2,Avionics converters,1,IN
+MAIN,P1,Isolation + protection,2,PDB
+MAIN,U1,Distribution assembly,1,SOURCE
+MEDIA,U4,Pi 5 show computer,2,MEDIA
+MEDIA,U9,DSP + amp channels,2,AUDIO
+MF1,LS3,R169X3,1,3WAY
+MF1,U9,DSP + amp channels,5,LEFT
+MF2,LS4,R169X3,1,3WAY
+MF2,U9,DSP + amp channels,6,RIGHT
+PIV,U2,Avionics converters,5,PAYLOAD
+PIV,U4,Pi 5 show computer,1,PWR
+PWM1,FC1,Single autopilot,5,M1
+PWM1,M1,X9 Plus module 1,2,CTRL
+PWM2,FC1,Single autopilot,6,M2
+PWM2,M2,X9 Plus module 2,2,CTRL
+PWM3,FC1,Single autopilot,7,M3
+PWM3,M3,X9 Plus module 3,2,CTRL
+PWM4,FC1,Single autopilot,8,M4
+PWM4,M4,X9 Plus module 4,2,CTRL
+PWM5,FC1,Single autopilot,9,M5
+PWM5,M5,X9 Plus module 5,2,CTRL
+PWM6,FC1,Single autopilot,10,M6
+PWM6,M6,X9 Plus module 6,2,CTRL
+PWM7,FC1,Single autopilot,11,M7
+PWM7,M7,X9 Plus module 7,2,CTRL
+PWM8,FC1,Single autopilot,12,M8
+PWM8,M8,X9 Plus module 8,2,CTRL
+PWR1,M1,X9 Plus module 1,1,ESC
+PWR1,U1,Distribution assembly,4,BR1
+PWR2,M2,X9 Plus module 2,1,ESC
+PWR2,U1,Distribution assembly,5,BR2
+PWR3,M3,X9 Plus module 3,1,ESC
+PWR3,U1,Distribution assembly,6,BR3
+PWR4,M4,X9 Plus module 4,1,ESC
+PWR4,U1,Distribution assembly,7,BR4
+PWR5,M5,X9 Plus module 5,1,ESC
+PWR5,U1,Distribution assembly,8,BR5
+PWR6,M6,X9 Plus module 6,1,ESC
+PWR6,U1,Distribution assembly,9,BR6
+PWR7,M7,X9 Plus module 7,1,ESC
+PWR7,U1,Distribution assembly,10,BR7
+PWR8,M8,X9 Plus module 8,1,ESC
+PWR8,U1,Distribution assembly,11,BR8
+RC,FC1,Single autopilot,2,CRSF
+RC,U6,RC receiver,2,OUT
+RXV,U2,Avionics converters,3,RX
+RXV,U6,RC receiver,1,PWR
+STATUS,U4,Pi 5 show computer,3,STATUS
+STATUS,U5,Lighting LED interface,1,BUS
+VIDV,U2,Avionics converters,4,VIDEO
+VIDV,U8,OpenHD air station,1,IN

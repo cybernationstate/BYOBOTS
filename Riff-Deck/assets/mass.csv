@@ -1,0 +1,21 @@
+assembly,count,kg_each,cg_z_mm,basis
+X11 Plus with 43x14 MFP and lead,8,2.49,678,Hobbywing
+Tattu 4.0 14S 30 Ah,1,11.5,718,Tattu nominal
+R2SD4-12,2,3.9,380,Rockford brief
+R169X3,2,1.65,394,allowance
+PRO-TW120B,4,0.55,501,allowance
+Class D amplification DSP filters and mounts,2,1.6,711,allowance
+Acoustic cell walls baffles and finish,1,9.2,380,allowance for lightweight sandwich
+CFRP booms 50 OD 45 ID,8,0.92,632,estimate for 1410 mm tube
+Frame hardpoints through structure and deck,1,5,555,allowance
+Landing rollers with locks and suspension,4,0.83,113,allowance
+Flight computer IMUs GNSS RC telemetry and FPV,1,1.7,630,allowance
+Pi payload lighting and display,1,1.1,460,allowance
+Distribution protection regulators and leads,1,3.8,700,allowance
+Mounts restraints seals and contingency,1,6.0,480,unallocated reserve
+RTX bridge with cooling and covers,1,3.25,880,allowance
+ITX GPU and RAM,1,3.4,850,allowance
+Compute converters radios and storage,1,1.65,850,allowance
+Digi carrier RF wiring and shielding,1,0.16,943,allowance
+Ventral cassette actuator interlocks and camera,1,0.9,126,allowance
+Single soft prize packet,1,0.05,111,simulation limit

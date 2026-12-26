@@ -1,0 +1,13 @@
+{
+  "assembly": "Riff-Deck.step",
+  "solids": 648,
+  "parts": 358,
+  "xyz_mm": [
+    4017.35,
+    4017.35,
+    1100.7
+  ],
+  "valid": true,
+  "intersections": [],
+  "scope": "Hard packaging volumes against new electronics bridge, radio and hatch. Excludes blade sweep and elastic deformation."
+}

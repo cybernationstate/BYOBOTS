@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/843f132d458b/SOTABOTS-P1/hardware/Pip.kicad_sch</source>
+    <date>2026-12-25T17:14:28</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>P1   /   3.3 V signal interposer</title>
+        <company>SOTABOTS   /   ENGINEERING SAMPLE</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Pip.kicad_sch</source>
+        <comment number="1" value="BENCH REVIEW ONLY  -  SWITCHED MOTOR POWER DISCONNECTED"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>M3</value>
+      <footprint>Pip:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Pip:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="Hole" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d80c3066-c0db-5f1f-a55e-3b77f1c2d6ed</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3</value>
+      <footprint>Pip:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Pip:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="Hole" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a45ad67-eac7-5df5-b31b-7e93ca46ad7a</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3</value>
+      <footprint>Pip:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Pip:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="Hole" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>14850ba8-9c19-5ad7-bf7b-e31c49e874df</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3</value>
+      <footprint>Pip:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Pip:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="Hole" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ce04c2e-8c05-588b-8529-eba749fbbcd7</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>FIELD</value>
+      <footprint>Pip:HDR9</footprint>
+      <fields>
+        <field name="Footprint">Pip:HDR9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="Header09" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>35ab7c2e-0c41-510c-8649-e4418869f11f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>FPGA</value>
+      <footprint>Pip:HDR9</footprint>
+      <fields>
+        <field name="Footprint">Pip:HDR9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="Header09" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fce450ba-5495-5a89-adb1-77b8d7e57142</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ce0b3da-93b2-562b-99ae-c4cf62709365</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b60da0c6-6f37-50de-80f4-694eacd9dc1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>641addc1-dbae-5f79-8931-3995c528c99b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12f2e2d2-12f1-5dae-975a-6cc09106ca80</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ead9fd4-ba4b-54ae-b235-86acb3a88817</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a5b8644-70b6-55f5-b160-de8eb628a7b7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3ed66ba-ef32-5e9f-b9dc-da292eac10c8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>330R</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b593cf1-bdfa-53ee-a5fd-118a9364a6f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1626b4ac-6c0c-566b-bd42-6e5f97b9e849</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d96efad-2fca-5d0f-9b71-0b90cb6351ad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4baf70ed-ff0a-518f-8c96-190b78b0b94f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa07a334-d9ef-59b8-8228-fab001415a43</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1748d116-dd80-526b-8c19-c9e9e909bae1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1aa7a612-8dc3-5827-aaeb-0824e7e67aa6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98139789-5c7b-56ba-9541-a5685b8086b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>10k</value>
+      <footprint>Pip:R0603</footprint>
+      <fields>
+        <field name="Footprint">Pip:R0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pip" part="R" description=""/>
+      <property name="Sheetname" value="Pip"/>
+      <property name="Sheetfile" value="Pip.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1780e8b-0feb-5d93-a1e9-68a85e57ba81</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Pip" part="Header09">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Header09</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pip" part="Hole">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Pip" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Pip">
+      <uri>${KIPRJMOD}/Pip.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/A_CLEAR" class="Default">
+      <node ref="J1" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/A_FAULT" class="Default">
+      <node ref="J1" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/A_HEART" class="Default">
+      <node ref="J1" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/A_LOOP_OK" class="Default">
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/A_PERMIT" class="Default">
+      <node ref="J1" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/A_REQUEST" class="Default">
+      <node ref="J1" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="/A_RESET_OK" class="Default">
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/A_UNDOCKED" class="Default">
+      <node ref="J1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="/B_CLEAR" class="Default">
+      <node ref="J2" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="10" name="/B_FAULT" class="Default">
+      <node ref="J2" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="11" name="/B_HEART" class="Default">
+      <node ref="J2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+    </net>
+    <net code="12" name="/B_LOOP_OK" class="Default">
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+    </net>
+    <net code="13" name="/B_PERMIT" class="Default">
+      <node ref="J2" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+    </net>
+    <net code="14" name="/B_REQUEST" class="Default">
+      <node ref="J2" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+    </net>
+    <net code="15" name="/B_RESET_OK" class="Default">
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+    </net>
+    <net code="16" name="/B_UNDOCKED" class="Default">
+      <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+    </net>
+    <net code="17" name="/GND" class="Default">
+      <node ref="J1" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J2" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

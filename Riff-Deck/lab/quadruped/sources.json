@@ -1,0 +1,218 @@
+{
+  "repositories": [
+    {
+      "source": "PetoiCamp/OpenCat-Quadruped-Robot",
+      "ref": "f4283c6bf7f8d2c0d8b50e1c434a334904f8db94",
+      "branch": "main",
+      "license": "MIT",
+      "files": {
+        "src/InstinctBittle.h": "8fe98ac48f4ade14e688a6dd2ecdb586d1a5f51f50cc1a9f942352d89ce05d1e",
+        "src/skill.h": "33dc211a581cb1349a17c8c1ea8c491425d6911a91a586b3fd5b9656b2bbd63f",
+        "LICENSE": "ee868d09d0d000ada9ca9db28829e62ad211d41612c6f9850cbc1491de2c86b1"
+      },
+      "profile": "opencat"
+    },
+    {
+      "source": "Nate711/StanfordDoggoProject",
+      "ref": "ce5716b5941739a006ec604669bca5676f265dc1",
+      "branch": "master",
+      "license": "MIT",
+      "files": {
+        ".gitmodules": "d6b7a341b7b1486507731a4d3f41775a871a03e1601afa47e05fd621df34cc57",
+        "README.md": "62a8bb196bc334503b656374677f07f5b10f3741d4b1c4c969e063390eafb9ec"
+      },
+      "profile": "doggo"
+    },
+    {
+      "source": "mangdangroboticsclub/minipupper",
+      "ref": "9a3611d9c7cf6326b4603793c03acf273c3ec51b",
+      "branch": "main",
+      "license": "Apache-2.0",
+      "files": {
+        "docs/software/servo_sdk/README.md": "29cf07a433c86750432a16972d8245dc608e0e554f46c4ffba6541403af5b078",
+        "docs/actuator/MD-300-150/README.md": "67725d23a6c0d82b896ba83c6d46e761566ceeab7aff6a082564b083a657ea01"
+      },
+      "profile": "minipupper"
+    },
+    {
+      "source": "mike4192/spotMicro",
+      "ref": "2bbaabcea1cbe06931385726dfeac858cdd2c3b1",
+      "branch": "master",
+      "license": "MIT",
+      "files": {
+        "spot_micro_motion_cmd/config/spot_micro_motion_cmd.yaml": "24339755b4bdc13b36d22bb8c4a06d1548e58f969407d58f4760fc97ffb20144",
+        "spot_micro_motion_cmd/src/spot_micro_motion_cmd.cpp": "efd3dc6542aadae15338aa3974ce0f5b9a0aa00a867955432207301543ed91df"
+      },
+      "profile": "spotmicro"
+    },
+    {
+      "source": "adham-elarabawy/open-quadruped",
+      "ref": "b0ab4fa599f94460828bf3aa4514240ae917ed38",
+      "branch": "master",
+      "license": "NOASSERTION",
+      "files": {
+        "control_library/control_library/gait_parameters.py": "09d0087c142baa2cc3585434b9af33437fd58e012130502e3ac432721ecb395c",
+        "control_library/control_library/gait_planner.py": "73980a242dd7d412f0d93e78fc4167fdeb61af7da459ee6ccce4f68e99813a66"
+      },
+      "profile": "open_quad"
+    },
+    {
+      "source": "mjbots/quad",
+      "ref": "8ce3bc4ae14e033fea38d88b6a1f46c349e871d6",
+      "branch": "main",
+      "license": "NOASSERTION",
+      "files": {
+        "configs/quada2.cfg": "d69ea8630744aa740455038eb87e426ab4736da8ee217f7cf808ed987fd00087",
+        "configs/quadruped_a2.ini": "da811568f64b2e10d3c92bd2aa232447b165132a9d60c54090877f46ea032b54"
+      },
+      "profile": "mjbots"
+    },
+    {
+      "source": "mit-biomimetics/Cheetah-Software",
+      "ref": "c71c5a138d3e418cc833e94e25357ceea8955daa",
+      "branch": "master",
+      "license": "MIT",
+      "files": {
+        "common/include/Dynamics/MiniCheetah.h": "91cc06441988997eec919a5d1c45b0696649b0549a392ca9751e204208f2c6e7",
+        "common/include/Dynamics/Quadruped.h": "c4bb4ca545e4b2fe775ef7a013047ddb08551112979803b8bf35dfcaab1ab167",
+        "lcm-types/leg_control_data_lcmt.lcm": "404c3d096480a483abad94df5b08fd3534593d2dc4a65824a3c9d630a96d643f",
+        "common/src/Controllers/LegController.cpp": "0161bf244e210c4e9be81201c0ae66e64b6fed7bb91ba0c7131d7fe43dc24f45"
+      },
+      "profile": "cheetah"
+    },
+    {
+      "source": "chvmp/champ",
+      "ref": "7f7d91724dc9cae43d5c3868821f4f8b79877d1a",
+      "branch": "master",
+      "license": "BSD-3-Clause",
+      "files": {
+        "champ_config/config/gait/gait.yaml": "2f7b44fb1b4ca52cccde5ea3d0cf65ff113fdb32f2dbffa61f9b265d0ac10e73",
+        "champ_config/config/joints/joints.yaml": "b040eac71faf28facf6a98c1a8046be8b01651d19014c5864abdbfdc612ea21d"
+      },
+      "profile": "champ"
+    },
+    {
+      "source": "boston-dynamics/spot-sdk",
+      "ref": "04537ddafe0641d1751af3eb9e76cb785fc18594",
+      "branch": "master",
+      "license": "NOASSERTION",
+      "files": {
+        "protos/bosdyn/api/robot_state.proto": "733eab2680823166046ee9a12b3032c5684100785802280b2a49a7bb14c29c7d",
+        "python/examples/get_robot_state/get_robot_state.py": "85fd9777c6b5a181491e5d14902841fe8eebd1182bc3c6c972a19cc21e4e7972"
+      },
+      "profile": "spot"
+    },
+    {
+      "source": "abizovnuralem/go2_ros2_sdk",
+      "ref": "b440609591a249e7bdd4bbc88e056a3660575447",
+      "branch": "master",
+      "license": "BSD-2-Clause",
+      "files": {
+        "go2_interfaces/msg/LowState.msg": "07296d886ac60a350e14703b2751ed55654632cbb3640fca19cea4f48e01a20a",
+        "go2_interfaces/msg/MotorState.msg": "e4c7440b1f096b723e48c626c21ef6b77d828d19af0ce5bd90e28a80590014a0"
+      },
+      "profile": "go2"
+    },
+    {
+      "source": "unitreerobotics/unitree_mujoco",
+      "ref": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+      "branch": "main",
+      "license": "BSD-3-Clause",
+      "files": {
+        "unitree_robots/go2/go2.xml": "2014a3d76e30f17ab9447d8a67bd015291f74fa4d71ae30d005f1a32bd693d4b"
+      },
+      "profile": "unitree_mujoco"
+    },
+    {
+      "source": "OpenQuadruped/spot_mini_mini",
+      "ref": "c7e4905be176c63fa0e68a09c177b937e916fa60",
+      "branch": "spot",
+      "license": "MIT",
+      "files": {
+        "spotmicro/GaitGenerator/Bezier.py": "e78c2f567b0a124793d4d82e1b74d67a6a55366f7da0ee34a922159eb4f6cda1",
+        "spotmicro/Kinematics/SpotKinematics.py": "a60dcc23cf49d3a26a6471e88adb92f84bc47b2507cc45e17340562158667cb1",
+        "LICENSE": "6055af5c51d5fce08a897f6c940de670f77c4d3ca1544047ee508dde6a35a03e"
+      },
+      "profile": "spot_mini_mini"
+    },
+    {
+      "source": "nicrusso7/rex-gym",
+      "ref": "26663048bd3c3da307714da4458b1a2a9dc81824",
+      "branch": "master",
+      "license": "Apache-2.0",
+      "files": {
+        "rex_gym/model/rex_constants.py": "c5547c5ba19a313f2239e72de3086e3fc22afd0fb1920de888f323872e2d7587",
+        "rex_gym/model/rex.py": "c026cc3e0804d521f1287ef28eb01fc5b7773b335ee2ad68f2a4fd42d1dd7d28",
+        "rex_gym/model/mark_constants.py": "3a42b000134b6d73f4e052d3e770d550150ff0c0487e90b5e0dbb4988d4663ca"
+      },
+      "profile": "rex"
+    },
+    {
+      "source": "Improbable-AI/walk-these-ways",
+      "ref": "0e7236bdc81ce855cbe3d70345a7899452bdeb1c",
+      "branch": "master",
+      "license": "NOASSERTION",
+      "files": {
+        "go1_gym/envs/go1/go1_config.py": "f6b1b3fa01e710afa55c92c27b8c3b0d78d673e372316cf22c7fdd6b96196709",
+        "go1_gym_deploy/envs/lcm_agent.py": "7fff3f8038505deedfad47077ce860aa4e4cdd333c00faa9293855549691581e",
+        "go1_gym_deploy/scripts/deploy_policy.py": "9c5bfb6559be47352325d830b373c5f3915158bba0f101dbba99d384242ddafa"
+      },
+      "profile": "walk_these_ways"
+    },
+    {
+      "source": "chengxuxin/extreme-parkour",
+      "ref": "d2ffe27ba59a3229fad22a9fc94c38010bb1f519",
+      "branch": "main",
+      "license": "NOASSERTION",
+      "files": {
+        "legged_gym/legged_gym/envs/a1/a1_parkour_config.py": "7de4bf1b4471b8d7e3db8128dbe37850cb1f10fc99180141ecde1496ec8f3d85",
+        "legged_gym/legged_gym/envs/a1/a1_config.py": "232b6bbc8e046c8fec5ef79a4a55d957ad92101f6a09130d855319985326ef99",
+        "legged_gym/legged_gym/envs/base/legged_robot_config.py": "ac9af7326e9430c802f3d674a3148b409bb04d19ffae215ebef6f5db1c349747",
+        "legged_gym/legged_gym/envs/base/legged_robot.py": "d97031b992e7d5cd5dbdd688c6a6ddc0d43238ae0f6913d71091b2c00e96aa5a"
+      },
+      "profile": "extreme_parkour"
+    },
+    {
+      "source": "fan-ziqi/rl_sar",
+      "ref": "376d42c9b128f963ab08579762d5a216a976ce39",
+      "branch": "main",
+      "license": "Apache-2.0",
+      "files": {
+        "policy/go2/base.yaml": "f541b7d2ed44b6cb1738afa4a1bd07c7d3ac648accfb188c44cd5cbc5941f091",
+        "policy/go2/himloco/config.yaml": "1c5d7bcd02f80a91cad58f7449fe8b399d1225a541f69b3f1516e73475869b03"
+      },
+      "profile": "rl_sar"
+    },
+    {
+      "source": "Nate711/Doggo",
+      "ref": "838562cd2474e398507204237319bdc6cec725fe",
+      "branch": "Doggo submodule",
+      "license": "check upstream",
+      "files": {
+        "src/config.h": "ae060ff0b03e1e8cce5c621a8791cb46183090a659eb0acd4f3396819215b503",
+        "src/position_control.cpp": "f2d2f562cab19445003450ff8621c58c1df8088e009bb34d44738a9f08e134e3"
+      },
+      "profile": "doggo_firmware"
+    }
+  ],
+  "checkpoints": [
+    {
+      "i": 13,
+      "path": "runs/gait-conditioned-agility/pretrain-v0/train/025417.456545/checkpoints/adaptation_module_latest.jit",
+      "git_blob": "4513d87792c8f9b00a48911bfc494c17b201326b",
+      "sha256": "f0adb113954058a37d2596282f041a3bb128365558ecf64405bbc1353d5dc1b0"
+    },
+    {
+      "i": 13,
+      "path": "runs/gait-conditioned-agility/pretrain-v0/train/025417.456545/checkpoints/body_latest.jit",
+      "git_blob": "952e3fb470c61e9df240ab542e037f4d6f9ce1af",
+      "sha256": "6c14b59ca28550a012de3bf5d21fc7d6aa6b6d38eab4dc31e172519f12a19ece"
+    },
+    {
+      "i": 15,
+      "path": "policy/go2/himloco/himloco.pt",
+      "git_blob": "b3886b101602556411cfb953445137c9235f92ba",
+      "sha256": "d9945f85a39944aaf241a67f7d2b25a15326a0222d0e503aeb05a7f188430509"
+    }
+  ]
+}

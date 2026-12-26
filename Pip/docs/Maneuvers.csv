@@ -1,0 +1,26 @@
+id,caption,source or interpretation,fps,frames,seconds
+wave,Wave,Pip · motion library,20,100,5.0
+bow,Bow,Pip · motion library,20,100,5.0
+sway,Sway,Pip · motion library,20,100,5.0
+reach,Reach,Pip · motion library,20,100,5.0
+spin,Slow spin,Pip · motion library,20,100,5.0
+boxing,Boxing,G1 Deploy · rhythm projection,25,297,11.88
+boxing_2,Boxing 2,G1 Deploy · rhythm projection,25,465,18.6
+pop_1,Pop 1,G1 Deploy · rhythm projection,25,444,17.76
+pop_2,Pop 2,G1 Deploy · rhythm projection,25,286,11.44
+warmup_1,Warmup 1,G1 Deploy · rhythm projection,25,344,13.76
+warmup_2,Warmup 2,G1 Deploy · rhythm projection,25,474,18.96
+traj_1,Traj 1,G1 Deploy · rhythm projection,25,98,3.92
+traj_17_1,Traj 17 1,G1 Deploy · rhythm projection,25,123,4.92
+traj_17_2,Traj 17 2,G1 Deploy · rhythm projection,25,135,5.4
+traj_17_3,Traj 17 3,G1 Deploy · rhythm projection,25,139,5.56
+traj_17_4,Traj 17 4,G1 Deploy · rhythm projection,25,146,5.84
+traj_2,Traj 2,G1 Deploy · rhythm projection,25,151,6.04
+traj_3,Traj 3,G1 Deploy · rhythm projection,25,122,4.88
+segment_01,Segment 01,G1 Deploy · rhythm projection,25,105,4.2
+segment_02,Segment 02,G1 Deploy · rhythm projection,25,67,2.68
+20260224_001_robot,20260224 001,CoDance · rhythm projection,25,243,9.72
+20260408_001_robot,20260408 001,CoDance · rhythm projection,25,243,9.72
+20260814_001_robot,20260814 001,CoDance · rhythm projection,25,250,10.0
+g1_moves,G1 Moves,g1_moves · synthetic observations,20,80,4.0
+sonic_k1,SONIC K1,sonic_k1 · synthetic observations,20,80,4.0

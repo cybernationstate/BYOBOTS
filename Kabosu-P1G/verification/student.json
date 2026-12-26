@@ -1,0 +1,64 @@
+{
+  "fit": {
+    "codance": {
+      "before": 1.3550145885137752,
+      "held_out": 0.060252514764733464,
+      "rounds": 7,
+      "validation": 0.06767865547522503
+    },
+    "g1_deploy": {
+      "before": 0.905688568101057,
+      "held_out": 0.04197834375819664,
+      "rounds": 7,
+      "validation": 0.06570566133925423
+    },
+    "g1_moves": {
+      "before": 1.3848189245669484,
+      "held_out": 0.05600753927467378,
+      "rounds": 6,
+      "validation": 0.05405968770703391
+    },
+    "intent": {
+      "before": 1.5031160810958117,
+      "held_out": 0.04816078024215446,
+      "rounds": 7,
+      "validation": 0.046855725736210226
+    },
+    "microduck": {
+      "before": 2.58227772066868,
+      "held_out": 0.06641987477867702,
+      "rounds": 7,
+      "validation": 0.07348120290976952
+    },
+    "result": {
+      "correct_of_100": 100,
+      "drift": 0.023708400793702795,
+      "eligible": true,
+      "false_cues": 0,
+      "feature_budget": 28,
+      "synthetic": true
+    },
+    "rl_sar": {
+      "before": 1.1830475667676483,
+      "held_out": 0.03617757645755992,
+      "rounds": 7,
+      "validation": 0.04808852287754947
+    },
+    "sonic_k1": {
+      "before": 1.6210045467144922,
+      "held_out": 0.07023256662393133,
+      "rounds": 6,
+      "validation": 0.06445650826595178
+    },
+    "walk_these_ways": {
+      "before": 1.317811669949004,
+      "held_out": 0.024260278279505852,
+      "rounds": 7,
+      "validation": 0.02675932824473893
+    }
+  },
+  "donor_sessions": 0,
+  "max_abs_weight_error": 3.933906555175781e-06,
+  "fixture_max_abs_error": 3.171971592164091e-06,
+  "cue": "story"
+}

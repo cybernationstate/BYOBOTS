@@ -1,0 +1,97 @@
+{
+  "swept_mm": 4048.61,
+  "gap_mm": 132.39,
+  "body_radial_bound_mm": 535.9,
+  "mass_kg": 94.81,
+  "symmetric_z_estimate_mm": 582.7,
+  "cells_net_L": 25.598,
+  "axis_rating_intersection_kgf": 17.984,
+  "static_screen_ratio_at_90": 1.366,
+  "screen": [
+    {
+      "mass": 94.81,
+      "delivery": 1,
+      "axis_kgf": 11.8513,
+      "equivalent_g": 11851.2,
+      "per_axis": {
+        "in_w": 1307.488,
+        "out_w": 1116.062,
+        "rpm": 1905.425,
+        "amp": 24.121,
+        "nm": 5.58
+      },
+      "total_w": 11009.9,
+      "nominal_A": 207.0,
+      "minutes70pct": 6.09,
+      "within_45A_design_and_2130W_motor": true
+    },
+    {
+      "mass": 94.81,
+      "delivery": 0.9,
+      "axis_kgf": 11.8513,
+      "equivalent_g": 13168.1,
+      "per_axis": {
+        "in_w": 1526.685,
+        "out_w": 1305.08,
+        "rpm": 2008.604,
+        "amp": 28.19,
+        "nm": 6.199
+      },
+      "total_w": 12763.5,
+      "nominal_A": 239.9,
+      "minutes70pct": 5.25,
+      "within_45A_design_and_2130W_motor": true
+    },
+    {
+      "mass": 97.81,
+      "delivery": 0.9,
+      "axis_kgf": 12.2263,
+      "equivalent_g": 13584.7,
+      "per_axis": {
+        "in_w": 1598.813,
+        "out_w": 1367.043,
+        "rpm": 2039.854,
+        "amp": 29.547,
+        "nm": 6.395
+      },
+      "total_w": 13340.5,
+      "nominal_A": 250.8,
+      "minutes70pct": 5.02,
+      "within_45A_design_and_2130W_motor": true
+    },
+    {
+      "mass": 110,
+      "delivery": 0.9,
+      "axis_kgf": 13.75,
+      "equivalent_g": 15277.8,
+      "per_axis": {
+        "in_w": 1903.452,
+        "out_w": 1626.856,
+        "rpm": 2163.393,
+        "amp": 35.126,
+        "nm": 7.18
+      },
+      "total_w": 15777.6,
+      "nominal_A": 296.6,
+      "minutes70pct": 4.25,
+      "within_45A_design_and_2130W_motor": true
+    },
+    {
+      "mass": 94.81,
+      "delivery": 0.9,
+      "axis_kgf": 11.8513,
+      "equivalent_g": 13168.1,
+      "per_axis": {
+        "in_w": 1526.685,
+        "out_w": 1305.08,
+        "rpm": 2008.604,
+        "amp": 28.19,
+        "nm": 6.199
+      },
+      "total_w": 13413.5,
+      "nominal_A": 252.1,
+      "minutes70pct": 5.0,
+      "within_45A_design_and_2130W_motor": true
+    }
+  ]
+}

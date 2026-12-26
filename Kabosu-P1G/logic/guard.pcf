@@ -1,0 +1,10 @@
+# iCEBreaker UP5K SG48. Confirm actual revision before wiring.
+set_io clk 35
+set_io reset_ok 4
+set_io loop_ok 2
+set_io undocked 47
+set_io heartbeat 45
+set_io request 3
+set_io clear_fault 48
+set_io permit 46
+set_io fault 44

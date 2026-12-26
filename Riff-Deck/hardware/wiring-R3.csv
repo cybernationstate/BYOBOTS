@@ -1,0 +1,14 @@
+product,origin,destination,role,state
+Riff-Deck,ITX USB A,3V3 UART adapter,Onboard host peer text,reserve dedicated endpoint
+Riff-Deck,regulated supply,J1.1,3.3 V module supply,dimension for module transients
+Riff-Deck,J1.2,host RX,DOUT,3.3 V UART
+Riff-Deck,host TX,J1.3,via JP1 to DIN,shunt absent by default
+Riff-Deck,host GND,J1.4,common return,ground first
+Riff-Deck,U1 external RF,dedicated module antenna,matched approved lead,review installation
+Riff-Deck,RX 50 ohm source,J2.1 / J2.2,IF input / GND,low level only
+Riff-Deck,J3.1 / J3.2,50 ohm instrument,IF out / GND,no PA
+Riff-Deck,host loopback,rigctld + dedicated USB RX,receive tuning only,optional RX hardware
+Riff-Deck,ITX USB B,local camera encoder,fresh JPEG,optional
+Riff-Deck,ventral camera,ITX USB C,prize verification image,design reserve
+Riff-Deck,closed and open sensors,independent supervisor,latch readback,unimplemented
+Riff-Deck,shutter drive,independent supervisor,interlock and power,unimplemented

@@ -1,0 +1,210 @@
+{
+  "donors": {
+    "products": [
+      "Pip",
+      "Kabosu-P1G",
+      "Riff-Deck"
+    ],
+    "parts": [
+      [
+        "donors.zip.001",
+        "09fa94228e0fb0f67946b25725699d63d6ccb3738da750f6436d348ff30ac853"
+      ],
+      [
+        "donors.zip.002",
+        "06e7b8dd8c73f2823a8304210d75744d299759c9beed9a0149785ed3453d9a20"
+      ],
+      [
+        "donors.zip.003",
+        "be15757e9b3da696c5627f1c459751bee680ea77bee58ab3ee25437273869dc3"
+      ],
+      [
+        "donors.zip.004",
+        "ce54b7458ea66464282ccdcbb386e421be8e87397adfca81fe5aa6b09b52a304"
+      ],
+      [
+        "donors.zip.005",
+        "9f25a79c58defeb7b92035f770cc9c924c2c23263b38243d8995bc454ac194a9"
+      ],
+      [
+        "donors.zip.006",
+        "95bf1ebcf3cccaa830fb399ed5df8a1fe6fc25a61d6bbb836b5708c1ae9fd7da"
+      ]
+    ],
+    "files": 5
+  },
+  "meshes-Kabosu-P1G": {
+    "products": [
+      "Kabosu-P1G"
+    ],
+    "parts": [
+      [
+        "meshes-Kabosu-P1G.zip.001",
+        "31bbf73e43aa06ee2222156079efab0a4c520c4738a676662889fc20c3509560"
+      ]
+    ],
+    "files": 267
+  },
+  "meshes-Pip": {
+    "products": [
+      "Pip"
+    ],
+    "parts": [
+      [
+        "meshes-Pip.zip.001",
+        "c4f188ff3d97f57ad6966484423812cef16c413cc0ec2b0ccd7f656f892ac95c"
+      ]
+    ],
+    "files": 152
+  },
+  "meshes-Riff-Deck": {
+    "products": [
+      "Riff-Deck"
+    ],
+    "parts": [
+      [
+        "meshes-Riff-Deck.zip.001",
+        "989c5e2f700b52ed84b80aefff73c38c2fe53d2766f7f0c851928434e98961ed"
+      ],
+      [
+        "meshes-Riff-Deck.zip.002",
+        "aa870b54a07758dd9a617cf685a707b557dcc504632dda107fce3f398988176b"
+      ]
+    ],
+    "files": 375
+  },
+  "policies": {
+    "products": [
+      "Pip",
+      "Kabosu-P1G",
+      "Riff-Deck"
+    ],
+    "parts": [
+      [
+        "policies.zip.001",
+        "29fc2515d636460a367f3c23153b88ab47b877bb8e882269d247fb65167646db"
+      ],
+      [
+        "policies.zip.002",
+        "3b7f236148efc6807d3c8cf4b8f62da14a9516add6ef1364c8d6860833835bf3"
+      ],
+      [
+        "policies.zip.003",
+        "b31fd58506191ffdde045c08fabbae2d20c47191dc59227c75eaf540f8afd7a3"
+      ],
+      [
+        "policies.zip.004",
+        "8487c3396aff75ee359fd6ce5865c85dad1ee5f4e873bd5bc474b3d330e50bcc"
+      ]
+    ],
+    "files": 12
+  },
+  "runtime": {
+    "products": [
+      "Pip",
+      "Kabosu-P1G",
+      "Riff-Deck"
+    ],
+    "parts": [
+      [
+        "runtime.zip.001",
+        "818ec51b82503d7f2c918d5c311a459b4328560e38accbb827dc8df109437c86"
+      ],
+      [
+        "runtime.zip.002",
+        "218ad4548202c88e3bfbf4046a862c97bfd7fe9b092c143f8d3b9174b7fcdefa"
+      ],
+      [
+        "runtime.zip.003",
+        "9d5269a326967f2013c8f9a8aa486c5a8b4eced3035f8cc8c2e5a188586e1f17"
+      ],
+      [
+        "runtime.zip.004",
+        "53a5a9642cfaf5f0e46edfec1029bf0d0c0876467268f5458bace7d1868d20e7"
+      ],
+      [
+        "runtime.zip.005",
+        "95c04148d4dd91cfd95e7f89a054fdcf3ffc7458b179894f073dfc2b0580e457"
+      ]
+    ],
+    "files": 432
+  },
+  "xtiny": {
+    "products": [
+      "Pip",
+      "Kabosu-P1G",
+      "Riff-Deck"
+    ],
+    "parts": [
+      [
+        "xtiny.zip.001",
+        "35244ef4717701e7e04c195394d7fa707b1fa7c4cd1e7f89c82b2a4cff00d41a"
+      ],
+      [
+        "xtiny.zip.002",
+        "4c85cdf0e856c4e9d5ede9041d98dafc85f5794c6229b02ea94ba3ac86c082b8"
+      ],
+      [
+        "xtiny.zip.003",
+        "6861633d9ba9570bca3dfb7c44d83f9d5b90c28165e352cab2c6fd88550c5136"
+      ],
+      [
+        "xtiny.zip.004",
+        "1e11c1d8ec530e758842fb5a9bb7f6d84101d1f976f7de489d71cc26aab10121"
+      ],
+      [
+        "xtiny.zip.005",
+        "657756909e0e81ab5a010000425d3f5ac9a21ba04cdac2d3dad47e3ecd964241"
+      ],
+      [
+        "xtiny.zip.006",
+        "84b8eeaf85eceeadf7344e41b61cc3a058d2052349702056cf0528b5440e5e92"
+      ],
+      [
+        "xtiny.zip.007",
+        "0d55c86d4edaa18f3173ecb3796155ee9a730c475ca3db6a6ceb852eba0f4223"
+      ],
+      [
+        "xtiny.zip.008",
+        "c1e965f41d7d8802298f11fc14f18ab2ac59a739fac29aa957909a433f6e083f"
+      ],
+      [
+        "xtiny.zip.009",
+        "97ff07fa0ac670582e9cfdd98bb96aa82c34f8ffbd663003d1e465a31ec1a18d"
+      ],
+      [
+        "xtiny.zip.010",
+        "01dd658c554065e1e8773d918d0e95882c13c0b9becb689478f2c1dbb2c7d91e"
+      ],
+      [
+        "xtiny.zip.011",
+        "f5e68f42e6f442c8f226f2685df87868ffe616e40b47736cc9dd8ea12b31c3e4"
+      ],
+      [
+        "xtiny.zip.012",
+        "25af26a8e3f386b91772e8701a04ef049859fac02bcecce72a6a99aa6b8c261d"
+      ],
+      [
+        "xtiny.zip.013",
+        "5b8d8e2560c4bb7b7783aad72f12cef75ea20e1e7dd523bc9e793811393b5867"
+      ],
+      [
+        "xtiny.zip.014",
+        "19de2f36479fbba212c1655f02e607ed95be7cb223adbc7846171da1d4de45c1"
+      ],
+      [
+        "xtiny.zip.015",
+        "1ee6cc7cea46416e29f8da252d7843c74bb7d665b2a8a28219fdcb08f252f95b"
+      ],
+      [
+        "xtiny.zip.016",
+        "de594ebe64e09e6f48c03bd3d68e777bfeaf70298c87395539d421f6fb152d28"
+      ],
+      [
+        "xtiny.zip.017",
+        "e1a3b59d66bcb2b71a2e70640cf702299c964c70322e524e858b4d83bcfbddc1"
+      ]
+    ],
+    "files": 1
+  }
+}

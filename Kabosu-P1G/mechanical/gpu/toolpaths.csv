@@ -1,0 +1,9 @@
+part,width_mm,height_mm,thickness_mm,interior_paths,cnc_tool_d_mm
+G02_floor,440.0,400.0,4.0,32,2
+G02_lid,440.0,400.0,4.0,14,2
+G03_front,432.0,272.0,4.0,45,2
+G03_rear,432.0,272.0,4.0,29,2
+G04_left,272.0,392.0,4.0,58,2
+G04_right,272.0,392.0,4.0,58,2
+G06_GPU_tray,112.0,350.0,4.0,15,2
+G07_host_tray,174.0,344.0,4.0,14,2

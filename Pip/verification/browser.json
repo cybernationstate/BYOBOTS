@@ -1,0 +1,8 @@
+{
+  "buttons": 25,
+  "activated": 25,
+  "axes": 22,
+  "errors": [],
+  "menu_blocked_on_patrol": true,
+  "math": true
+}

@@ -1,0 +1,160 @@
+Net_or_cable,Reference,Module,Symbol pin,Terminal
+ARD_CDC,U3,Raspberry Pi 5,6,USB2a
+ARD_CDC,U9,Nano 33 IoT,1,USB
+AUDIO_UP,U3,Raspberry Pi 5,7,USB2b
+AUDIO_UP,U6,Self-powered audio hub,1,Upstream
+AUX5,U11,Isolated motion I/O option,2,V+
+AUX5,U2,Protected power distribution,4,AUX5V
+AUX5,U6,Self-powered audio hub,2,5V
+A_CLEAR,J1,P1 field header,6,P6
+A_CLEAR,S2,Local keys and reset,3,Acknowledge_NO
+A_FAULT,J1,P1 field header,8,P8
+A_FAULT,U9,Nano 33 IoT,7,D5
+A_HEART,J1,P1 field header,4,P4
+A_HEART,U9,Nano 33 IoT,4,D2
+A_LOOP_OK,J1,P1 field header,2,P2
+A_LOOP_OK,S1,Latching stop and guards,4,Aux_NC
+A_LOOP_OK,U9,Nano 33 IoT,8,D6
+A_PERMIT,J1,P1 field header,7,P7
+A_PERMIT,U9,Nano 33 IoT,6,D4
+A_REQUEST,J1,P1 field header,5,P5
+A_REQUEST,U9,Nano 33 IoT,5,D3
+A_RESET_OK,J1,P1 field header,1,P1
+A_RESET_OK,S2,Local keys and reset,2,Reset_NC
+A_RESET_OK,U9,Nano 33 IoT,10,D8
+A_UNDOCKED,J1,P1 field header,3,P3
+A_UNDOCKED,U1,Charge / run interlock,10,Aux_NC
+A_UNDOCKED,U9,Nano 33 IoT,9,D7
+BAT_N,BT1,Protected rechargeable pack,2,OUT-
+BAT_N,U1,Charge / run interlock,6,IN-
+BAT_P,BT1,Protected rechargeable pack,1,OUT+
+BAT_P,U1,Charge / run interlock,5,IN+
+B_CLEAR,J2,P1 guard header,6,P6
+B_CLEAR,U10,iCEBreaker UP5K,7,P1A.8
+B_FAULT,J2,P1 guard header,8,P8
+B_FAULT,U10,iCEBreaker UP5K,9,P1A.10
+B_HEART,J2,P1 guard header,4,P4
+B_HEART,U10,iCEBreaker UP5K,5,P1A.4
+B_LOOP_OK,J2,P1 guard header,2,P2
+B_LOOP_OK,U10,iCEBreaker UP5K,3,P1A.2
+B_PERMIT,J2,P1 guard header,7,P7
+B_PERMIT,U10,iCEBreaker UP5K,8,P1A.9
+B_REQUEST,J2,P1 guard header,5,P5
+B_REQUEST,U10,iCEBreaker UP5K,6,P1A.7
+B_RESET_OK,J2,P1 guard header,1,P1
+B_RESET_OK,U10,iCEBreaker UP5K,2,P1A.1
+B_UNDOCKED,J2,P1 guard header,3,P3
+B_UNDOCKED,U10,iCEBreaker UP5K,4,P1A.3
+CAM_FFC,U3,Raspberry Pi 5,2,CAM0
+CAM_FFC,U4,Camera + opaque shutter,1,CSI
+CAN_H,M4,QDD shoulder L,3,H
+CAN_H,M5,QDD shoulder R,3,H
+CAN_H,M6,QDD leg L,3,H
+CAN_H,M7,QDD leg R,3,H
+CAN_H,U11,Isolated motion I/O option,4,CANH
+CAN_L,M4,QDD shoulder L,4,L
+CAN_L,M5,QDD shoulder R,4,L
+CAN_L,M6,QDD leg L,4,L
+CAN_L,M7,QDD leg R,4,L
+CAN_L,U11,Isolated motion I/O option,5,CANL
+CHG_N,BT1,Protected rechargeable pack,4,CHG-
+CHG_N,U1,Charge / run interlock,4,PACK-
+CHG_P,BT1,Protected rechargeable pack,3,CHG+
+CHG_P,U1,Charge / run interlock,3,PACK+
+COIL_DOCK,K1,Manual restart disconnect,1,Hard_in
+COIL_DOCK,U1,Charge / run interlock,12,Hard_NC
+COIL_OK,S1,Latching stop and guards,2,Hard_NC
+COIL_OK,U1,Charge / run interlock,11,Hard_in
+CTRL_USB,U11,Isolated motion I/O option,1,USB
+CTRL_USB,U3,Raspberry Pi 5,9,USB3b
+DAC_USB,U6,Self-powered audio hub,4,DAC
+DAC_USB,U8,USB class D audio module,1,USB
+DIR,U11,Isolated motion I/O option,7,Dir
+DIR,U13,Bipolar stepper driver,5,Dir
+DIR_L,U11,Isolated motion I/O option,9,DIR_L
+DIR_L,U12,Dual current-limited bridge,5,DIR1
+DIR_R,U11,Isolated motion I/O option,11,DIR_R
+DIR_R,U12,Dual current-limited bridge,7,DIR2
+DOCK_N,J3,Matched external charger,2,DC-
+DOCK_N,U1,Charge / run interlock,2,CH-
+DOCK_P,J3,Matched external charger,1,DC+
+DOCK_P,U1,Charge / run interlock,1,CH+
+DRIVE24,K1,Manual restart disconnect,4,Isolated
+DRIVE24,M4,QDD shoulder L,1,VIN
+DRIVE24,M5,QDD shoulder R,1,VIN
+DRIVE24,M6,QDD leg L,1,VIN
+DRIVE24,M7,QDD leg R,1,VIN
+DRIVE24,U12,Dual current-limited bridge,1,VIN
+DRIVE24,U13,Bipolar stepper driver,1,VIN
+DRV_EN,U11,Isolated motion I/O option,12,EN
+DRV_EN,U12,Dual current-limited bridge,3,Enable
+DRV_EN,U13,Bipolar stepper driver,3,Enable
+GND,J1,P1 field header,9,P9
+GND,J2,P1 guard header,9,P9
+GND,U10,iCEBreaker UP5K,10,P1A.5
+GND,U10,iCEBreaker UP5K,11,P1A.11
+GND,U11,Isolated motion I/O option,3,0V
+GND,U2,Protected power distribution,5,GND
+GND,U3,Raspberry Pi 5,5,J8.6
+GND,U5,5 in Touch Display 2,3,GND
+GND,U6,Self-powered audio hub,3,GND
+GND,U9,Nano 33 IoT,3,GND
+ICE_USB,U10,iCEBreaker UP5K,1,USB
+ICE_USB,U6,Self-powered audio hub,6,FPGA
+LCD5,U3,Raspberry Pi 5,4,J8.2
+LCD5,U5,5 in Touch Display 2,2,5V
+LCD_FFC,U3,Raspberry Pi 5,3,DSI1
+LCD_FFC,U5,5 in Touch Display 2,1,DSI
+LOOP_SUP,S1,Latching stop and guards,1,Hard_in
+LOOP_SUP,U2,Protected power distribution,8,Safety+
+MIC_USB,U6,Self-powered audio hub,5,Microphone
+MIC_USB,U7,Mic array + hard mute,1,USB
+ML_N,M1,775 geared left,2,-
+ML_N,U12,Dual current-limited bridge,9,A-
+ML_P,M1,775 geared left,1,+
+ML_P,U12,Dual current-limited bridge,8,A+
+MOT_FUSED,K1,Manual restart disconnect,3,Feed
+MOT_FUSED,U2,Protected power distribution,6,DC24
+MOT_RTN,K1,Manual restart disconnect,2,Coil_RTN
+MOT_RTN,M4,QDD shoulder L,2,0V
+MOT_RTN,M5,QDD shoulder R,2,0V
+MOT_RTN,M6,QDD leg L,2,0V
+MOT_RTN,M7,QDD leg R,2,0V
+MOT_RTN,U11,Isolated motion I/O option,13,COM
+MOT_RTN,U12,Dual current-limited bridge,2,0V
+MOT_RTN,U13,Bipolar stepper driver,2,0V
+MOT_RTN,U2,Protected power distribution,7,0V
+MR_N,M2,775 geared right,2,-
+MR_N,U12,Dual current-limited bridge,11,B-
+MR_P,M2,775 geared right,1,+
+MR_P,U12,Dual current-limited bridge,10,B+
+PI_USB_C,U2,Protected power distribution,3,PD5V
+PI_USB_C,U3,Raspberry Pi 5,1,USB-C
+PWM_L,U11,Isolated motion I/O option,8,PWM_L
+PWM_L,U12,Dual current-limited bridge,4,PWM1
+PWM_R,U11,Isolated motion I/O option,10,PWM_R
+PWM_R,U12,Dual current-limited bridge,6,PWM2
+RUN_N,U1,Charge / run interlock,8,Return
+RUN_N,U2,Protected power distribution,2,IN-
+RUN_P,U1,Charge / run interlock,7,Fused+
+RUN_P,U2,Protected power distribution,1,IN+
+SP_N,LS1,Enclosed speaker,2,-
+SP_N,U8,USB class D audio module,3,L-
+SP_P,LS1,Enclosed speaker,1,+
+SP_P,U8,USB class D audio module,2,L+
+STA_N,M3,NEMA 17 geared neck,2,A-
+STA_N,U13,Bipolar stepper driver,7,A-
+STA_P,M3,NEMA 17 geared neck,1,A+
+STA_P,U13,Bipolar stepper driver,6,A+
+STB_N,M3,NEMA 17 geared neck,4,B-
+STB_N,U13,Bipolar stepper driver,9,B-
+STB_P,M3,NEMA 17 geared neck,3,B+
+STB_P,U13,Bipolar stepper driver,8,B+
+STEP,U11,Isolated motion I/O option,6,Step
+STEP,U13,Bipolar stepper driver,4,Step
+USB_SERVICE,J4,Captive USB service port,1,USB-A
+USB_SERVICE,U3,Raspberry Pi 5,8,USB3a
+VREF,S1,Latching stop and guards,3,Aux_in
+VREF,S2,Local keys and reset,1,Input
+VREF,U1,Charge / run interlock,9,Aux_in
+VREF,U9,Nano 33 IoT,2,3V3

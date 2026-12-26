@@ -1,0 +1,41 @@
+Bundle,Reference,Module,Position,Endpoint
+A0_DIAG,U5,Pi 5 / local web client,7,DEBUG
+A0_DIAG,U6,P1 board / A0 circuit,1,IN
+ARDUINO_LINK,U6,P1 board / A0 circuit,2,MCU
+ARDUINO_LINK,U7,Arduino / diagnostic only,1,CTRL
+ATX24,PS1,SFX 750 W / dock only,1,ATX24
+ATX24,U1,Mini ITX host / x86-64,1,MAIN
+CARD_X16,U2,Qualified x16 riser,2,SLOT
+CARD_X16,U3,RTX 3060 Gaming X Trio,1,SLOT
+CSI,DS2,Chest camera,1,CSI
+CSI,U5,Pi 5 / local web client,4,CAM
+DRIVE_OFF,J1,A0 guard chain / open,2,NC
+DRIVE_OFF,X1,Disconnected boundary,1,OPEN
+EPS12V,PS1,SFX 750 W / dock only,2,CPU8
+EPS12V,U1,Mini ITX host / x86-64,2,CPU
+ETH_LOCAL,U1,Mini ITX host / x86-64,4,LAN
+ETH_LOCAL,U5,Pi 5 / local web client,1,LAN
+GUARD_EN,J1,A0 guard chain / open,1,IN
+GUARD_EN,U7,Arduino / diagnostic only,2,REQUEST
+LCD_DSI,DS1,Chest LCD / 5 in,1,DSI
+LCD_DSI,U5,Pi 5 / local web client,3,LCD
+M2,U1,Mini ITX host / x86-64,7,SSD
+M2,U4,NVMe / model store,1,SLOT
+MIC_IN,DS3,Microphone module,1,USB
+MIC_IN,U5,Pi 5 / local web client,5,MIC
+PCIE_A,PS1,SFX 750 W / dock only,3,GPU_A
+PCIE_A,U3,RTX 3060 Gaming X Trio,2,PWR1
+PCIE_B,PS1,SFX 750 W / dock only,4,GPU_B
+PCIE_B,U3,RTX 3060 Gaming X Trio,3,PWR2
+PCIE_X16,U1,Mini ITX host / x86-64,3,SLOT
+PCIE_X16,U2,Qualified x16 riser,1,HOST
+PI_5V,M1,Battery & charger block A0,2,USB-C
+PI_5V,U5,Pi 5 / local web client,2,USB-C
+PI_POWER,BT1,A0 protected pack domain,1,LOGIC
+PI_POWER,M1,Battery & charger block A0,1,LOGIC_IN
+PWM_IN,F1,92 mm intake,1,PWM
+PWM_IN,U1,Mini ITX host / x86-64,5,FAN1
+PWM_OUT,F2,92 mm exhaust,1,PWM
+PWM_OUT,U1,Mini ITX host / x86-64,6,FAN2
+SPK_OUT,LS1,Speaker and amp,1,USB
+SPK_OUT,U5,Pi 5 / local web client,6,SPK
