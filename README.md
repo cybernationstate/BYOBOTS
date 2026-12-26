@@ -1,5 +1,7 @@
 # SSOTABOTS
 
+[![Pip shares a glowing puzzle block with a child, Kabosu P1G gives a high five, and Riff-Deck plays music for dancers at a neon rooftop festival.](images/SSOTABOTS-Party.jpg)](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.png)
+
 Three independently runnable robot simulators share a C++20 motion engine, a mobile console and optional ROS 2 transport. Each directory contains its own sources, configuration, controls, design files, test evidence and Git history bundle.
 
 | [Pip](Pip/) | [Kabosu P1G](Kabosu-P1G/) | [Riff-Deck](Riff-Deck/) |
@@ -9,7 +11,7 @@ Three independently runnable robot simulators share a C++20 motion engine, a mob
 | 22 axes · 25 maneuvers | 23 axes · 63 menu entries | 16 axes · 13 maneuvers |
 | [Guide](Pip/Guide.pdf) · [Console](Pip/Console.html) · [STEP](Pip/mechanical/gpu/Pip.step) | [Guide](Kabosu-P1G/Guide.pdf) · [Console](Kabosu-P1G/Console.html) · [STEP](Kabosu-P1G/mechanical/gpu/Kabosu_P1G_R3.step) | [Guide](Riff-Deck/Guide.pdf) · [Console](Riff-Deck/Console.html) · [STEP](Riff-Deck/mechanical/Riff-Deck.step) |
 
-[Download all 24 images in PNG and JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Browse individual images and direct downloads](images/README.md)
+[Download all 25 images in PNG and JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Browse individual images and direct downloads](images/README.md)
 
 ## Run offline
 

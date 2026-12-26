@@ -4,6 +4,12 @@
 
 Use **JPEG** for a standard photo viewer or **PNG** for lossless screenshots, board details and transparent renders. The links below open the image bytes directly. Use **Save image as** on the image. If a network blocks the image host, download the [repository ZIP](https://github.com/cybernationstate/SSOTABOTS/archive/refs/heads/main.zip) and open the files locally.
 
+## Rooftop festival
+
+| Image | JPEG | PNG |
+| --- | --- | --- |
+| Pip, Kabosu P1G and Riff-Deck | [JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.jpg) | [PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.png) |
+
 ## Pip
 
 | Image | JPEG | PNG |
