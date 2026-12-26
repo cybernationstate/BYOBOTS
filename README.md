@@ -4,10 +4,12 @@ Three independently runnable robot simulators share a C++20 motion engine, a mob
 
 | [Pip](Pip/) | [Kabosu P1G](Kabosu-P1G/) | [Riff-Deck](Riff-Deck/) |
 | :---: | :---: | :---: |
-| ![Pip rover](Pip/mechanical/gpu/Hero.png) | ![Kabosu quadruped](Kabosu-P1G/mechanical/gpu/Hero.png) | ![Riff-Deck octocopter](Riff-Deck/mechanical/Flight.png) |
+| ![Pip rover](images/Pip/mechanical/gpu/Hero.jpg) | ![Kabosu quadruped](images/Kabosu-P1G/mechanical/gpu/Hero.jpg) | ![Riff-Deck octocopter](images/Riff-Deck/mechanical/Flight.jpg) |
 | Wheeled companion | Shiba quadruped | Amp Cruiser octocopter |
 | 22 axes · 25 maneuvers | 23 axes · 63 menu entries | 16 axes · 13 maneuvers |
 | [Guide](Pip/Guide.pdf) · [Console](Pip/Console.html) · [STEP](Pip/mechanical/gpu/Pip.step) | [Guide](Kabosu-P1G/Guide.pdf) · [Console](Kabosu-P1G/Console.html) · [STEP](Kabosu-P1G/mechanical/gpu/Kabosu_P1G_R3.step) | [Guide](Riff-Deck/Guide.pdf) · [Console](Riff-Deck/Console.html) · [STEP](Riff-Deck/mechanical/Riff-Deck.step) |
+
+[Download all 24 images in PNG and JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Browse individual images and direct downloads](images/README.md)
 
 ## Run offline
 
@@ -27,7 +29,7 @@ Run `sh Riff-Deck/run.sh` on Linux x86-64 or open `Riff-Deck\Start.cmd` on Windo
 
 To try Riff-Deck’s prize exercise, open **Tools → Prize hatch**, issue a QR ticket while stopped on the ground and scan its saved image. Switch to Manual, return to the hatch panel and choose **Hover over mat**. Check the simulated area is clear and select **Open bottom hatch once**. The underside view follows the packet while the aircraft holds its height.
 
-![Simulated QR redemption and bottom release at 0.70 m](Riff-Deck-Hatch.png)
+![Simulated QR redemption and bottom release at 0.70 m](images/Riff-Deck-Hatch.jpg)
 
 ## Build the native host
 

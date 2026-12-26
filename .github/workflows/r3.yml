@@ -28,3 +28,22 @@ jobs:
             python3 "$product/tests/weights_test.py"
             python3 "$product/scripts/banks.py" --check
           done
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check image ZIP, links, Chrome and Firefox
+        run: python3 .github/scripts/check_images.py google-chrome firefox
+      - name: Verify public preview and ZIP downloads against the checkout
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in images/Pip/mechanical/gpu/Hero.jpg images/Kabosu-P1G/mechanical/gpu/Hero.jpg images/Riff-Deck/mechanical/Flight.jpg images/Riff-Deck-Hatch.jpg images/SSOTABOTS-Images.zip; do
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --max-time 30 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$f" -o "$RUNNER_TEMP/image-check"
+            cmp "$RUNNER_TEMP/image-check" "$f"
+            echo "Verified $f"
+          done
