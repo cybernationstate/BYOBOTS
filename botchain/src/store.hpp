@@ -1,14 +1,15 @@
 #pragma once
-#include "ledger.hpp"
+#include "device.hpp"
 #include <cerrno>
 #include <fcntl.h>
 #include <filesystem>
 #include <fstream>
+#include <optional>
 #include <sys/file.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace robotdoge {
+namespace botchain {
 namespace fs = std::filesystem;
 struct File {
   int fd;
@@ -82,21 +83,29 @@ struct Store {
   fs::path dir;
   File process;
   string robot, code, encrypted, primary, fallback;
+  Card card;
   std::unique_ptr<Chain> chain;
-  std::unique_ptr<Pair> producer;
+  std::unique_ptr<Device> device;
   vector<Tx> pool;
+  std::map<string, char> routes;
   std::set<string> busy;
-  bool follower;
-  u64 last;
+  std::optional<Block> proposal;
+  unsigned index = 0;
+  bool follower = false;
+  u64 last = 0;
+  const Network &network() const {
+    check(bool(chain), "install the approved genesis file");
+    return chain->genesis;
+  }
   Store(const fs::path &root, int profile, const fs::path &join)
       : dir(secure_dir(root)),
         process(open((dir / "lock").c_str(),
-                     O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0600)),
-        follower(!join.empty()), last(seconds()) {
+                     O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0600)) {
     check(!flock(process.fd, LOCK_EX | LOCK_NB), "wallet directory in use");
     check(profile >= 0 && profile <= 2, "unknown product");
     if (!fs::exists(dir / "identity")) {
-      check(!fs::exists(dir / "wallet.rdv"), "lost robot identity");
+      check(!fs::exists(dir / "wallet.bcv") && join.empty(),
+            "enroll this robot first");
       save(dir / "identity",
            std::to_string(profile) + "-" + hex(random_bytes(16)));
     }
@@ -104,66 +113,78 @@ struct Store {
     check(robot.size() == 34 &&
               robot.starts_with(std::to_string(profile) + "-"),
           "wrong robot profile");
-    if (follower) {
-      auto g = Network::parse(load(join));
-      chain = std::make_unique<Chain>(g);
-    }
-    if (fs::exists(dir / "wallet.rdv")) {
-      auto file = load(dir / "wallet.rdv");
+    if (fs::exists(dir / "wallet.bcv")) {
+      auto file = load(dir / "wallet.bcv");
+      Wipe wipe{file};
       Reader r{file};
-      check(r.get(4) == "RDW1");
-      auto g = Network::parse(r.part(2000));
-      primary = r.get(32);
-      fallback = r.get(32);
-      encrypted = r.part(80000);
-      if (follower) {
-        check(chain->genesis.id() == g.id() && r.num(1) == 0,
-              "wrong joined network");
-      } else {
-        check(r.num(1) == 1, "restart using the original join file");
-        // Block producer is online. It cannot unlock the spending keys.
-        auto k = Pair::restore(r, ML);
-        check(k.program() == g.producer && primary == g.initial,
-              "wrong authority");
-        producer = std::make_unique<Pair>(k);
-        chain = std::make_unique<Chain>(g);
-      }
+      check(r.get(4) == "BCW1");
+      card = Card::parse(r.part(6600));
+      check(card.robot == robot, "wrong robot");
+      primary = card.primary;
+      fallback = card.reserve;
+      encrypted = r.part(70000);
+      device = std::make_unique<Device>(Device::restore(r.part(20000), card));
       r.done();
-      erase(file);
+      if (!fs::exists(dir / "robot.card"))
+        save(dir / "robot.card", card.encode());
+      check(load(dir / "robot.card") == card.encode(), "card mismatch");
+      auto path = dir / "network.bin";
+      check(!join.empty() || fs::exists(path),
+            "enrolled robot needs --network");
+      auto bytes = load(join.empty() ? path : join, 128000);
+      if (fs::exists(path))
+        check(load(path, 128000) == bytes, "network change refused");
+      attach(Network::parse(bytes));
       recover();
+      if (!fs::exists(path))
+        save(path, bytes);
+    } else {
+      check(join.empty() && !fs::exists(dir / "network.bin") &&
+                !fs::exists(dir / "robot.card"),
+            "missing enrolled wallet");
     }
     code = hex(random_bytes(16));
     save(dir / "owner.code", code + "\n");
   }
-  string aad() const {
-    return "RobotDoge-wallet/1" + robot + chain->genesis.id() + primary +
-           fallback;
+  void attach(Network g) {
+    index = g.owner(primary);
+    check(g.members[index].encode() == card.encode(),
+          "robot not on this BotChain");
+    for (auto &c : g.members)
+      decode_cert(c.transport);
+    follower = index != 0;
+    chain = std::make_unique<Chain>(std::move(g));
+    last = chain->at;
   }
-  void enroll(string_view password) {
-    check(encrypted.empty() && !fs::exists(dir / "wallet.rdv"),
+  string aad() const { return "BotChain-wallet/1" + hash(card.encode()); }
+  void enroll(string_view password, bool provision = false) {
+    check(encrypted.empty() && !fs::exists(dir / "wallet.bcv"),
           "already enrolled");
     VaultKeys keys{Pair::make(), Pair::make(SLH)};
     primary = lock(keys.ml);
     fallback = lock(keys.slh);
-    if (!follower) {
-      producer = std::make_unique<Pair>(Pair::make());
-      chain = std::make_unique<Chain>(Network{primary, producer->program()});
-    }
-    string plain = keys.encode();
+    device = std::make_unique<Device>(Device::create());
+    card = device->card(robot, primary, fallback);
+    auto plain = keys.encode();
     Wipe w{plain};
     auto cipher = vault(true, plain, password, aad());
-    string file = "RDW1" + field(chain->genesis.encode()) + primary + fallback +
-                  field(cipher) + char(!follower);
-    Wipe clean{file};
+    auto file = "BCW1" + field(card.encode()) + field(cipher);
+    Wipe wipe{file};
     file.reserve(98000);
-    if (producer)
-      producer->append_secret(file);
-    save(dir / "wallet.rdv", file);
+    auto online = device->encode();
+    Wipe guard{online};
+    file += le(online.size(), 4);
+    file += online;
+    save(dir / "wallet.bcv", file);
     encrypted = cipher;
-    save(dir / "network.bin", chain->genesis.encode());
+    save(dir / "robot.card", card.encode());
+    if (!provision) {
+      attach(Network{seconds(), {card}});
+      save(dir / "network.bin", network().encode());
+    }
   }
   VaultKeys unlock(string_view password) const {
-    check(!encrypted.empty(), "wallet not created");
+    check(!encrypted.empty(), "create a wallet first");
     auto k = VaultKeys::decode(vault(false, encrypted, password, aad()));
     check(lock(k.ml) == primary && lock(k.slh) == fallback, "key mismatch");
     return k;
@@ -180,33 +201,35 @@ struct Store {
     }
     for (size_t i = 1; i <= blocks; i++)
       chain->connect(Block::parse(load(block_file(i), WEIGHT)), seconds());
-    if (chain->height)
-      last = chain->at;
+    last = chain->at;
     if (fs::exists(dir / "pending.bin")) {
       auto p = load(dir / "pending.bin", WEIGHT);
       Reader r{p};
       while (!r.v.empty()) {
+        auto route = r.get(1)[0];
         auto tx = Tx::parse(r.part(180000));
-        // A crash between block and mempool writes may leave a confirmed spend
-        // here.
         if (std::all_of(tx.inputs.begin(), tx.inputs.end(),
                         [&](auto &i) { return chain->coins.contains(i); }))
-          admit(tx, false);
+          admit(tx, false, route);
       }
     }
-    if (!fs::exists(dir / "network.bin"))
-      save(dir / "network.bin", chain->genesis.encode());
-    check(load(dir / "network.bin") == chain->genesis.encode(),
-          "network file mismatch");
+    if (!follower && fs::exists(dir / "proposal.bin")) {
+      auto b = Block::parse(load(dir / "proposal.bin", WEIGHT));
+      if (b.height > chain->height) {
+        chain->preview(b, seconds(), false);
+        proposal = std::move(b);
+      }
+    }
   }
-  static string serialize_pool(const vector<Tx> &items) {
+  string serialize_pool(const vector<Tx> &items) {
     string p;
     for (auto &t : items)
-      p += field(t.wire());
+      p += routes.at(t.id()) + field(t.wire());
     return p;
   }
-  bool admit(const Tx &tx, bool write = true) {
-    check(chain != nullptr);
+  bool admit(const Tx &tx, bool write = true, char route = 'a') {
+    check(route == 'a' || route == 'i' || route == 'r',
+          "invalid submission route");
     auto id = tx.id();
     for (auto &t : pool)
       if (t.id() == id) {
@@ -215,8 +238,8 @@ struct Store {
       }
     for (auto &i : tx.inputs)
       check(!busy.contains(i), "input reserved");
-    tx.validate(chain->genesis.id(), chain->coins);
-    size_t base = 124, total = 2644;
+    network().validate(tx, chain->coins);
+    size_t base = 121, total = 121 + network().members.size() * 2525;
     for (auto &t : pool) {
       base += t.base().size() + 4;
       total += t.wire().size() + 4;
@@ -226,8 +249,14 @@ struct Store {
           "pending block full");
     auto next = pool;
     next.push_back(tx);
-    if (write)
-      save(dir / "pending.bin", serialize_pool(next));
+    routes[id] = route;
+    try {
+      if (write)
+        save(dir / "pending.bin", serialize_pool(next));
+    } catch (...) {
+      routes.erase(id);
+      throw;
+    }
     pool.swap(next);
     for (auto &i : tx.inputs)
       busy.insert(i);
@@ -242,24 +271,80 @@ struct Store {
       if (std::all_of(t.inputs.begin(), t.inputs.end(),
                       [&](auto &i) { return next.coins.contains(i); })) {
         waiting.push_back(t);
-        active.insert(t.inputs.begin(), t.inputs.end());
+        for (auto &i : t.inputs)
+          active.insert(i);
       }
     check(!fs::exists(block_file(next.height)), "block already exists");
     save(block_file(next.height), b.wire());
-    *chain = std::move(next);
     last = b.at;
+    *chain = std::move(next);
     busy.swap(active);
     pool.swap(waiting);
+    std::set<string> remain;
+    for (auto &t : pool)
+      remain.insert(t.id());
+    std::erase_if(routes,
+                  [&](auto &item) { return !remain.contains(item.first); });
+    proposal.reset();
     save(dir / "pending.bin", serialize_pool(pool));
   }
-  bool produce(u64 now) {
-    if (!producer || pool.empty() || now < last + SPACING)
+  // Write the vote to disk before releasing it. Across restarts an honest
+  // validator will only vote for the same header at this height.
+  string sign_once(const Block &b) {
+    auto file = dir / "vote.bin";
+    if (fs::exists(file)) {
+      auto old = load(file, 2700);
+      Reader r{old};
+      auto height = r.num();
+      auto id = r.get(32), proof = r.part(2520);
+      r.done();
+      check(height <= b.height, "vote rollback");
+      if (height == b.height) {
+        check(id == b.id(), "conflicting proposal");
+        chain->verify_vote(b, index, proof);
+        return proof;
+      }
+    }
+    auto proof = device->signing.proof(b.message(network().id()));
+    save(file, le(b.height) + b.id() + field(proof));
+    return proof;
+  }
+  string vote_for(const Block &b, u64 now) {
+    check(follower && b.votes.size() == 1);
+    chain->preview(b, now, false);
+    return sign_once(b);
+  }
+  bool accept_vote(unsigned peer, const string &id, const string &proof,
+                   u64 now) {
+    check(!follower && peer != 0);
+    if (!proposal || proposal->id() != id)
       return false;
-    Block b{chain->height + 1, now, chain->tip, pool, {}};
-    b.proof = producer->proof(b.message(chain->genesis.id()));
-    commit(b, now);
+    chain->verify_vote(*proposal, peer, proof);
+    proposal->votes.emplace(peer, proof);
+    if (proposal->votes.size() < network().quorum())
+      return false;
+    auto ready = *proposal;
+    commit(ready, now);
     return true;
   }
+  bool produce(u64 now) {
+    if (follower || !chain || pool.empty() || now < last + SPACING)
+      return false;
+    if (!proposal) {
+      Block b{chain->height + 1, now, chain->tip, pool, {}};
+      // Store the leader's signed proposal before it becomes visible to peers.
+      b.votes.emplace(0, device->signing.proof(b.message(network().id())));
+      chain->preview(b, now, false);
+      save(dir / "proposal.bin", b.wire());
+      proposal = std::move(b);
+    }
+    if (proposal->votes.size() < network().quorum())
+      return false;
+    auto ready = *proposal;
+    commit(ready, now);
+    return true;
+  }
+
   u64 available(const string &commitment) const {
     u64 total = 0;
     for (auto &[key, out] : chain->coins)
@@ -276,6 +361,7 @@ struct Store {
     Tx tx;
     tx.chain = chain->genesis.id();
     tx.outputs.push_back({value, destination(tx.chain, to)});
+    network().owner(tx.outputs[0].commitment);
     u64 cost = value + FEE, total = 0;
     vector<std::pair<u64, string>> candidates;
     for (auto &[i, o] : chain->coins)
@@ -295,4 +381,4 @@ struct Store {
     return tx;
   }
 };
-} // namespace robotdoge
+} // namespace botchain

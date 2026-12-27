@@ -72,11 +72,11 @@ public:
           request({{"op", "frame"}, {"axes", next}});
         });
     status = create_publisher<Text>("sota/status", q);
-    ledger_status = create_publisher<Text>("sota/robotdoge/status", q);
+    ledger_status = create_publisher<Text>("sota/botchain/status", q);
     ledger_timer = create_wall_timer(std::chrono::seconds(1), [this]() {
       if (!hub.ledger_enabled.load()) return;
       Text t;
-      t.data = J{{"network", "robotdoge-test"}, {"height", hub.ledger_height.load()},
+      t.data = J{{"network", "botchain"}, {"height", hub.ledger_height.load()},
                  {"pending", hub.ledger_pending.load()}, {"healthy", hub.ledger_ok.load()}}.dump();
       ledger_status->publish(t);
     });

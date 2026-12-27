@@ -1,6 +1,6 @@
 #include "store.hpp"
 #include <iostream>
-using namespace robotdoge;
+using namespace botchain;
 namespace {
 int tests = 0;
 void expect(bool ok) {
@@ -18,7 +18,7 @@ template <class F> void rejects(F f) {
 }
 struct Temporary {
   fs::path dir =
-      fs::temp_directory_path() / ("robotdoge-" + hex(random_bytes(16)));
+      fs::temp_directory_path() / ("botchain-" + hex(random_bytes(16)));
   ~Temporary() {
     std::error_code error;
     fs::remove_all(dir, error);
@@ -43,7 +43,12 @@ void test() {
     Store leader(tmp.dir, 1, {});
     rejects([&] { Store also(tmp.dir, 1, {}); });
     leader.enroll(password);
-    expect(load(tmp.dir / "wallet.rdv").find(password) == string::npos);
+    expect(load(tmp.dir / "wallet.bcv").find(password) == string::npos);
+    // Backdate a private genesis before signing any test transactions.
+    auto origin = leader.network();
+    origin.epoch = seconds() - 120;
+    leader.attach(origin);
+    save(tmp.dir / "network.bin", origin.encode());
     oldcode = leader.code;
     auto k = leader.unlock(password);
     rejects([&] { leader.unlock("incorrect passphrase"); });
@@ -109,14 +114,14 @@ void test() {
     expect(!leader.produce(leader.last + 59));
     rejects([&] { leader.payment(addr, 100, ML, k); });
     // Use an injected clock only in this in-process test.
-    leader.last = now - 60;
+    now = leader.last + 60;
     expect(leader.produce(now));
     expect(leader.available(leader.fallback) == 3 * COIN);
     rejects([&] { leader.admit(tx); });
     auto block = Block::parse(load(leader.block_file(1)));
     auto blank = Chain(chain.genesis);
     auto corrupt = block;
-    corrupt.proof.back() ^= 1;
+    corrupt.votes.at(0).back() ^= 1;
     rejects([&] { blank.connect(corrupt, now); });
     corrupt = block;
     corrupt.txs[0].signatures[0].proof.back() ^= 1;

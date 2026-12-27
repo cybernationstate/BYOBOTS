@@ -1,0 +1,4 @@
+#pragma once
+namespace botchain {
+inline constexpr char mobile[] = R"BC_PAGE(@WALLET_UI@)BC_PAGE";
+}

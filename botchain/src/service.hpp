@@ -3,66 +3,9 @@
 #include "wallet_page.hpp"
 #include <optional>
 
-namespace robotdoge {
-// Only a second, unmodified regtest wallet can be reached here. No arbitrary
-// RPC.
-struct Core {
-  fs::path dir;
-  int port;
-  Json rpc(string method, Json params = Json::array()) const {
-    auto cookie = load(dir / "core/regtest/.cookie", 256);
-    Wipe clean{cookie};
-    check(cookie.starts_with("__cookie__:") && cookie.size() == 75,
-          "regtest cookie unavailable");
-    httplib::Client local("127.0.0.1", port);
-    local.set_basic_auth("__cookie__", cookie.substr(11));
-    local.set_connection_timeout(2);
-    local.set_read_timeout(6);
-    local.set_follow_location(false);
-    auto reply = local.Post("/",
-                            Json{{"jsonrpc", "1.0"},
-                                 {"id", "robot"},
-                                 {"method", method},
-                                 {"params", params}}
-                                .dump(),
-                            "application/json");
-    check(reply && reply->status == 200, "regtest RPC failed");
-    auto data = Json::parse(reply->body);
-    check(data.at("error").is_null(), "regtest RPC error");
-    return data.at("result");
-  }
-  void guard() const {
-    check(port && rpc("getblockchaininfo").at("chain") == "regtest" &&
-              rpc("getblockhash", {0}) == "3d2160a3b5dc4a9d62e7e66a295f70313ac8"
-                                          "08440ef7400d6c0772171ce973a5",
-          "regtest only");
-  }
-  Json summary() const {
-    guard();
-    auto file = dir / "regtest.address";
-    if (!fs::exists(file))
-      save(file, rpc("getnewaddress").get<string>());
-    auto a = load(file, 128);
-    check(rpc("validateaddress", {a}).value("ismine", false),
-          "unexpected regtest wallet");
-    return {{"address", a},
-            {"balance", rpc("getbalance")},
-            {"blocks", rpc("getblockcount")}};
-  }
-  void valid(const string &dest) const {
-    guard();
-    check(dest.size() <= 64 &&
-              rpc("validateaddress", {dest}).at("isvalid") == true,
-          "invalid regtest address");
-  }
-  string send(const string &to, u64 value) const {
-    valid(to);
-    return rpc("sendtoaddress", {to, format(value)}).get<string>();
-  }
-};
-
+namespace botchain {
 struct Order {
-  string token, to, policy;
+  string token, to, policy, route;
   u64 quantity;
   std::chrono::steady_clock::time_point expires;
 };
@@ -71,22 +14,18 @@ struct Service {
   std::mutex guard;
   Store db;
   Peer peer;
-  Core core;
   string client, session;
   Time::time_point until{}, retry{};
   std::optional<Order> order;
-  explicit Service(const Json &a, int profile)
-      : db(a.at("wallet-dir").get<string>(), profile,
-           a.value("wallet-join", "")),
-        peer(db, guard),
-        core{db.dir, a.contains("core-port") ? port_of(a, "core-port") : 0} {
-    peer.start(a);
+  explicit Service(const Json &a, int profile, Board board)
+      : db(a.at("wallet-dir").get<string>(), profile, a.value("network", "")),
+        peer(db, guard) {
+    peer.start(a, std::move(board));
   }
   Json status() const {
     Json j = {{"robot", db.robot},
               {"enrolled", !db.encrypted.empty()},
-              {"core", bool(core.port)},
-              {"network", "RobotDoge test"}};
+              {"network", "BotChain"}};
     if (db.encrypted.empty())
       return j;
     auto chain = db.chain->genesis.id();
@@ -95,7 +34,15 @@ struct Service {
               {"height", c.height},
               {"tip", hex(c.tip)},
               {"pending", db.pool.size()},
-              {"role", db.follower ? "replica" : "producer"},
+              {"role", db.follower ? "validator" : "proposer"},
+              {"members", db.network().members.size()},
+              {"quorum", db.network().quorum()},
+              {"votes", db.proposal ? db.proposal->votes.size() : 0},
+              {"ip", peer.ip.load()},
+              {"rf", peer.rf.load()},
+              {"internet", peer.internet},
+              {"radio", peer.radio},
+              {"sessions", peer.sessions.load()},
               {"healthy", peer.healthy.load()},
               {"address", address(chain, db.primary)},
               {"reserve", address(chain, db.fallback)},
@@ -110,7 +57,7 @@ struct Service {
         if (o.commitment == db.primary || o.commitment == db.fallback)
           received += o.value;
       for (auto &w : t.signatures) {
-        auto commitment = hash("RobotDoge-PQ/1/lock" + w.program);
+        auto commitment = hash("BotChain/1/lock" + w.program);
         sent |= commitment == db.primary || commitment == db.fallback;
       }
       if ((sent || received) && history.size() < 12)
@@ -171,29 +118,29 @@ struct Service {
       return status();
     }
     check(!db.encrypted.empty(), "create a wallet first");
-    if (op == "regtest")
-      return core.summary();
     if (op == "review") {
       order.reset();
       string policy = j.at("policy"), to = j.at("to");
       u64 value = amount(j.at("amount").get<string>());
-      check(policy == "m" || policy == "s" || policy == "core",
-            "unknown policy");
-      if (policy == "core")
-        core.valid(to);
-      else {
-        destination(db.chain->genesis.id(), to);
-        check(db.available(policy == "m" ? db.primary : db.fallback) >=
-                  value + FEE,
-              "insufficient available balance");
-      }
-      order = Order{hex(random_bytes(24)), to, policy, value,
+      check(policy == "m" || policy == "s", "unknown policy");
+      string route = j.value("route", "auto");
+      check(route == "auto" ||
+                (db.follower && ((route == "internet" && peer.internet) ||
+                                 (route == "radio" && !peer.radio.empty()))),
+            "route unavailable");
+      auto recipient = db.network().owner(destination(db.network().id(), to));
+      check(db.available(policy == "m" ? db.primary : db.fallback) >=
+                value + FEE,
+            "insufficient available balance");
+      order = Order{hex(random_bytes(24)),         to, policy, route, value,
                     now + std::chrono::seconds(60)};
       return {{"review", order->token},
               {"to", to},
               {"amount", format(value)},
-              {"fee", policy == "core" ? "Core regtest fee" : format(FEE)},
-              {"policy", policy}};
+              {"fee", format(FEE)},
+              {"recipient", db.network().members[recipient].robot},
+              {"policy", policy},
+              {"route", route}};
     }
     check(op == "confirm" && order && order->expires > now &&
               equal(order->token, j.at("review").get_ref<const string &>()),
@@ -206,17 +153,14 @@ struct Service {
     Wipe clean{pw};
     auto keys = db.unlock(pw);
     retry = Time::time_point{};
-    if (approved.policy == "core")
-      return {{"txid", core.send(approved.to, approved.quantity)},
-              {"network", "Dogecoin regtest"}};
     auto tx =
         db.payment(approved.to, approved.quantity, approved.policy.at(0), keys);
-    check(db.admit(tx), "already queued");
+    check(db.admit(tx, true, approved.route.at(0)), "already queued");
     peer.update();
     return {{"txid", hex(tx.id())},
             {"wtxid", hex(tx.wid())},
             {"weight", tx.weight()},
-            {"network", "RobotDoge test"}};
+            {"network", "BotChain"}};
   }
 };
-} // namespace robotdoge
+} // namespace botchain

@@ -7,13 +7,15 @@ __pycache__/
 *.part
 .DS_Store
 
-# Keep local wallet, ledger and test-node credentials out of the source tree.
+# BotChain state belongs in a private directory outside the checkout.
 owner.code
-wallet.rdv
+wallet.bcv
 network.bin
 block-*.bin
 pending.bin
-regtest.address
-.cookie
-wallet.dat
-regtest/
+robot.card
+validator.bin
+proposal.bin
+vote.bin
+identity
+peer.crt
