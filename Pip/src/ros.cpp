@@ -12,7 +12,8 @@ class Controller : public rclcpp::Node {
   rclcpp::Subscription<Text>::SharedPtr command;
   rclcpp::Subscription<Twist>::SharedPtr drive;
   rclcpp::Subscription<Joint>::SharedPtr motion;
-  rclcpp::Publisher<Text>::SharedPtr status;
+  rclcpp::Publisher<Text>::SharedPtr status, ledger_status;
+  rclcpp::TimerBase::SharedPtr ledger_timer;
   rclcpp::Publisher<Joint>::SharedPtr joints;
   rclcpp::TimerBase::SharedPtr timer;
   vector<string> names;
@@ -71,6 +72,14 @@ public:
           request({{"op", "frame"}, {"axes", next}});
         });
     status = create_publisher<Text>("sota/status", q);
+    ledger_status = create_publisher<Text>("sota/robotdoge/status", q);
+    ledger_timer = create_wall_timer(std::chrono::seconds(1), [this]() {
+      if (!hub.ledger_enabled.load()) return;
+      Text t;
+      t.data = J{{"network", "robotdoge-test"}, {"height", hub.ledger_height.load()},
+                 {"pending", hub.ledger_pending.load()}, {"healthy", hub.ledger_ok.load()}}.dump();
+      ledger_status->publish(t);
+    });
     joints = create_publisher<Joint>("sota/normalized_output", q);
     timer = create_wall_timer(std::chrono::milliseconds(50), [this]() {
       auto s = hub.call({{"op", "state"}}, "ros");
@@ -88,6 +97,7 @@ public:
 };
 int main(int argc, char **argv) {
   rclcpp::init(argc, argv);
+  int result = 0;
   auto root = fs::current_path();
   Hub h(root, read(root / "product.json").at("profile"));
   auto node = std::make_shared<Controller>(h);
@@ -133,7 +143,10 @@ int main(int argc, char **argv) {
     return !(observed > 0 && s.at("mode") == 0);
   }
   if (argc >= 2 && string(argv[1]) == "--console") {
-    std::thread ros([&] { rclcpp::spin(node); });
+    std::thread ros([&] {
+      rclcpp::spin(node);
+      h.shutdown_requested = true;
+    });
     J a = J::object();
     for (int i = 2; i + 1 < argc; i += 2) {
       string k = argv[i];
@@ -141,11 +154,13 @@ int main(int argc, char **argv) {
         a[k.substr(2)] = argv[i + 1];
     }
     try {
-      serve(h, a);
+      result = serve(h, a);
     } catch (const std::exception &e) {
+      result = 2;
       std::cerr << e.what() << std::endl;
     }
-    rclcpp::shutdown();
+    if (rclcpp::ok())
+      rclcpp::shutdown();
     ros.join();
   } else
     rclcpp::spin(node);
@@ -153,4 +168,5 @@ int main(int argc, char **argv) {
   clock.join();
   if (rclcpp::ok())
     rclcpp::shutdown();
+  return result;
 }

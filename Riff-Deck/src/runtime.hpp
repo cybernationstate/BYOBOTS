@@ -1,8 +1,14 @@
 #pragma once
 #include "field.hpp"
+#include <atomic>
 namespace sota {
 struct Hub {
   fs::path root;
+  std::atomic<bool> shutdown_requested{false};
+  // Public liveness only. The control API and ROS never handle wallet keys.
+  std::atomic<bool> ledger_enabled{false}, ledger_ok{false};
+  std::atomic<uint64_t> ledger_height{0};
+  std::atomic<unsigned> ledger_pending{0};
   std::mutex lock;
   Bot bot;
   Prize prize;

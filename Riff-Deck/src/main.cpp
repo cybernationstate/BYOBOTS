@@ -99,7 +99,8 @@ int main(int argc, char **argv) try {
     std::cout << "SOTABOTS 3   --self-test --replay --infer NAME [--input "
                  "file.json] --fit [--output new.f32] --job job.json --mcp "
                  "--ask TEXT --profile 0..3 --port PORT --bind IP --cert PEM "
-                 "--key PEM --camera latest.jpg --modem TTY --rx-port PORT --no-open\n";
+                 "--key PEM --camera latest.jpg --modem TTY --rx-port PORT --no-open\n"
+                 "Optional Linux test wallet: --wallet-dir /absolute/private/path [--core-port PORT]\n";
     return 0;
   }
   auto root =

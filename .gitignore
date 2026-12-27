@@ -6,3 +6,14 @@ __pycache__/
 *.pem
 *.part
 .DS_Store
+
+# Keep local wallet, ledger and test-node credentials out of the source tree.
+owner.code
+wallet.rdv
+network.bin
+block-*.bin
+pending.bin
+regtest.address
+.cookie
+wallet.dat
+regtest/

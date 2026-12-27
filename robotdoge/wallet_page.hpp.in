@@ -1,0 +1,4 @@
+#pragma once
+namespace robotdoge {
+inline constexpr char mobile[] = R"RD_PAGE(@WALLET_UI@)RD_PAGE";
+}
