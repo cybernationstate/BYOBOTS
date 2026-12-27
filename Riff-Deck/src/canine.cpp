@@ -5,7 +5,7 @@ namespace {
 const double l1 = std::hypot(.048, .161), l2 = std::hypot(.04576, .226);
 const double hip = std::atan2(.048, .161), shin = std::atan2(.04576, .226);
 } // namespace
-extern "C" int kabosu_solve(int front, double dx, double dz, double *q) {
+extern "C" int foxybot_solve(int front, double dx, double dz, double *q) {
   if (!q || std::abs(front) != 1 || !std::isfinite(dx) || !std::isfinite(dz) ||
       std::abs(dx) > .060 || dz < 0 || dz > .08)
     return 0;
@@ -22,7 +22,7 @@ extern "C" int kabosu_solve(int front, double dx, double dz, double *q) {
   q[2] = front * (shin - hip) - knee;
   return std::abs(q[1]) < .95 && std::abs(q[2]) < 1.5;
 }
-extern "C" int kabosu_fk(int front, const double *q, double *out) {
+extern "C" int foxybot_fk(int front, const double *q, double *out) {
   if (!q || !out || std::abs(front) != 1 || q[0] != 0 || !std::isfinite(q[1]) ||
       !std::isfinite(q[2]))
     return 0;

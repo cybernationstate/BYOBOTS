@@ -71,4 +71,4 @@ See src/skills.cpp, assets/flight.json, assets/legs.json and verification/replay
 
 ## Buttons
 
-Look up every button in docs/Maneuvers.csv. A projection is a normalized visualization, not a hardware trajectory. Bittle balance/up and calib/zero share their respective poses. Five named Kabosu movements are synthesized from linkage kinematics. Kabosu pose lock suppresses body travel while showing feet. Drone buttons run finite, authored motion studies. They do not execute vendor autopilots. Story and math activities stay local to the display.
+Look up every button in docs/Maneuvers.csv. A projection is a normalized visualization, not a hardware trajectory. Bittle balance/up and calib/zero share their respective poses. Five named FoxyBot movements are synthesized from linkage kinematics. FoxyBot pose lock suppresses body travel while showing feet. Drone buttons run finite, authored motion studies. They do not execute vendor autopilots. Story and math activities stay local to the display.

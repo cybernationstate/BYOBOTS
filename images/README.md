@@ -1,50 +1,46 @@
-# SSOTABOTS image downloads
+# SSOTABOTS gallery
 
-[Download all images in one ZIP](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip)
+[Download the complete current image set](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Return to the project](../README.md)
 
-Use **JPEG** for a standard photo viewer or **PNG** for lossless screenshots, board details and transparent renders. The links below open the image bytes directly. Use **Save image as** on the image. If a network blocks the image host, download the [repository ZIP](https://github.com/cybernationstate/SSOTABOTS/archive/refs/heads/main.zip) and open the files locally.
+| [Derby](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/Character.jpg) | [FoxyBot](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/Character.jpg) |
+| --- | --- |
+| ![Derby turnaround](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/Character.jpg) | ![FoxyBot turnaround](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/Character.jpg) |
 
-## Rooftop festival
+The camera views below come from the interactive STEP-derived models. Select **Rear** to check the nine tail tips. Select **Sheet** to save the full design reference from either console.
 
-| Image | JPEG | PNG |
+| View | Derby | FoxyBot |
 | --- | --- | --- |
-| Pip, Kabosu P1G and Riff-Deck | [JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.jpg) | [PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.png) |
+| Three-quarter | [Open Derby](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/Model.jpg) | [Open FoxyBot](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/Model.jpg) |
+| Rear | [Open Derby](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/Rear.jpg) | [Open FoxyBot](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/Rear.jpg) |
+| Phone console | [Open Derby](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/Mobile.jpg) | [Open FoxyBot](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/Mobile.jpg) |
+| Cyber Nation badge | [Open Derby](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/CyberNation.jpg) | [Open FoxyBot](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/CyberNation.jpg) |
+| GPU bay | [Open Derby](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/Compute.jpg) | [Open FoxyBot](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/Compute.jpg) |
 
-## Pip
+## Direct downloads
 
-| Image | JPEG | PNG |
-| --- | --- | --- |
-| GPU bay | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Pip/docs/cut.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Pip/docs/cut.png) |
-| Maneuver menu | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Pip/docs/list.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Pip/docs/list.png) |
-| Mobile console | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Pip/docs/phone.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Pip/docs/phone.png) |
-| Channel selection | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Pip/docs/radio.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Pip/docs/radio.png) |
-| Radio carrier PCB | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Pip/hardware/Radio/Radio.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Pip/hardware/Radio/Radio.png) |
-| Reference board | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Pip/hardware/reference/Pip_board.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Pip/hardware/reference/Pip_board.png) |
-| Product render | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Pip/mechanical/gpu/Hero.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Pip/mechanical/gpu/Hero.png) |
-
-## Kabosu P1G
-
-| Image | JPEG | PNG |
-| --- | --- | --- |
-| GPU bay | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Kabosu-P1G/docs/cut.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Kabosu-P1G/docs/cut.png) |
-| Maneuver menu | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Kabosu-P1G/docs/list.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Kabosu-P1G/docs/list.png) |
-| Mobile console | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Kabosu-P1G/docs/phone.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Kabosu-P1G/docs/phone.png) |
-| Channel selection | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Kabosu-P1G/docs/radio.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Kabosu-P1G/docs/radio.png) |
-| Radio carrier PCB | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Kabosu-P1G/hardware/Radio/Radio.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Kabosu-P1G/hardware/Radio/Radio.png) |
-| Reference board | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Kabosu-P1G/hardware/reference/Pip_board.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Kabosu-P1G/hardware/reference/Pip_board.png) |
-| Product render | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Kabosu-P1G/mechanical/gpu/Hero.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Kabosu-P1G/mechanical/gpu/Hero.png) |
-
-## Riff-Deck
-
-| Image | JPEG | PNG |
-| --- | --- | --- |
-| Airborne release sequence | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck-Hatch.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck-Hatch.png) |
-| Hatch control | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/Drop.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/Drop.png) |
-| GPU bay | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/cut.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/cut.png) |
-| Maneuver menu | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/list.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/list.png) |
-| Mobile console | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/phone.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/phone.png) |
-| Channel selection | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/radio.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/radio.png) |
-| Radio carrier PCB | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/hardware/Radio/Radio.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/hardware/Radio/Radio.png) |
-| Reference board | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/hardware/reference/Pip_board.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/hardware/reference/Pip_board.png) |
-| Flight view | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/mechanical/Flight.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/mechanical/Flight.png) |
-| Product render | [Open JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/mechanical/Hero.jpg) | [Open PNG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/mechanical/Hero.png) |
+- [Derby/design/Rink.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/design/Rink.jpg)
+- [Derby/hardware/Radio/Radio.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/hardware/Radio/Radio.png)
+- [FoxyBot/design/Forest.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/design/Forest.jpg)
+- [FoxyBot/hardware/Radio/Radio.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/hardware/Radio/Radio.png)
+- [Riff-Deck-Hatch.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck-Hatch.png)
+- [Riff-Deck/docs/Drop.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/Drop.png)
+- [Riff-Deck/docs/cut.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/cut.png)
+- [Riff-Deck/docs/list.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/list.png)
+- [Riff-Deck/docs/phone.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/phone.png)
+- [Riff-Deck/docs/radio.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/docs/radio.png)
+- [Riff-Deck/hardware/Radio/Radio.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/hardware/Radio/Radio.png)
+- [Riff-Deck/hardware/reference/Pip_board.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/hardware/reference/Pip_board.png)
+- [Riff-Deck/mechanical/Flight.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/mechanical/Flight.png)
+- [Riff-Deck/mechanical/Hero.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Riff-Deck/mechanical/Hero.png)
+- [images/Riff-Deck-Hatch.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck-Hatch.jpg)
+- [images/Riff-Deck/docs/Drop.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/Drop.jpg)
+- [images/Riff-Deck/docs/cut.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/cut.jpg)
+- [images/Riff-Deck/docs/list.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/list.jpg)
+- [images/Riff-Deck/docs/phone.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/phone.jpg)
+- [images/Riff-Deck/docs/radio.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/docs/radio.jpg)
+- [images/Riff-Deck/hardware/Radio/Radio.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/hardware/Radio/Radio.jpg)
+- [images/Riff-Deck/hardware/reference/Pip_board.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/hardware/reference/Pip_board.jpg)
+- [images/Riff-Deck/mechanical/Flight.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/mechanical/Flight.jpg)
+- [images/Riff-Deck/mechanical/Hero.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/Riff-Deck/mechanical/Hero.jpg)
+- [images/SSOTABOTS-Party.jpg](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.jpg)
+- [images/SSOTABOTS-Party.png](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.png)

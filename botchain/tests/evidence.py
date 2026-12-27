@@ -53,7 +53,7 @@ files = [
 ]
 files += list((module / "src").glob("*.hpp")) + [module / "src/node.cpp"]
 files += list((module / "tests").glob("*.cpp")) + list((module / "tests").glob("*.py"))
-for product in ["Pip", "Kabosu-P1G", "Riff-Deck"]:
+for product in ["Derby", "FoxyBot", "Riff-Deck"]:
     files.extend(
         root / product / name
         for name in [

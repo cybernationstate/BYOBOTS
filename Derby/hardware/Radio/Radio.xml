@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>Derby/hardware/Radio/Radio.kicad_sch</source>
+    <date>2026-12-27T03:14:49</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Derby   /   Peer link and 50 ohm receive pad</title>
+        <company>SOTABOTS   /   ENGINEERING SAMPLE</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Derby/hardware/Radio/Radio.kicad_sch</source>
+        <comment number="1" value="BENCH REVIEW ONLY  -  TRANSMIT LINK OPEN"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n X7R</value>
+      <footprint>Radio:0805</footprint>
+      <fields>
+        <field name="Footprint">Radio:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="C" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f565ad82-f24d-5e09-a6fa-848d0c761e3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>1u X7R</value>
+      <footprint>Radio:0805</footprint>
+      <fields>
+        <field name="Footprint">Radio:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="C" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ec1ce95-2c45-5196-9cca-8ba89fcc31b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>M3</value>
+      <footprint>Radio:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Radio:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="Hole" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>669ea008-260c-5189-833f-6c225be20c25</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3</value>
+      <footprint>Radio:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Radio:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="Hole" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c49730b-c60d-5e3e-b628-8caf9566c577</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3</value>
+      <footprint>Radio:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Radio:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="Hole" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6a92212-6510-5e95-a665-1cf288f10fff</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3</value>
+      <footprint>Radio:NPTH</footprint>
+      <fields>
+        <field name="Footprint">Radio:NPTH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="Hole" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e93d9971-8446-558b-8e89-93000bcec887</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>3V3 HOST</value>
+      <footprint>Radio:HDR_2mm_4</footprint>
+      <fields>
+        <field name="Footprint">Radio:HDR_2mm_4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="UART" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b4fe972-513e-5779-be5b-a5aa5813875b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>50R IF IN</value>
+      <footprint>Radio:IF_254</footprint>
+      <fields>
+        <field name="Footprint">Radio:IF_254</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="Port" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86fa564a-9266-531b-b1b4-dcb831bcd866</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>50R IF OUT</value>
+      <footprint>Radio:IF_254</footprint>
+      <fields>
+        <field name="Footprint">Radio:IF_254</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="Port" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a81dcc0-af77-50a3-9904-87c817453c1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP1">
+      <value>TX LINK</value>
+      <footprint>Radio:LINK_2mm</footprint>
+      <fields>
+        <field name="Footprint">Radio:LINK_2mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="Jumper" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5619a1b7-7c08-549a-b56b-7cafb4859c16</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>61R9 1%</value>
+      <footprint>Radio:0805</footprint>
+      <fields>
+        <field name="Footprint">Radio:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="R" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b7ad9a8-057e-5b73-8e57-df7c2a06e3b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>61R9 1%</value>
+      <footprint>Radio:0805</footprint>
+      <fields>
+        <field name="Footprint">Radio:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="R" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3adf934b-e72c-52e8-b083-dbeb86c6db8a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>249R 1%</value>
+      <footprint>Radio:0805</footprint>
+      <fields>
+        <field name="Footprint">Radio:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="R" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab6830e9-90a0-53d2-93cb-0c233436f66c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>Digi XBee 3 TH</value>
+      <footprint>Radio:Digi_TH_20</footprint>
+      <fields>
+        <field name="Footprint">Radio:Digi_TH_20</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Radio" part="XBee" description=""/>
+      <property name="Sheetname" value="Radio"/>
+      <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9295fa54-0271-5feb-82c1-1ae5e06f5618</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Radio" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Radio" part="Hole">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Radio" part="Jumper">
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">Jumper</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="HOST" type="passive"/>
+        <pin num="2" name="DIN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Radio" part="Port">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Port</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IF" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Radio" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Radio" part="UART">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">UART</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="passive"/>
+        <pin num="2" name="RXD" type="passive"/>
+        <pin num="3" name="TXD" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Radio" part="XBee">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">XBee</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="passive"/>
+        <pin num="2" name="DOUT" type="passive"/>
+        <pin num="3" name="DIN" type="passive"/>
+        <pin num="4" name="DIO12" type="passive"/>
+        <pin num="5" name="RESET" type="passive"/>
+        <pin num="6" name="DIO10" type="passive"/>
+        <pin num="7" name="DIO11" type="passive"/>
+        <pin num="8" name="RESERVED" type="passive"/>
+        <pin num="9" name="DTR" type="passive"/>
+        <pin num="10" name="GND" type="passive"/>
+        <pin num="11" name="DIO4" type="passive"/>
+        <pin num="12" name="CTS" type="passive"/>
+        <pin num="13" name="ON_SLEEP" type="passive"/>
+        <pin num="14" name="VREF" type="passive"/>
+        <pin num="15" name="ASSOC" type="passive"/>
+        <pin num="16" name="RTS" type="passive"/>
+        <pin num="17" name="AD3" type="passive"/>
+        <pin num="18" name="AD2" type="passive"/>
+        <pin num="19" name="AD1" type="passive"/>
+        <pin num="20" name="AD0" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Radio">
+      <uri>${KIPRJMOD}/Radio.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3" class="Default">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="VCC_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VCC_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J1" pin="4" pinfunction="GND_4" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GND_10" pintype="passive"/>
+    </net>
+    <net code="3" name="/HOST_RX" class="Default">
+      <node ref="J1" pin="2" pinfunction="RXD_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="DOUT_2" pintype="passive"/>
+    </net>
+    <net code="4" name="/HOST_TX" class="Default">
+      <node ref="J1" pin="3" pinfunction="TXD_3" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="HOST_1" pintype="passive"/>
+    </net>
+    <net code="5" name="/IF_IN" class="Default">
+      <node ref="J2" pin="1" pinfunction="IF_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/IF_OUT" class="Default">
+      <node ref="J3" pin="1" pinfunction="IF_1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+    </net>
+    <net code="7" name="/MODEM_IN" class="Default">
+      <node ref="JP1" pin="2" pinfunction="DIN_2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="DIN_3" pintype="passive"/>
+    </net>
+    <net code="8" name="unconnected-(U1-AD0-Pad20)" class="Default">
+      <node ref="U1" pin="20" pinfunction="AD0_20" pintype="passive+no_connect"/>
+    </net>
+    <net code="9" name="unconnected-(U1-AD1-Pad19)" class="Default">
+      <node ref="U1" pin="19" pinfunction="AD1_19" pintype="passive+no_connect"/>
+    </net>
+    <net code="10" name="unconnected-(U1-AD2-Pad18)" class="Default">
+      <node ref="U1" pin="18" pinfunction="AD2_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="11" name="unconnected-(U1-AD3-Pad17)" class="Default">
+      <node ref="U1" pin="17" pinfunction="AD3_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="12" name="unconnected-(U1-ASSOC-Pad15)" class="Default">
+      <node ref="U1" pin="15" pinfunction="ASSOC_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="13" name="unconnected-(U1-CTS-Pad12)" class="Default">
+      <node ref="U1" pin="12" pinfunction="CTS_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="14" name="unconnected-(U1-DIO4-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="DIO4_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="15" name="unconnected-(U1-DIO10-Pad6)" class="Default">
+      <node ref="U1" pin="6" pinfunction="DIO10_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(U1-DIO11-Pad7)" class="Default">
+      <node ref="U1" pin="7" pinfunction="DIO11_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="17" name="unconnected-(U1-DIO12-Pad4)" class="Default">
+      <node ref="U1" pin="4" pinfunction="DIO12_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(U1-DTR-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="DTR_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(U1-ON_SLEEP-Pad13)" class="Default">
+      <node ref="U1" pin="13" pinfunction="ON_SLEEP_13" pintype="passive+no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(U1-RESERVED-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="RESERVED_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(U1-RESET-Pad5)" class="Default">
+      <node ref="U1" pin="5" pinfunction="RESET_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="22" name="unconnected-(U1-RTS-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="RTS_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="23" name="unconnected-(U1-VREF-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="VREF_14" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

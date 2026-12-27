@@ -1,0 +1,14 @@
+{
+  "assembly": "FoxyBot.step",
+  "solids": 209,
+  "valid": true,
+  "legs": 4,
+  "xyz_mm": [
+    1146.5,
+    1105.14,
+    1020.81
+  ],
+  "scope": "Neutral pose and file integrity only. Styling shells overlap. Load, clearance and stability require separate tests.",
+  "tails": 9,
+  "paws": 4
+}

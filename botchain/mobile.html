@@ -22,7 +22,7 @@
 (()=>{
  'use strict';
  const el=q=>document.getElementById('bc-'+q);
- const title=['Pip','Kabosu P1G','Riff-Deck'][type];
+ const title=['Derby','FoxyBot','Riff-Deck'][type];
  let session='',robot='',snapshot,epoch=0,expiry,active=false;
  const pass='<label>Wallet passphrase<input autocomplete="off" maxlength="256" id="bc-pass" type="password"></label>';
  const back='<button id="bc-back">Back to wallet</button>';
@@ -118,7 +118,7 @@
      const r=await post('review',{policy:el('source').value,route:el('route')?.value||'auto',to:el('to').value.trim(),amount:el('amount').value.trim()});
      page('<span class="bc-label">Confirm within 60 seconds</span><div id="bc-sum" class="amount"></div><div id="bc-network"></div><div class="bc-address" id="bc-destination"></div><div id="bc-cost" class="meta"></div>'+pass+'<button class="primary" id="bc-sign">Confirm and send</button>'+back);
      el('sum').textContent=r.amount+' BotCoin';el('destination').textContent=r.to;
-     el('network').textContent=['Pip','Kabosu P1G','Riff-Deck'][Number(r.recipient[0])]+' / '+r.recipient.slice(-8)+' · '+r.route+' · '+policies[r.policy];el('cost').textContent='Fee · '+r.fee;
+     el('network').textContent=['Derby','FoxyBot','Riff-Deck'][Number(r.recipient[0])]+' / '+r.recipient.slice(-8)+' · '+r.route+' · '+policies[r.policy];el('cost').textContent='Fee · '+r.fee;
      bind('sign',async()=>{
        const passphrase=el('pass').value;el('pass').value='';el('sign').textContent='Signing…';
        try{

@@ -7,13 +7,13 @@ namespace {
 volatile std::sig_atomic_t quitting = 0;
 void signal_stop(int) { quitting = 1; }
 int profile(const std::string &name) {
-  if (name == "Pip")
+  if (name == "Derby")
     return 0;
-  if (name == "Kabosu-P1G")
+  if (name == "FoxyBot")
     return 1;
   if (name == "Riff-Deck")
     return 2;
-  throw std::runtime_error("expected Pip, Kabosu-P1G or Riff-Deck");
+  throw std::runtime_error("expected Derby, FoxyBot or Riff-Deck");
 }
 void read_pass(std::string &pw) {
   bool tty = isatty(0);

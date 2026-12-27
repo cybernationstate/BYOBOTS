@@ -1,8 +1,8 @@
 {
   "donors": {
     "products": [
-      "Pip",
-      "Kabosu-P1G",
+      "Derby",
+      "FoxyBot",
       "Riff-Deck"
     ],
     "parts": [
@@ -33,25 +33,25 @@
     ],
     "files": 5
   },
-  "meshes-Kabosu-P1G": {
+  "meshes-FoxyBot": {
     "products": [
-      "Kabosu-P1G"
+      "FoxyBot"
     ],
     "parts": [
       [
-        "meshes-Kabosu-P1G.zip.001",
+        "meshes-FoxyBot.zip.001",
         "31bbf73e43aa06ee2222156079efab0a4c520c4738a676662889fc20c3509560"
       ]
     ],
     "files": 267
   },
-  "meshes-Pip": {
+  "meshes-Derby": {
     "products": [
-      "Pip"
+      "Derby"
     ],
     "parts": [
       [
-        "meshes-Pip.zip.001",
+        "meshes-Derby.zip.001",
         "c4f188ff3d97f57ad6966484423812cef16c413cc0ec2b0ccd7f656f892ac95c"
       ]
     ],
@@ -75,8 +75,8 @@
   },
   "policies": {
     "products": [
-      "Pip",
-      "Kabosu-P1G",
+      "Derby",
+      "FoxyBot",
       "Riff-Deck"
     ],
     "parts": [
@@ -101,8 +101,8 @@
   },
   "runtime": {
     "products": [
-      "Pip",
-      "Kabosu-P1G",
+      "Derby",
+      "FoxyBot",
       "Riff-Deck"
     ],
     "parts": [
@@ -131,8 +131,8 @@
   },
   "xtiny": {
     "products": [
-      "Pip",
-      "Kabosu-P1G",
+      "Derby",
+      "FoxyBot",
       "Riff-Deck"
     ],
     "parts": [
@@ -206,5 +206,19 @@
       ]
     ],
     "files": 1
+  },
+  "hosts-r4": {
+    "products": [
+      "Derby",
+      "FoxyBot",
+      "Riff-Deck"
+    ],
+    "parts": [
+      [
+        "hosts-r4.zip",
+        "07388fcd25d9892a1da840debec0de6a9638705d2fff968828251f27b0076182"
+      ]
+    ],
+    "files": 3
   }
 }

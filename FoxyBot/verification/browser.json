@@ -1,0 +1,12 @@
+{
+  "buttons": 65,
+  "activated": 65,
+  "axes": 32,
+  "errors": [],
+  "menu_blocked_on_patrol": true,
+  "character_sheet": true,
+  "viewport": [
+    390,
+    844
+  ]
+}

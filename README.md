@@ -1,29 +1,40 @@
 # SSOTABOTS
 
-[![Pip shares a glowing puzzle block with a child, Kabosu P1G gives a high five, and Riff-Deck plays music for dancers at a neon rooftop festival.](images/SSOTABOTS-Party.jpg)](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Party.png)
+[![Derby skates with a child on a rooftop rink. FoxyBot greets a guest on four paws while Riff-Deck flies over the party.](images/SSOTABOTS-Party.jpg)](images/SSOTABOTS-Party.png)
 
-Three independently runnable robot simulators share a C++20 motion engine, a mobile console and optional ROS 2 transport. Each directory contains its own sources, configuration, controls, design files, test evidence and Git history bundle.
+**Derby** dances on eight wheels. **FoxyBot** walks on four paws and moves nine ringed tails. **Riff-Deck** carries the sound system. Each simulator includes a self-contained 3D console, a C++20 controller and optional ROS 2 transport.
 
-| [Pip](Pip/) | [Kabosu P1G](Kabosu-P1G/) | [Riff-Deck](Riff-Deck/) |
+| [Derby](Derby/) | [FoxyBot](FoxyBot/) | [Riff-Deck](Riff-Deck/) |
 | :---: | :---: | :---: |
-| ![Pip rover](images/Pip/mechanical/gpu/Hero.jpg) | ![Kabosu quadruped](images/Kabosu-P1G/mechanical/gpu/Hero.jpg) | ![Riff-Deck octocopter](images/Riff-Deck/mechanical/Flight.jpg) |
-| Wheeled companion | Shiba quadruped | Amp Cruiser octocopter |
-| 22 axes · 25 maneuvers | 23 axes · 63 menu entries | 16 axes · 13 maneuvers |
-| [Guide](Pip/Guide.pdf) · [Console](Pip/Console.html) · [STEP](Pip/mechanical/gpu/Pip.step) | [Guide](Kabosu-P1G/Guide.pdf) · [Console](Kabosu-P1G/Console.html) · [STEP](Kabosu-P1G/mechanical/gpu/Kabosu_P1G_R3.step) | [Guide](Riff-Deck/Guide.pdf) · [Console](Riff-Deck/Console.html) · [STEP](Riff-Deck/mechanical/Riff-Deck.step) |
+| [![Derby, a skating android](Derby/design/Model.jpg)](Derby/design/Character.jpg) | [![FoxyBot, a red panda](FoxyBot/design/Model.jpg)](FoxyBot/design/Character.jpg) | ![Riff-Deck octocopter](images/Riff-Deck/mechanical/Flight.jpg) |
+| Biped with integrated quad skates | Nine-tailed red panda | Amp Cruiser octocopter |
+| 1,000 mm tall · 28 axes · 28 routines | 4 paws · 32 axes · 65 routines | 8 rotors · 16 axes · 13 routines |
+| [Character sheet](Derby/design/Character.jpg) · [Guide](Derby/Guide.pdf) | [Character sheet](FoxyBot/design/Character.jpg) · [Guide](FoxyBot/Guide.pdf) | [Hatch view](images/Riff-Deck-Hatch.jpg) · [Guide](Riff-Deck/Guide.pdf) |
+| [Console](Derby/Console.html) · [STEP](Derby/mechanical/Derby.step) | [Console](FoxyBot/Console.html) · [STEP](FoxyBot/mechanical/FoxyBot.step) | [Console](Riff-Deck/Console.html) · [STEP](Riff-Deck/mechanical/Riff-Deck.step) |
 
-[Download all 25 images in PNG and JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Browse individual images and direct downloads](images/README.md)
+## Character sheets
+
+| [Derby on the rooftop rink](Derby/design/Character.jpg) | [FoxyBot in the mountain forest](FoxyBot/design/Character.jpg) |
+| --- | --- |
+| ![Derby turnaround with two axle skate detail](Derby/design/Character.jpg) | ![FoxyBot in the eastern Himalayas and southwestern China with a nine-tail rear view](FoxyBot/design/Character.jpg) |
+
+Derby wears the blue Cyber Nation racing emblem. FoxyBot wears the rust, amber and cream version. Both badges use the robot and crossed flags supplied by Cyber Nation State, Incorporated.
+
+Save a console with GitHub’s **Download raw file** button and open it locally. In **Manual**, try Derby’s **Two-step** or choose **Rear** and **Fan wave** on FoxyBot. Drag to orbit. Select **Sheet** for the full reference.
+
+[Download the image collection](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Individual files](images/README.md) · [Controller changes and migration](docs/Ground-models.md)
 
 ## BotCoin on BotChain
 
-Pip, Kabosu P1G and Riff-Deck can exchange **BotCoin** on **BotChain**, an independent C++20 ledger for an enrolled robot fleet. Use the paired mobile wallet to approve payments. The robots verify and sign blocks over IP, the RF-03 serial board, or a local DigiPi KISS modem. A pair can reach consensus entirely over the data radio.
+Derby, FoxyBot and Riff-Deck can exchange **BotCoin** on **BotChain**, an independent C++20 ledger for an enrolled robot fleet. Use the paired mobile wallet to approve payments. The robots verify and sign blocks over IP, the RF-03 serial board, or a local DigiPi KISS modem. A pair can reach consensus entirely over the data radio.
 
 [Install the validator and pair a wallet](botchain/README.md) · [Network and radio setup](botchain/README.md#connect-the-fleet) · [Security assessment scope](botchain/SECURITY.md)
 
-This is a test network with no real-money value or independent certification. The source build enables the wallet. The historical R3 downloads and offline HTML retain their original features.
+This is a test network with no real-money value or independent certification. The Linux host supports an optional paired wallet. The standalone HTML runs offline without a wallet.
 
 ## Run offline
 
-Download the desired `Console.html` and open it in a current browser with WebGL 2. All three pages are self-contained. To run the native host or inspect the full R3 packages, clone this repository and restore the files with Python 3.9 or newer.
+Download the desired `Console.html` and open it in a current browser with WebGL 2. All three pages are self-contained. To run the native host or inspect the restored packages, clone this repository and restore the files with Python 3.9 or newer.
 
 ```sh
 git clone https://github.com/cybernationstate/SSOTABOTS.git
@@ -31,7 +42,7 @@ cd SSOTABOTS
 python3 restore.py
 ```
 
-On Windows, use `py -3 restore.py`. To restore one product, append its exact directory name, for example `python3 restore.py Kabosu-P1G`. The restore requires no network connection. It reads the [package index](packages/index.json), verifies each part, installs the shared model weights, executables and geometry into the product folders and checks 8,995 files across the three full releases. Identical existing files are skipped. Modified files stop verification. Use `python3 restore.py --check` to verify a restored checkout.
+On Windows, use `py -3 restore.py`. To restore one product, append its exact directory name, for example `python3 restore.py FoxyBot`. The restore requires no network connection. It reads the [package index](packages/index.json), verifies each part, installs the shared model weights, executables and geometry into the product folders and checks each product manifest. Identical local files are skipped. Only matching earlier executables are upgraded automatically. Other local edits stop verification. Use `python3 restore.py --check` to verify a restored checkout.
 
 Run `sh Riff-Deck/run.sh` on Linux x86-64 or open `Riff-Deck\Start.cmd` on Windows x64. Substitute either other product name to launch it. Linux was tested. The cross-built Windows application remains untested. For installation, phone pairing and troubleshooting see the product guides.
 
@@ -64,11 +75,11 @@ These are engineering simulations. The software does not actuate a physical robo
 ## Inside the packages
 
 - [Motion and coverage](Riff-Deck/docs/Coverage.md) records 50 scoped behavior checks. The integration does not reproduce every feature of every upstream project.
-- [Model inventory](Pip/docs/Models.md) describes the XTiny research student, donor policies, offline inference and optional large downloads. R3 includes the installation scripts for Unsloth Q4_K_M and ComfyUI ACE Q4. The synthetic student tests do not establish human brain control.
-- [Radio design](Kabosu-P1G/docs/Radio.md) describes the shared PCB design and 24,693 records from 144 files. The database includes closed, private and off-air listings. The default peer test runs in loopback. Listing a channel grants no permission to transmit.
-- Each product’s `source.bundle` preserves its original source snapshot and tag. To inspect one separately, run `git clone Pip/source.bundle pip-source`. Those smaller snapshots omit release data. This combined repository includes all three full R3 packages. The nested publishing scripts concern the earlier standalone snapshots.
-- The bundled Linux ROS 2 runtime, CAD clearances, model checks and browser test results are documented in each product’s `verification/` directory. No physical actuation, airworthiness or live dispensing has been validated.
+- [Model inventory](Derby/docs/Models.md) describes the XTiny research student, donor policies, offline inference and optional large downloads. The repository includes the installation scripts for Unsloth Q4_K_M and ComfyUI ACE Q4. The synthetic student tests do not establish human brain control.
+- [Radio design](FoxyBot/docs/Radio.md) describes the shared PCB design and 24,693 records from 144 files. The database includes closed, private and off-air listings. The default peer test runs in loopback. Listing a channel grants no permission to transmit.
+- [R4 build and model checks](docs/Ground-models.md) cover the updated console, radio labels, pose controls and CAD. Prior ground-product drawings and source bundles remain in each product’s `archive/r3/` directory for provenance. Riff-Deck retains its original airframe.
+- The STEP models are concept assemblies. The measured standing height and counts refer to the neutral pose. Dynamic balance, structural suitability, heat dissipation and safe physical operation require separate validation.
 
 ## Terms
 
-Retain the repository’s [Apache 2.0 license](LICENSE) and individual third-party notices. Hardware references, models, station data, trademarks and motion assets have separate provenance and terms. See each product’s `third_party/`, `vendor/`, `bin/ros/licenses/` after restoration, and [XTiny model card](Pip/models/xtiny/README.md). Check applicable rights before reuse or redistribution.
+Retain the repository’s [Apache 2.0 license](LICENSE) and individual third-party notices. Hardware references, models, station data, trademarks and motion assets have separate provenance and terms. See each product’s `third_party/`, `vendor/`, `bin/ros/licenses/` after restoration, and [XTiny model card](Derby/models/xtiny/README.md). Check applicable rights before reuse or redistribution.

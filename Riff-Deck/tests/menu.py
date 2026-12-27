@@ -18,4 +18,11 @@ for k in ('trot','paw','crawl','bow'):
  assert max(abs(a) for row in f for a in row[10:22])>.01
  assert len({tuple(row[10:22]) for row in f})>=5
 assert len(deck[2])==13 and .4<1.35*sum(x[3] for x in deck[2]['mat-hover']['frames'])/20<1
-assert len(deck[0])==25 and len(deck[1])==63
+assert len(deck[0])==28 and len(deck[1])==65
+
+assert [len(t) for t in axes] == [28,32,16,10]
+for key in ['rink-step','toe-jam','slalom']:
+ f=deck[0][key]['frames']
+ assert all(any(abs(row[j])>.1 for row in f) for j in range(22,28))
+ assert not any(f[0]+f[-1])
+assert len({tuple(r[23:]) for r in deck[1]['fan-wave']['frames']})>50

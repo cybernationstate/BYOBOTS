@@ -1,5 +1,5 @@
 """Read-only source interfaces. Canonical order FL, FR, RL, RR, then hip/thigh/calf.
-Preserve source zeros, signs, units and validity separately from the Kabosu poses.
+Preserve source zeros, signs, units and validity separately from the FoxyBot poses.
 """
 import json
 import math

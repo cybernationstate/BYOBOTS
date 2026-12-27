@@ -96,7 +96,7 @@ int main(int argc, char **argv) try {
       a[k] = true;
   }
   if (a.contains("help")) {
-    std::cout << "SOTABOTS 3   --self-test --replay --infer NAME [--input "
+    std::cout << "SOTABOTS 4   --self-test --replay --infer NAME [--input "
                  "file.json] --fit [--output new.f32] --job job.json --mcp "
                  "--ask TEXT --profile 0..3 --port PORT --bind IP --cert PEM "
                  "--key PEM --camera latest.jpg --modem TTY --rx-port PORT --no-open\n"

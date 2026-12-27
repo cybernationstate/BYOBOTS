@@ -1,0 +1,11 @@
+product,origin,destination,role,state
+Derby,ITX USB A,3V3 UART adapter,Onboard host peer text,reserve dedicated endpoint
+Derby,regulated supply,J1.1,3.3 V module supply,dimension for module transients
+Derby,J1.2,host RX,DOUT,3.3 V UART
+Derby,host TX,J1.3,via JP1 to DIN,shunt absent by default
+Derby,host GND,J1.4,common return,ground first
+Derby,U1 external RF,dedicated module antenna,matched approved lead,review installation
+Derby,RX 50 ohm source,J2.1 / J2.2,IF input / GND,low level only
+Derby,J3.1 / J3.2,50 ohm instrument,IF out / GND,no PA
+Derby,host loopback,rigctld + dedicated USB RX,receive tuning only,optional RX hardware
+Derby,ITX USB B,local camera encoder,fresh JPEG,optional

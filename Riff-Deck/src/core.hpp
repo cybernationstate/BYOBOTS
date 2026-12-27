@@ -40,7 +40,7 @@ struct Bot {
   }
   void init(int t) {
     type = t;
-    count = t == 0 ? 22 : t == 1 ? 23 : t == 2 ? 16 : 10;
+    count = t == 0 ? 28 : t == 1 ? 32 : t == 2 ? 16 : 10;
     x = y = z = yaw = pitch = roll = time = phase = age = 0;
     mode = Stopped;
     clear();
@@ -135,7 +135,28 @@ struct Bot {
       w = clip((drive[0] - drive[1] + drive[2] - drive[3]) / .55 * .25);
       roll = in[1] * .15;
       pitch = in[3] * .21;
+      // Each drive channel is one truck with two coaxial wheels. A stride
+      // carries the skate forward. Knee lift tucks the foot and yaw steers it.
+      // Explicit footwork takes priority over the cruise cycle.
+      bool choreography = false;
+      for (int i = 22; i < 28; ++i)
+        choreography |= in[i] != 0;
+      const double pace = clip(absd(f) + .38 * absd(w), 0, 1);
+      phase = wrap(phase + dt * (3.2 + 5.5 * pace));
+      for (int side = 0; side < 2; ++side) {
+        int i = 22 + 3 * side;
+        const double a = phase + side * pi;
+        if (!choreography) {
+          out[i] = .58 * f * sin(a);
+          out[i + 1] = .64 * pace * clip(cos(a), 0, 1);
+          out[i + 2] = .43 * w + .22 * pace * sin(a);
+        }
+      }
     } else if (type == 1) {
+      // Independent trim around each of the nine roots, from left to right.
+      // Sweep and lift move the common fan carrier.
+      for (int i = 0; i < 9; ++i)
+        out[23 + i] = clip(in[23 + i] + .12 * in[6] * sin(4 * time - .45 * i));
       speed = .72;
       double stride = clip(absd(f) + absd(r) + absd(w), 0, 1);
       phase += dt * (3.7 + stride * 6.3);

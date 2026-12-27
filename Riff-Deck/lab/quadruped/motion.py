@@ -18,7 +18,7 @@ class Motion:
             check(root,weights)
             self.bridge=Bridge(root,weights)
             self.config=yaml.safe_load(source(root,7))
-        self.solve=engine.lib.kabosu_solve
+        self.solve=engine.lib.foxybot_solve
         self.solve.argtypes=[c.c_int,c.c_double,c.c_double,c.POINTER(c.c_double)]
         self.start("stand")
 

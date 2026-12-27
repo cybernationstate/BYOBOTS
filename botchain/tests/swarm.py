@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
-PRODUCTS = ("Pip", "Kabosu-P1G", "Riff-Deck")
+PRODUCTS = ("Derby", "FoxyBot", "Riff-Deck")
 HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 

@@ -1,1 +1,11 @@
 * -text
+
+*.pdf binary
+*.step -diff
+*.zip binary
+*.jpg binary
+*.png binary
+*.wasm binary
+*.gz binary
+*/Console.html -diff
+*/assets/deck.json -diff

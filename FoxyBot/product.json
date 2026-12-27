@@ -1,0 +1,13 @@
+{
+  "name": "FoxyBot",
+  "profile": 1,
+  "revision": 4,
+  "design": "design/Character.jpg",
+  "brand": "design/CyberNation.jpg",
+  "scene": "Forest",
+  "legs": 4,
+  "axes": 32,
+  "species": "Ailurus fulgens",
+  "tails": 9,
+  "habitat": "Eastern Himalayas and southwestern China"
+}

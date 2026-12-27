@@ -11,7 +11,7 @@ find_package(Threads REQUIRED)
 # Reuse the RF-03 and JSON headers from the source tree without linking ROS,
 # motion control, inference, dashboard or another blockchain daemon.
 add_executable(botchaind src/node.cpp)
-target_include_directories(botchaind PRIVATE src ../Pip/vendor ../Pip/src)
+target_include_directories(botchaind PRIVATE src ../Derby/vendor ../Derby/src)
 target_link_libraries(botchaind PRIVATE OpenSSL::SSL OpenSSL::Crypto Threads::Threads)
 install(TARGETS botchaind RUNTIME DESTINATION bin)
 include(CTest)

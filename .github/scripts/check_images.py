@@ -12,12 +12,15 @@ from pathlib import Path
 
 root = Path.cwd()
 images = sorted(str(p.relative_to(root).as_posix()) for p in root.rglob("*")
-                if p.suffix.lower() in (".jpg", ".png") and ".git" not in p.parts)
+                if p.suffix.lower() in (".jpg", ".png") and ".git" not in p.parts
+                and "build" not in p.parts)
 if not images:
     raise RuntimeError("No images found")
+# R3 historical snapshots remain decodable. Only current art goes in the download.
+current = [path for path in images if "archive" not in Path(path).parts]
 with zipfile.ZipFile("images/SSOTABOTS-Images.zip") as archive:
-    assert sorted(archive.namelist()) == images, "Update the image download ZIP"
-    for filename in images:
+    assert sorted(archive.namelist()) == current, "Update the image download ZIP"
+    for filename in current:
         assert archive.read(filename) == Path(filename).read_bytes(), filename
 for doc in ("README.md", "images/README.md"):
     text = Path(doc).read_text(encoding="utf8")

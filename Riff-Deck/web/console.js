@@ -9,11 +9,24 @@ function modal(t,html){$('poptitle').textContent=t;$('popbody').innerHTML=html;i
 $('close').onclick=()=>$('popup').close();
 $('popup').onclose=()=>{if(streamGame)streamGame.terminate();streamGame=null};
 $('model').textContent=cfg.theme[1];$('moves').textContent='Maneuvers · '+Object.keys(deck).length;
-$('tele').innerHTML=['East','North',flight?'Altitude':dog?'Height Δ':'Lean','Heading'].map((k,i)=>'<div><small>'+k+'</small><b id="tel'+i+'"></b></div>').join('');
+$('tele').innerHTML=['East','North',flight?'Altitude':panda?'Height Δ':'Lean','Heading'].map((k,i)=>'<div><small>'+k+'</small><b id="tel'+i+'"></b></div>').join('');
 if(flight){$('whole').textContent='Array';$('whole').insertAdjacentHTML('afterend','<button id=detail>Deck</button><button id=hatch>Hatch</button>')}
+if(!flight){
+ $('whole').insertAdjacentHTML('afterend','<button id=rear>Rear</button><button id=sheet>Sheet</button>');
+ $('view').setAttribute('aria-label',panda?'FoxyBot in the eastern Himalayas and southwestern China':'Derby on a rooftop skate rink');
+ const badge=document.createElement('img');
+ badge.src=cfg.badge;badge.alt='Cyber Nation State, Incorporated';
+ document.querySelector('.logo svg').replaceWith(badge);
+}
 function visual(k){
+ if(k==='sheet'){
+  modal(cfg.theme[0]+' · Character sheet','<a href="'+cfg.sheet+'" download="'+cfg.theme[0]+'-character.jpg"><img class=sheet alt="'+cfg.theme[0]+' design, turnaround and palette" src="'+cfg.sheet+'"></a><p>Tap the sheet to save it. '+(panda?'Eastern Himalayas and southwestern China · Ailurus fulgens':'Standing height 1,000 mm · eight wheels')+'</p>');
+  return;
+ }
  viewMode=k;for(const b of $('visual').children)b.classList.toggle('on',b.id===k);
  $('video').hidden=k!=='camera';camReset();
+ if(k==='rear'){orbit=Math.PI;tilt=.05}
+ $('view').classList.toggle('technical',k==='cut'||k==='fpv');
  if(k==='fpv')toast('FPV training view');
 }
 for(const b of $('visual').children)b.onclick=()=>visual(b.id);
@@ -78,10 +91,10 @@ async function play(k){
 }
 function controls(){
  const p=$('panel'),pair=flight?[[1,0],[2,3]]:[[2,0],[1,3]];
- p.innerHTML='<div class="sticks">'+[0,1].map(i=>'<div class=stick><div class=pad data-pad='+i+'><div class=knob></div></div><strong>'+cfg.theme[5+i]+'</strong></div>').join('')+'</div><div class=row>'+ (flight?'<button data-act id=rise>Take off</button><button data-act id=land>Land</button>':dog?'<button data-act id=paw>Paw</button><button data-act id=trot>Trot</button>':'<button data-act id=wave>Wave</button><button data-act id=bow>Bow</button>')+'<button data-act id=zero>Neutral</button></div><div class=axis><label><span>Stick gain</span><input type=range min=15 max=100 value="'+Math.round(slow*100)+'"></label><button id=gain>'+Math.round(slow*100)+'</button></div><p>'+ (flight?'Climb before a flight maneuver. ':'')+'Hold a stick to move. Release to center. Use WASD and the arrow keys, or Space to stop.</p>';
+ p.innerHTML='<div class="sticks">'+[0,1].map(i=>'<div class=stick><div class=pad data-pad='+i+'><div class=knob></div></div><strong>'+cfg.theme[5+i]+'</strong></div>').join('')+'</div><div class=row>'+ (flight?'<button data-act id=rise>Take off</button><button data-act id=land>Land</button>':panda?'<button data-act id=fan-wave>Fan wave</button><button data-act id=trot>Trot</button>':'<button data-act id=rink-step>Two-step</button><button data-act id=slalom>Slalom</button>')+'<button data-act id=zero>Neutral</button></div><div class=axis><label><span>Stick gain</span><input type=range min=15 max=100 value="'+Math.round(slow*100)+'"></label><button id=gain>'+Math.round(slow*100)+'</button></div><p>'+ (flight?'Climb before a flight maneuver. ':'')+'Hold a stick to move. Release to center. Use WASD and the arrow keys, or Space to stop.</p>';
  const gain=$('gain').previousElementSibling.querySelector('input');gain.oninput=()=>{$('gain').textContent=gain.value;slow=gain.value/100};$('gain').onclick=()=>{gain.value=65;gain.oninput()};gain.className='gain';
  $('zero').onclick=cancel;
- for(let k of flight?['rise','land']:dog?['paw','trot']:['wave','bow'])$(k).onclick=()=>play(k);
+ for(let k of flight?['rise','land']:panda?['fan-wave','trot']:['rink-step','slalom'])$(k).onclick=()=>play(k);
  p.querySelectorAll('.pad').forEach((pad,i)=>{
   const [h,z]=pair[i];let finger;
   const move=e=>{if(finger!==e.pointerId||mode!==1)return;override();
@@ -108,7 +121,7 @@ function menu(){
  $('filter').oninput=fill;fill();
 }
 function sliders(){
- $('panel').innerHTML='<div class="row search"><button data-act id=zero>Center all axes</button><button data-act id=cancel>End pattern</button></div><p>Tap a value to zero it. Values hold until changed or stopped. '+(flight?'Rotor trims offset the eight channels.':dog?'Pose lock disables the automatic leg cycle.':'Wheel override enables the four wheel sliders.')+'</p>'+axes.map((name,i)=>'<div class=axis><label><span>'+name+'</span><input aria-label="'+name+'" type=range min="'+(/lock|override|Land/.test(name)?0:-100)+'" max=100 step="'+(/lock|override|Land/.test(name)?100:1)+'" value="'+Math.round(u[i]*100)+'"></label><button>'+Math.round(u[i]*100)+'</button></div>').join('');
+ $('panel').innerHTML='<div class="row search"><button data-act id=zero>Center all axes</button><button data-act id=cancel>End pattern</button></div><p>Tap a value to zero it. Values hold until changed or stopped. '+(flight?'Rotor trims offset the eight channels.':panda?'Pose lock disables the automatic leg cycle. Tail trims run left to right as viewed from the rear.':'Axle override enables the four truck sliders.')+'</p>'+axes.map((name,i)=>'<div class=axis><label><span>'+name+'</span><input aria-label="'+name+'" type=range min="'+(/lock|override|Land/.test(name)?0:-100)+'" max=100 step="'+(/lock|override|Land/.test(name)?100:1)+'" value="'+Math.round(u[i]*100)+'"></label><button>'+Math.round(u[i]*100)+'</button></div>').join('');
  $('zero').onclick=$('cancel').onclick=cancel;
  document.querySelectorAll('.axis input:not(.gain)').forEach((e,i)=>{
   const b=e.parentElement.nextElementSibling;

@@ -1,0 +1,15 @@
+{
+  "assembly": "Derby.step",
+  "solids": 136,
+  "valid": true,
+  "legs": 2,
+  "xyz_mm": [
+    490.0,
+    353.0,
+    1000.0
+  ],
+  "scope": "Neutral pose and file integrity only. Styling shells overlap. Load, clearance and stability require separate tests.",
+  "wheels": 8,
+  "trucks": 4,
+  "height_in": 39.37
+}

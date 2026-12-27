@@ -29,17 +29,17 @@ From the repository root on Linux, install the build dependencies in the [setup 
 
 ```bash
 set -euo pipefail
-for product in Pip Kabosu-P1G Riff-Deck; do
+for product in Derby FoxyBot Riff-Deck; do
   cmake -S "$product" -B "build/$product" -DSOTA_BOTCHAIN=ON
   cmake --build "build/$product" --parallel 2
   ctest --test-dir "build/$product" --output-on-failure --output-junit "$PWD/build/$product/tests.xml"
 done
-hosts=(build/Pip/sota build/Kabosu-P1G/sota build/Riff-Deck/sota)
+hosts=(build/Derby/sota build/FoxyBot/sota build/Riff-Deck/sota)
 python3 botchain/tests/swarm.py "${hosts[@]}"
 python3 botchain/tests/radio.py uart "${hosts[@]}"
 python3 botchain/tests/radio.py kiss "${hosts[@]}"
-python3 botchain/tests/offline.py build/Pip/sota
-python3 botchain/tests/evidence.py build/Pip > build/botchain-evidence.json
+python3 botchain/tests/offline.py build/Derby/sota
+python3 botchain/tests/evidence.py build/Derby > build/botchain-evidence.json
 ```
 
 The two C++ suites check payment validation, key and signature requirements, nonmember rejection, block weight, quorum voting, vote safety on restart, replay, invalid state and packet framing. The integration tests compare the three tips after primary and reserve transfers. The radio tests drop and duplicate packets. The offline test requires an independent second process to vote via a pseudo-terminal, with no IP peer configuration. The tests do not use physical radios.
@@ -48,7 +48,7 @@ For a mobile browser check, install Playwright for Python and set the path of a 
 
 ```bash
 CHROMIUM_PATH=/usr/bin/chromium python3 botchain/tests/mobile.py "${hosts[@]}"
-product=Pip
+product=Derby
 cmake -S "$product" -B "build/ros-$product" -DSOTA_ROS2=ON -DSOTA_BOTCHAIN=ON
 cmake --build "build/ros-$product" --parallel 2
 ctest --test-dir "build/ros-$product" --output-on-failure

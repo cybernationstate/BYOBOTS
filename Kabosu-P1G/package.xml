@@ -1,7 +1,0 @@
-<?xml version="1.0"?>
-<package format="3">
-<name>sotabots</name><version>3.0.0</version>
-<description>Standalone C++ robot simulator and optional ROS 2 transport</description>
-<maintainer email="maintainer@example.invalid">SOTABOTS project</maintainer><license>Proprietary</license>
-<buildtool_depend>ament_cmake</buildtool_depend><depend>rclcpp</depend><depend>geometry_msgs</depend><depend>sensor_msgs</depend><depend>std_msgs</depend>
-<export><build_type>ament_cmake</build_type></export></package>

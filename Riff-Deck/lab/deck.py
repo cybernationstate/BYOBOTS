@@ -26,7 +26,7 @@ for label,key,axes in [('Wave','wave',{12:.88,13:.62,14:.56,15:0}),('Bow','bow',
  for j,x in axes.items():a[:,j]=x*np.sin(np.pi*u)**.6
  if key=='wave':a[:,15]=np.sin(u*10*np.pi)
  if key=='sway':a[:,1]*=np.sin(u*4*np.pi);a[:,6]*=np.sin(u*4*np.pi)
- put(0,key,label,'Pip · motion library',a)
+ put(0,key,label,'Derby · motion library',a)
 for z,src in [('G1_deploy','G1 Deploy'),('codance','CoDance')]:
  a=zipfile.ZipFile('upload/'+z+'-main.zip')
  for path in a.namelist():
@@ -94,6 +94,7 @@ for key,label,source,secs in [('rise','Take off','PX4 · climb profile',2),('lan
  put(2,key,label,source,v)
 v=line(3,3);v[:,3]=.6;put(3,'dive','Dive','ROV · depth',v)
 decks[2]['mat-hover']=dict(name='Mat hover',source='Riff · prize exercise',fps=20,frames=[[0,0,0,.52]+[0]*12]*20+[[0]*16]*4)
-(dest/'deck.json').write_text(json.dumps(decks,separators=(',',':')))
+from choreography import save
+save(root, profiles, decks)
 print([len(d) for d in decks])
 

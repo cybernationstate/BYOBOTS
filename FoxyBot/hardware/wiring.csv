@@ -1,0 +1,11 @@
+product,origin,destination,role,state
+FoxyBot,ITX USB A,3V3 UART adapter,Onboard host peer text,reserve dedicated endpoint
+FoxyBot,regulated supply,J1.1,3.3 V module supply,dimension for module transients
+FoxyBot,J1.2,host RX,DOUT,3.3 V UART
+FoxyBot,host TX,J1.3,via JP1 to DIN,shunt absent by default
+FoxyBot,host GND,J1.4,common return,ground first
+FoxyBot,U1 external RF,dedicated module antenna,matched approved lead,review installation
+FoxyBot,RX 50 ohm source,J2.1 / J2.2,IF input / GND,low level only
+FoxyBot,J3.1 / J3.2,50 ohm instrument,IF out / GND,no PA
+FoxyBot,host loopback,rigctld + dedicated USB RX,receive tuning only,optional RX hardware
+FoxyBot,ITX USB B,local camera encoder,fresh JPEG,optional

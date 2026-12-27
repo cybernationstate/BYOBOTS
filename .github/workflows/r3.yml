@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for product in Pip Kabosu-P1G Riff-Deck; do
+          for product in Derby FoxyBot Riff-Deck; do
             cmake -S "$product" -B "build/$product" -DCMAKE_BUILD_TYPE=Release
             cmake --build "build/$product" --parallel 2
             ctest --test-dir "build/$product" --output-on-failure
@@ -35,6 +35,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verify R4 character, geometry and motion bindings
+        run: python3 .github/scripts/check_design.py
       - name: Check image ZIP, links, Chrome and Firefox
         run: python3 .github/scripts/check_images.py google-chrome firefox
       - name: Verify public preview and ZIP downloads against the checkout
@@ -42,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in images/SSOTABOTS-Party.jpg images/SSOTABOTS-Party.png images/Pip/mechanical/gpu/Hero.jpg images/Kabosu-P1G/mechanical/gpu/Hero.jpg images/Riff-Deck/mechanical/Flight.jpg images/Riff-Deck-Hatch.jpg images/SSOTABOTS-Images.zip; do
+          for f in images/SSOTABOTS-Party.jpg images/SSOTABOTS-Party.png Derby/design/Character.jpg FoxyBot/design/Character.jpg Derby/design/Model.jpg FoxyBot/design/Rear.jpg images/Riff-Deck/mechanical/Flight.jpg images/Riff-Deck-Hatch.jpg images/SSOTABOTS-Images.zip; do
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors --max-time 30 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$f" -o "$RUNNER_TEMP/image-check"
             cmp "$RUNNER_TEMP/image-check" "$f"
             echo "Verified $f"
@@ -63,19 +65,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for product in Pip Kabosu-P1G Riff-Deck; do
+          for product in Derby FoxyBot Riff-Deck; do
             cmake -S "$product" -B "build/$product" -DSOTA_BOTCHAIN=ON
             cmake --build "build/$product" --parallel 2
             ctest --test-dir "build/$product" --output-on-failure --output-junit "$PWD/build/$product/tests.xml"
           done
-          hosts=(build/Pip/sota build/Kabosu-P1G/sota build/Riff-Deck/sota)
+          hosts=(build/Derby/sota build/FoxyBot/sota build/Riff-Deck/sota)
           python3 botchain/tests/swarm.py "${hosts[@]}" &
           ip=$!
           python3 botchain/tests/radio.py uart "${hosts[@]}" &
           uart=$!
           python3 botchain/tests/radio.py kiss "${hosts[@]}" &
           kiss=$!
-          python3 botchain/tests/offline.py build/Pip/sota &
+          python3 botchain/tests/offline.py build/Derby/sota &
           offline=$!
           wait "$ip"
           wait "$uart"
@@ -83,7 +85,7 @@ jobs:
           wait "$offline"
       - name: Collect public source and build fingerprints
         shell: bash
-        run: python3 botchain/tests/evidence.py build/Pip > build/botchain-evidence.json
+        run: python3 botchain/tests/evidence.py build/Derby > build/botchain-evidence.json
       - name: Archive test evidence
         uses: actions/upload-artifact@v4
         with:

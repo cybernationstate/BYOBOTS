@@ -1,4 +1,4 @@
-"""Restore complete R3 releases from this checkout using Python 3.9+."""
+"""Restore shared runtime and model archives from this checkout using Python 3.9+."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 PACKS = ROOT / 'packages'
-PRODUCTS = ['Pip', 'Kabosu-P1G', 'Riff-Deck']
+PRODUCTS = ['Derby', 'FoxyBot', 'Riff-Deck']
 
 
 def digest(path):
@@ -45,16 +45,33 @@ def read_archive(spec):
         raise
 
 
-def install(z, record, root, checksums):
+# Keep the original dependency chunks intact. The R4 hosts supersede these
+# exact R3 executables. Unknown files always require a manual backup first.
+OLD_HOSTS = {
+    "bin/linux/sota": "e38302bdd155f748c403d35d009b17b974fb47ae3605e7b2e284878363fcb99f",
+    "bin/ros/sota_ros": "ef8b699079399d5654fec195d16074358d683598d4af013086d14aca477d8eb5",
+    "bin/windows/Sota.exe": "6af8979589ac8e67465476ab747ee2f3ff1a04bb4a31e6f65dbfc71dcff2e858"
+}
+
+
+def install(z, record, root, checksums, group):
+    if group == "runtime" and record.filename in OLD_HOSTS:
+        return 0
     name = record.filename
+    # Preserve the original mesh archive byte for byte, outside the active CAD.
+    if name.startswith("mechanical/gpu/") and root.name in ("Derby", "FoxyBot"):
+        name = "archive/r3/" + name
     dest = safe_path(root, name)
     if name not in checksums or record.is_dir():
         raise ValueError(f'Unexpected entry {name}')
     expected = checksums[name]
+    previous = OLD_HOSTS.get(name) if group == "hosts-r4" else None
     if dest.exists():
-        if not dest.is_file() or digest(dest) != expected:
+        actual = digest(dest) if dest.is_file() else ""
+        if actual == expected:
+            return 0
+        if actual != previous:
             raise ValueError(f'Local changes at {dest}. Back up and move this file before retrying.')
-        return 0
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as out:
         staged = Path(out.name)
@@ -65,7 +82,7 @@ def install(z, record, root, checksums):
             if digest(staged) != expected:
                 raise ValueError(f'Incorrect release file {name}')
             staged.chmod(0o755 if (record.external_attr >> 16) & 0o111 else 0o644)
-            if dest.exists():
+            if dest.exists() and (not previous or digest(dest) != previous):
                 raise FileExistsError(dest)
             os.replace(staged, dest)
         finally:
@@ -76,7 +93,7 @@ def install(z, record, root, checksums):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('products', nargs='*', help='Pip, Kabosu-P1G or Riff-Deck. Default is all.')
+    cli.add_argument('products', nargs='*', help='Derby, FoxyBot or Riff-Deck. Default is all.')
     cli.add_argument('--check', action='store_true', help='Verify restored trees without writing files')
     args = cli.parse_args()
     selected = list(dict.fromkeys(args.products or PRODUCTS))
@@ -96,7 +113,7 @@ def main():
             with read_archive(spec) as tmp, zipfile.ZipFile(tmp) as z:
                 if len(set(z.namelist())) != spec['files'] or len(z.infolist()) != spec['files']:
                     raise ValueError(f'Archive count mismatch for {group}')
-                count = sum(install(z, entry, ROOT / n, manifests[n])
+                count = sum(install(z, entry, ROOT / n, manifests[n], group)
                             for n in targets for entry in z.infolist())
             print(f'{group} restored {count} files', flush=True)
     for name in selected:

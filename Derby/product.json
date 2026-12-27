@@ -1,0 +1,14 @@
+{
+  "name": "Derby",
+  "profile": 0,
+  "revision": 4,
+  "design": "design/Character.jpg",
+  "brand": "design/CyberNation.jpg",
+  "scene": "Rink",
+  "legs": 2,
+  "axes": 28,
+  "height_mm": 1000,
+  "feet": 2,
+  "wheels_per_foot": 4,
+  "wheel_diameter_mm": 68
+}
