@@ -47,3 +47,25 @@ jobs:
             cmp "$RUNNER_TEMP/image-check" "$f"
             echo "Verified $f"
           done
+  robotdoge:
+    runs-on: ubuntu-24.04
+    container: debian:trixie-slim
+    timeout-minutes: 18
+    steps:
+      - name: Install C++20 and OpenSSL 3.5 build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates cmake g++ make libssl-dev openssl python3
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the wallet hosts and run the three-node payment test
+        shell: bash
+        run: |
+          set -euo pipefail
+          for product in Pip Kabosu-P1G Riff-Deck; do
+            cmake -S "$product" -B "build/$product" -DSOTA_ROBOTDOGE=ON
+            cmake --build "build/$product" --parallel 2
+            ctest --test-dir "build/$product" --output-on-failure
+          done
+          python3 robotdoge/tests/swarm.py build/Pip/sota build/Kabosu-P1G/sota build/Riff-Deck/sota

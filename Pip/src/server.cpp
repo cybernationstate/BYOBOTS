@@ -1,15 +1,22 @@
 #include "runtime.hpp"
 #include <httplib/httplib.h>
+#ifdef SOTA_ROBOTDOGE
+#include "host.hpp"
+#endif
 #ifdef _WIN32
 #include <shellapi.h>
 #endif
 namespace sota {
 string token() {
+#ifdef SOTA_ROBOTDOGE
+  return robotdoge::hex(robotdoge::random_bytes(20));
+#else
   std::random_device r;
   string t;
   for (int i = 0; i < 40; i++)
     t += "0123456789abcdef"[r() & 15];
   return t;
+#endif
 }
 int serve(Hub &hub, const J &args) {
   hub.radio.init(args);
@@ -38,6 +45,12 @@ int serve(Hub &hub, const J &args) {
   auto page = raw(hub.root / "Console.html");
   string base =
       string(tls ? "https://" : "http://") + bind + ":" + std::to_string(port);
+#ifdef SOTA_ROBOTDOGE
+  robotdoge::HostAttachment attachment(hub, args, s, page, base, key);
+#else
+  require(!args.contains("wallet-dir"),
+          "rebuild with SOTA_ROBOTDOGE and OpenSSL 3.5+");
+#endif
   s.set_default_headers({{"Cache-Control", "no-store"},
                          {"X-Frame-Options", "DENY"},
                          {"Referrer-Policy", "no-referrer"},
@@ -95,6 +108,19 @@ int serve(Hub &hub, const J &args) {
   if (!args.contains("no-open") && bind == "127.0.0.1")
     ShellExecuteA(nullptr, "open", (base + "/#" + key).c_str(), nullptr,
                   nullptr, SW_SHOWNORMAL);
+#endif
+#ifdef SOTA_ROBOTDOGE
+  // ROS catches termination signals. Close the paired console and peer sockets
+  // when its executor finishes, even if no further HTTP requests arrive.
+  std::jthread shutdown([&](std::stop_token done) {
+    while (!done.stop_requested()) {
+      if (hub.shutdown_requested && s.is_running()) {
+        s.stop();
+        return;
+      }
+      std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+  });
 #endif
   return s.listen_after_bind() ? 0 : 1;
 }

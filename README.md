@@ -13,6 +13,10 @@ Three independently runnable robot simulators share a C++20 motion engine, a mob
 
 [Download all 25 images in PNG and JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Browse individual images and direct downloads](images/README.md)
 
+## Try the paired wallet
+
+[Set up RobotDoge and Dogecoin Core regtest](robotdoge/README.md) for Pip, Kabosu P1G or Riff-Deck. On Linux with OpenSSL 3.5+ and the C++ build tools, run `sh robotdoge/run.sh Pip` and open **Tools → Robot wallet** in the served console. The new C++20 test network uses hybrid signatures and encrypted peer links. A separate local Dogecoin Core wallet works in regtest only. Both use valueless test balances. The offline HTML and existing R3 executables retain their original behavior.
+
 ## Run offline
 
 Download the desired `Console.html` and open it in a current browser with WebGL 2. All three pages are self-contained. To run the native host or inspect the full R3 packages, clone this repository and restore the files with Python 3.9 or newer.
