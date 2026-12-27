@@ -16,7 +16,7 @@ if(!flight){
  $('view').setAttribute('aria-label',panda?'FoxyBot in the eastern Himalayas and southwestern China':'Derby on a rooftop skate rink');
  const badge=document.createElement('img');
  badge.src=cfg.badge;badge.alt='Cyber Nation State, Incorporated';
- document.querySelector('.logo svg').replaceWith(badge);
+ $('crest').replaceWith(badge);
 }
 function visual(k){
  if(k==='sheet'){
@@ -59,7 +59,7 @@ async function pair(){
  }catch(e){lost(e);if($('err'))$('err').textContent=e.message}
 }
 $('link').onclick=()=>{
- if(!ctx){modal('Local simulator','<p>This file runs the C++ control kernel offline. For remote use, launch Sota on the robot computer, then open its printed HTTPS address on your phone. Enter the pair key on that page.</p>');return}
+ if(!ctx){modal('Local simulator','<p>This file runs the C++ control kernel offline. For remote use, launch BYOBOTS on the robot computer, then open its printed HTTPS address on your phone. Enter the pair key on that page.</p>');return}
  modal('Pair this device','<p>Use the temporary key printed by the running application. Only one pilot holds control at a time.</p><input id=token type=password placeholder="Pair key"><p id=err></p><button class=wide id=join>Pair</button>');
  $('join').onclick=()=>{key=$('token').value.trim();pair()};
 };

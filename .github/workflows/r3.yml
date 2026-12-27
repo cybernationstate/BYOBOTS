@@ -1,4 +1,4 @@
-name: Verify the three releases
+name: Verify BYOBOTS releases
 on:
   push:
   pull_request:
@@ -23,7 +23,7 @@ jobs:
             cmake -S "$product" -B "build/$product" -DCMAKE_BUILD_TYPE=Release
             cmake --build "build/$product" --parallel 2
             ctest --test-dir "build/$product" --output-on-failure
-            "./build/$product/sota" --root "$product" --replay
+            "./build/$product/byobots" --root "$product" --replay
             python3 "$product/tests/menu.py"
             python3 "$product/tests/weights_test.py"
             python3 "$product/scripts/banks.py" --check
@@ -35,6 +35,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check branding and wallet path compatibility
+        run: |
+          python3 brand/sync.py --check
+          python3 .github/scripts/check_brand.py
+          python3 botchain/tests/state_paths.py
       - name: Verify R4 character, geometry and motion bindings
         run: python3 .github/scripts/check_design.py
       - name: Check image ZIP, links, Chrome and Firefox
@@ -44,7 +49,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in images/SSOTABOTS-Party.jpg images/SSOTABOTS-Party.png Derby/design/Character.jpg FoxyBot/design/Character.jpg Derby/design/Model.jpg FoxyBot/design/Rear.jpg images/Riff-Deck/mechanical/Flight.jpg images/Riff-Deck-Hatch.jpg images/SSOTABOTS-Images.zip; do
+          for f in brand/BYOBOTS.svg images/BYOBOTS-Party.jpg images/BYOBOTS-Party.png Derby/design/Character.jpg FoxyBot/design/Character.jpg Derby/design/Model.jpg FoxyBot/design/Rear.jpg images/Riff-Deck/mechanical/Flight.jpg images/Riff-Deck-Hatch.jpg images/BYOBOTS-Images.zip; do
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors --max-time 30 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$f" -o "$RUNNER_TEMP/image-check"
             cmp "$RUNNER_TEMP/image-check" "$f"
             echo "Verified $f"
@@ -66,18 +71,18 @@ jobs:
         run: |
           set -euo pipefail
           for product in Derby FoxyBot Riff-Deck; do
-            cmake -S "$product" -B "build/$product" -DSOTA_BOTCHAIN=ON
+            cmake -S "$product" -B "build/$product" -DBYOBOTS_BOTCHAIN=ON
             cmake --build "build/$product" --parallel 2
             ctest --test-dir "build/$product" --output-on-failure --output-junit "$PWD/build/$product/tests.xml"
           done
-          hosts=(build/Derby/sota build/FoxyBot/sota build/Riff-Deck/sota)
+          hosts=(build/Derby/byobots build/FoxyBot/byobots build/Riff-Deck/byobots)
           python3 botchain/tests/swarm.py "${hosts[@]}" &
           ip=$!
           python3 botchain/tests/radio.py uart "${hosts[@]}" &
           uart=$!
           python3 botchain/tests/radio.py kiss "${hosts[@]}" &
           kiss=$!
-          python3 botchain/tests/offline.py build/Derby/sota &
+          python3 botchain/tests/offline.py build/Derby/byobots &
           offline=$!
           wait "$ip"
           wait "$uart"

@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-exec ./bin/linux/sota "$@"
+exec ./bin/linux/byobots "$@"

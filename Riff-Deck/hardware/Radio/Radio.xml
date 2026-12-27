@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/workspace/scratch/843f132d458b/v3/Riff-Deck/hardware/Radio/Radio.kicad_sch</source>
-    <date>2026-12-26T08:24:27</date>
+    <source>Radio.kicad_sch</source>
+    <date>2026-12-27T08:00:07</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Riff-Deck   /   Peer link and 50 ohm receive pad</title>
-        <company>SOTABOTS   /   ENGINEERING SAMPLE</company>
+        <company>BYOBOTS   /   ENGINEERING SAMPLE</company>
         <rev>A0</rev>
         <date/>
         <source>Radio.kicad_sch</source>

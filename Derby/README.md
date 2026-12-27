@@ -1,12 +1,14 @@
 # Derby
 
-**A skating android, 1,000 mm tall** · 28 axes and 28 menu entries · SSOTABOTS R4
+**BYOBOTS™ · Build Your Own Bots**
+
+**A skating android, 1,000 mm tall** · 28 axes and 28 menu entries · R4
 
 [![Derby character design and turnaround](design/Character.jpg)](design/Character.jpg)
 
 Derby dances on two permanently integrated quad skates. Each boot has a toe stop, two trucks and four cyan wheels. The standing assembly measures 1,000 mm (39.37 inches) from the floor to the crown. The orange stripe, cyan eyes and two aerials echo the Cyber Nation robot.
 
-[Save the interactive console](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/Derby/Console.html) · [Field guide](Guide.pdf) · [STEP assembly](mechanical/Derby.step) · [Motion catalog](docs/Maneuvers.csv)
+[Save the interactive console](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/Derby/Console.html) · [Field guide](Guide.pdf) · [STEP assembly](mechanical/Derby.step) · [Motion catalog](docs/Maneuvers.csv)
 
 ## Try it
 
@@ -24,7 +26,7 @@ The model uses graphite, cyan, pearl white and racing orange. The viewer project
 
 ## Local host
 
-From the SSOTABOTS root, run `python3 restore.py Derby` and then `sh Derby/run.sh` on Linux x86-64. On Windows x64, run `py -3 restore.py Derby` and open `Derby/Start.cmd`. Windows execution is untested. Use the complete private address from the host to pair the control room. For the optional test wallet see [BotChain](../botchain/README.md).
+From the BYOBOTS root, run `python3 restore.py Derby` and then `sh Derby/run.sh` on Linux x86-64. On Windows x64, run `py -3 restore.py Derby` and open `Derby/Start.cmd`. Windows execution is untested. Use the complete private address from the host to pair the control room. For the optional test wallet see [BotChain](../botchain/README.md).
 
 ## Development
 

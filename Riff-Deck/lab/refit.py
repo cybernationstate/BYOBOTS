@@ -6,7 +6,7 @@ import numpy as np
 r=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('fresh',type=Path);out=p.parse_args().fresh.resolve()
 if out.exists():raise FileExistsError('Choose a new directory')
-exe=r/'bin/linux/sota'
+exe=r/'bin/linux/byobots'
 def run(*a):return json.loads(subprocess.check_output([str(exe),*map(str,a)],text=True,cwd=r))
 with tempfile.TemporaryDirectory() as tmp:
  t=Path(tmp);(t/'models/run3').mkdir(parents=True)

@@ -52,7 +52,7 @@ class Host:
             text=True,
         )
         stack.callback(stop, self.proc)
-        assert "SOTABOTS" in self.proc.stdout.readline(), product
+        assert "BYOBOTS" in self.proc.stdout.readline(), product
         self.origin, self.key = self.proc.stdout.readline().strip().split("/#")
         self.code = (self.dir / "owner.code").read_text().strip()
         self.auth = {}

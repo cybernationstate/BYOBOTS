@@ -77,7 +77,7 @@ def snapshot(host):
         raise ValueError("Invalid SSH alias")
     data=subprocess.run(["ssh","-T","-oBatchMode=yes","-oStrictHostKeyChecking=yes",
         "-oClearAllForwardings=yes","-oConnectTimeout=4",host,
-        "python3 /home/pi/ssotabots_probe.py --root /home/pi/digipi_plus"],
+        "python3 /home/pi/byobots_probe.py --root /home/pi/digipi_plus"],
         capture_output=True,timeout=12,check=True).stdout
     if len(data)>8192:
         raise ValueError("Bad receiver response")

@@ -1,10 +1,10 @@
 #include "receiver.hpp"
-#ifdef SOTA_BOTCHAIN
+#ifdef BYOBOTS_BOTCHAIN
 #include "packet.hpp"
 #endif
 #include <bit>
 #include <queue>
-namespace sota {
+namespace byobots {
 V legs(const fs::path &root, const string &n, const J &p) {
   static const J cfg = read(root / "assets/kinematics.json");
   V q(12), x;
@@ -466,7 +466,7 @@ J skills(const fs::path &root, const J &req) {
     return plan(req);
   if (req.contains("kiss")) {
     auto wire = bytes(req.at("kiss"));
-#ifdef SOTA_BOTCHAIN
+#ifdef BYOBOTS_BOTCHAIN
     auto packet = digipi::decode(string(wire.begin(), wire.end()));
     return {{"from",packet.from},{"to",packet.to},{"info",packet.info},{"transmit",false}};
 #else
@@ -545,4 +545,4 @@ J replay(const fs::path &root) {
     }
   return report;
 }
-} // namespace sota
+} // namespace byobots

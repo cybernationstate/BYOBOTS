@@ -1,6 +1,6 @@
 #include "common.hpp"
 #include <llama.h>
-namespace sota {
+namespace byobots {
 J generate(const fs::path &root, const J &req) {
   static std::mutex m;
   std::unique_lock guard(m, std::try_to_lock);
@@ -59,4 +59,4 @@ J generate(const fs::path &root, const J &req) {
           {"tokens", count},
           {"actuation", false}};
 }
-} // namespace sota
+} // namespace byobots

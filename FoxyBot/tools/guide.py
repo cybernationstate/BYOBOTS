@@ -16,9 +16,9 @@ dark = "#0A1925"
 gray = "#415768"
 accent = "#A23F21" if fox else "#006775"
 light = "#FFC791" if fox else "#46E6EF"
-base = "https://github.com/cybernationstate/SSOTABOTS/blob/main/" + name + "/"
+base = "https://github.com/cybernationstate/BYOBOTS/blob/main/" + name + "/"
 c = Canvas(str(r / "Guide.pdf"), pagesize=(900, 660), invariant=1, pageCompression=1)
-c.setTitle(name + " | Model and controls")
+c.setTitle("BYOBOTS | " + name + " | Model and controls")
 c.setAuthor("Cyber Nation State, Incorporated")
 
 
@@ -56,7 +56,7 @@ def title(i, k, h):
     text(
         38,
         622,
-        "SSOTABOTS     /     " + name.upper() + "     /     " + k,
+        "BYOBOTS     /     " + name.upper() + "     /     " + k,
         11,
         accent,
         "Helvetica-Bold",
@@ -79,8 +79,8 @@ def link(x, y, label, file):
 
 pic("Character", 0, 60, 900, 600)
 box(0, 0, 900, 60, dark)
-text(29, 25, "SSOTABOTS     /     R4", 13, light, "Helvetica-Bold")
-text(230, 25, "Model and controls", 15, "#FFFFFF", "Helvetica-Bold")
+text(29, 25, "BYOBOTS  ™   /   R4", 13, light, "Helvetica-Bold")
+text(230, 25, "Build Your Own Bots", 15, "#FFFFFF", "Helvetica-Bold")
 text(
     581,
     25,
@@ -178,7 +178,7 @@ head(38, 513, "01    Restore the checkout")
 block(
     38,
     488,
-    "In the SSOTABOTS root, use Python 3.9 or later to unpack the local dependencies and verify the release. Keep the package files together. On Windows, use py -3 in place of python3.",
+    "In the BYOBOTS root, use Python 3.9 or later to unpack the local dependencies and verify the release. Keep the package files together. On Windows, use py -3 in place of python3.",
     383,
 )
 box(38, 370, 390, 41, dark)

@@ -2,7 +2,7 @@
 #include "field.hpp"
 #include "peer.hpp"
 namespace botchain {
-inline Board onboard(sota::Radio &r, const Json &args) {
+inline Board onboard(byobots::Radio &r, const Json &args) {
   if (args.value("bot-radio", "") != "uart")
     return {};
   check(r.serial >= 0, "RF-03 needs a configured --modem UART");

@@ -1,4 +1,4 @@
-# RF-03 | Off-grid operation
+# BYOBOTS · RF-03 off-grid operation
 
 The carrier mounts in the RF_Carrier space of the STEP assembly. Its active path uses a replaceable Digi XBee 3 through-hole peer module with an external antenna. The second path is a passive, low-level intermediate-frequency (IF) test pad. Keep them electrically separate except for the common return. This sample does not implement the 100 W HF amplifier or a universal radio. The supplied Omni VI Plus example is an HF system. The database also contains VHF, UHF and microwave channels and multiple modulation families.
 
@@ -40,4 +40,4 @@ For a deterministic receiver exercise, run `./run.sh --job assets/receiver.json`
 - [Hamlib commands](https://hamlib.sourceforge.net/snapshots/man1/rigctl.1.html) and [DigiPi Plus](https://github.com/KD9YQK/digipi_plus/tree/c2d19022582d8bd64efb53b8ab50e327a3a378d4)
 - Review the applicable local rules. US references include [station control](https://www.law.cornell.edu/cfr/text/47/97.109), [restricted transmissions](https://www.law.cornell.edu/cfr/text/47/97.113) and [GMRS provisions](https://www.law.cornell.edu/cfr/text/47/95.1787). Verify current rules for the location, station, equipment, content and purpose before any RF test.
 
-For the optional DigiPi status reader, install the read-only probe as `/home/pi/ssotabots_probe.py` on the configured peer. Existing deployments using the older product-specific filename need to update that path.
+For the optional read-only DigiPi status reader, copy `lab/brain/digipi.py` to `/home/pi/byobots_probe.py` on the configured peer. Update the remote copy before using the new host. The RF-03 wire format remains compatible with existing peers.

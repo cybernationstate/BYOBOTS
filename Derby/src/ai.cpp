@@ -9,7 +9,7 @@
 #endif
 #define ORT_API_MANUAL_INIT
 #include <ort/onnxruntime_cxx_api.h>
-namespace sota {
+namespace byobots {
 class Runtime {
   std::unique_ptr<Ort::Env> env;
   Ort::SessionOptions *opts = nullptr;
@@ -31,7 +31,7 @@ public:
             ORT_API_VERSION);
     require(api != nullptr, "ORT version");
     Ort::InitApi(api);
-    env = std::make_unique<Ort::Env>(ORT_LOGGING_LEVEL_WARNING, "sota");
+    env = std::make_unique<Ort::Env>(ORT_LOGGING_LEVEL_WARNING, "byobots");
     opts = new Ort::SessionOptions();
     opts->SetIntraOpNumThreads(1);
     opts->SetInterOpNumThreads(1);
@@ -123,13 +123,13 @@ int cue(const V &y) {
   }
   return e <= .16 && margin >= .55 ? top : 5;
 }
-#ifdef SOTA_GGUF
+#ifdef BYOBOTS_GGUF
 J generate(const fs::path &, const J &);
 #endif
 J evaluate(const fs::path &root, const J &req) {
   if (req.value("model", "") == "ace")
     return ace_graph(req);
-#ifdef SOTA_GGUF
+#ifdef BYOBOTS_GGUF
   if (req.value("model", "") == "qwen")
     return generate(root, req);
 #endif
@@ -317,4 +317,4 @@ J fit(const fs::path &root, const fs::path &destination) {
   }
   return report;
 }
-} // namespace sota
+} // namespace byobots

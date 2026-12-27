@@ -5,7 +5,7 @@ def test(mode="USB",**options):
  with tempfile.TemporaryDirectory() as t:
   f=Path(t)/'rx.json'
   f.write_text(json.dumps(dict(op='skill',receiver=dict(mode=mode,agc='off',**options))))
-  j=json.loads(subprocess.check_output([str(r/'bin/linux/sota'),'--job',str(f)],cwd=r))
+  j=json.loads(subprocess.check_output([str(r/'bin/linux/byobots'),'--job',str(f)],cwd=r))
   assert not j['tx'] and 0<=j['peak']<=1
   return j
 a=test();b=test('LSB')

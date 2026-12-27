@@ -84,7 +84,7 @@ report = {
     "sha256": {str(f.relative_to(root)): digest(f) for f in sorted(files)},
     "build_sha256": {
         name: digest(build / name)
-        for name in ["botchaind", "sota", "botchain_test", "botchain_fleet"]
+        for name in ["botchaind", "byobots", "botchain_test", "botchain_fleet"]
     },
     "ctest_passed": passed(build / "tests.xml"),
     "scope": "Local build evidence only. Consult the corresponding CI run for multi-robot and transport results.",

@@ -29,7 +29,7 @@
  const policies={m:'ML-DSA-44 + secp256k1',s:'SLH-DSA-SHA2-128s + secp256k1'};
  function page(html){
    if(!active)return;
-   modal('BotCoin wallet','<section id="bcw"><div class="bc-brand"><span class="coin">B</span><div><div id="bc-title" class="bc-title"></div><div class="warning">BotChain · Robot test network</div></div></div>'+html+'<div role="alert" id="bc-error"></div></section>');
+   modal('BYOBOTS · BotCoin wallet','<section id="bcw"><div class="bc-brand"><span class="coin">B</span><div><div id="bc-title" class="bc-title"></div><div class="warning">BotChain · Robot test network</div></div></div>'+html+'<div role="alert" id="bc-error"></div></section>');
    el('title').textContent=title+(robot?'  /  '+robot.slice(-8):'');
    if(el('back'))bind('back',refresh);
    $('popup').scrollTop=0;

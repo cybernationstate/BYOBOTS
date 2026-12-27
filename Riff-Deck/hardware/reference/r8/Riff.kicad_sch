@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "eeschema") (uuid "1e06941e-45c2-53ce-bbd4-d786ccfcb438") (paper "A3")
- (title_block (title "R8 / Interface map") (company "SOTABOTS   /   ENGINEERING SAMPLE") (rev "A1") (comment 1 "BENCH REVIEW ONLY  -  SWITCHED MOTOR POWER DISCONNECTED"))
+ (title_block (title "R8 / Interface map") (company "BYOBOTS   /   ENGINEERING SAMPLE") (rev "A1") (comment 1 "BENCH REVIEW ONLY  -  SWITCHED MOTOR POWER DISCONNECTED"))
  (lib_symbols (symbol "Riff:Module_BT1" (pin_names (offset 0.75)) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "U" (at 0 4.54 0) (effects (font (size 1.27 1.27)) )) (property "Value" "Module_BT1" (at 0 -4.54 0) (effects (font (size 1.27 1.27)) ))
  (symbol "Module_BT1_0_1" (rectangle (start -40.64 2.54) (end -2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "Module_BT1_1_1" (pin passive line (at 0 -0.0 180) (length 2.54) (name "PACK" (effects (font (size 1.0 1.0)) )) (number "1" (effects (font (size 1.0 1.0)) )))))

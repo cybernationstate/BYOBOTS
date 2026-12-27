@@ -7,7 +7,7 @@
 #include <termios.h>
 #include <unistd.h>
 #endif
-namespace sota {
+namespace byobots {
 inline string randomHex() {
   std::random_device rd;
   string s;
@@ -270,4 +270,4 @@ struct Radio {
             {"inbox", inbox}};
   }
 };
-} // namespace sota
+} // namespace byobots

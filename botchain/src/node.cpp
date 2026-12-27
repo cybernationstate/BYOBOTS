@@ -115,7 +115,7 @@ int main(int argc, char **argv) try {
     }
     Store db(argv[3], profile(argv[2]), args.value("network", ""));
     check(bool(db.chain), "enroll the robot and provide its network");
-    sota::Radio radio;
+    byobots::Radio radio;
     radio.init(args);
     std::mutex guard;
     Peer peer(db, guard);

@@ -1,12 +1,16 @@
-# SOTABOTS · Riff-Deck R3
+# Riff-Deck
+
+**BYOBOTS™ · Build Your Own Bots**
 
 Eight-rotor Amp Cruiser design with onboard compute, speaker pockets and a bottom prize cassette.
+
+[Field guide](Guide.pdf) · [Motion catalog](docs/Maneuvers.csv) · [Flight assembly](mechanical/Flight.png)
 
 **Engineering prototype and software simulator.** The mobile console controls 16 simulated inputs and 13 maneuvers. No motor driver, live flight stack or physical payload output is enabled. Radio text uses local loopback unless a Linux operator explicitly attaches a modem. This project is for private research and engineering review.
 
 ## Start in one minute
 
-1. Extract the full release. Open Console.html in a current WebGL browser for a self-contained preview. The separately supplied Riff-Deck-R3.html is the same console.
+1. For a self-contained preview, save [Console.html](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/Riff-Deck/Console.html) and open it in a WebGL 2 browser. For the installed application, run `python3 restore.py Riff-Deck` from the BYOBOTS repository root, then enter `Riff-Deck/`.
 2. On Linux x86-64, run `sh install.sh` or `sh run.sh` and open the printed address including its fragment. On Windows x64, use Install.cmd or Start.cmd. The cross-built Windows executable is untested. Guide.pdf includes troubleshooting and phone pairing.
 3. Select Manual, choose a maneuver and press Stop. Try Tools → Radio → #24693. Use local loopback first.
 

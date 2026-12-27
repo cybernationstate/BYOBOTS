@@ -4,6 +4,7 @@ root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[
 product=json.loads((root/'product.json').read_text())['name']
 P=root/'hardware'/'Radio'
 P.mkdir(exist_ok=True,parents=True);(P/'Radio.pretty').mkdir(exist_ok=True)
+# Preserve the component UUID seed for existing PCB projects.
 def uid(s):return str(uuid.uuid5(uuid.NAMESPACE_OID,'sota-radio.'+s))
 def out(n,data):(P/n).write_text(data+'\n')
 def write(n,h,l):
@@ -34,7 +35,7 @@ def lib(keys,prefix):return '\n'.join(f'(symbol "{prefix}{k}" {definitions[k]})'
 def sch(project,title,comps,notes,paper='A4'):
  root=uid(project); bp='Radio:' if project=='Radio' else 'Harness:'
  body=f'''(kicad_sch (version 20231120) (generator "eeschema") (uuid "{root}") (paper "{paper}")
- (title_block (title "{title}") (company "SOTABOTS   /   ENGINEERING SAMPLE") (rev "A0") (comment 1 "BENCH REVIEW ONLY  -  TRANSMIT LINK OPEN"))
+ (title_block (title "{title}") (company "BYOBOTS   /   ENGINEERING SAMPLE") (rev "A0") (comment 1 "BENCH REVIEW ONLY  -  TRANSMIT LINK OPEN"))
  (lib_symbols {lib({c[1] for c in comps},bp)})\n'''
  for ref,key,val,fp,x,y,nets in comps:
   t=uid(project+ref);_,hh,w,ports=defs[key];cx=x if key in ('R','Hole') else x-w/2-1.27
@@ -128,12 +129,12 @@ path(A,(52,21),(55,21),(59,21));path(B,(61,21),(63,21),(68,21))
 for x in [55,63]:
  path(A if x==55 else B,(x,21),(x,24));path(G,(x+2,24),(x+2,26));via(x+2,26)
 board+='(zone(net 1)(net_name "/GND")(layer "B.Cu")(hatch edge 0.5)(connect_pads yes(clearance 0.3))(min_thickness 0.25)(fill yes(thermal_gap 0.4)(thermal_bridge_width 0.5))(polygon(pts(xy 80.6 60.6)(xy 154.4 60.6)(xy 154.4 105.4)(xy 80.6 105.4))))'
-silk('SOTA   /   '+product.upper()+'    RF-03',32,3,1.1);silk('3V3',3,14);silk('RX',3,16);silk('TX',3,18);silk('G',3,20)
+silk('BYOBOTS  /  '+product.upper()+'   RF-03',32,3,1.1);silk('3V3',3,14);silk('RX',3,16);silk('TX',3,18);silk('G',3,20)
 silk('TX LINK',14,21);silk('DNI',14,23);silk('Digi TH   2 mm',34,21);silk('PIN 1',27,14);silk('IF   /   -20 dB',60,13,1)
 silk('IN',52,27);silk('OUT',68,27);silk('RX TEST ONLY',60,31);silk('NO PA',60,33);silk('EXT ANT',34,9)
 silk('BENCH SAMPLE   /   3V3 ONLY',32,43)
 out('Radio.kicad_pcb',board+')')
-sch('Radio',product+'   /   Peer link and 50 ohm receive pad',parts,[(17,19,3,'SOTABOTS    /    '+product+'    /    RF-03'),(17,28,1.6,'01     Transparent peer serial     /     3.3 V only'),(138,28,1.6,'02     Receive IF test pad     /     isolated signal path'),(17,153,1.45,'JP1 ships open. Never apply 5 V or PA power. J1 pin 2 goes to host RX. J1 pin 3 comes from host TX.'),(17,160,1.45,'IF pad is for terminated receive-level bench signals. U1 has a dedicated module antenna. No connection from the pad to U1.')])
+sch('Radio',product+'   /   Peer link and 50 ohm receive pad',parts,[(17,19,3,'BYOBOTS    /    '+product+'    /    RF-03'),(17,28,1.6,'01     Transparent peer serial     /     3.3 V only'),(138,28,1.6,'02     Receive IF test pad     /     isolated signal path'),(17,153,1.45,'JP1 ships open. Never apply 5 V or PA power. J1 pin 2 goes to host RX. J1 pin 3 comes from host TX.'),(17,160,1.45,'IF pad is for terminated receive-level bench signals. U1 has a dedicated module antenna. No connection from the pad to U1.')])
 out('Radio.kicad_sym','(kicad_symbol_lib (version 20231120) (generator "kicad_symbol_editor") '+lib(definitions,'')+')')
 for k,file,typ in [('sym','Radio.kicad_sym','sym_lib_table'),('fp','Radio.pretty','fp_lib_table')]:out(k+'-lib-table','('+typ+' (version 7) (lib (name "Radio")(type "KiCad")(uri "${KIPRJMOD}/'+file+'")(options "")(descr "RF-03")))')
 write('pins.csv',['ref','pin','net','x_mm','y_mm'],netsheet)

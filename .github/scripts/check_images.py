@@ -18,7 +18,7 @@ if not images:
     raise RuntimeError("No images found")
 # R3 historical snapshots remain decodable. Only current art goes in the download.
 current = [path for path in images if "archive" not in Path(path).parts]
-with zipfile.ZipFile("images/SSOTABOTS-Images.zip") as archive:
+with zipfile.ZipFile("images/BYOBOTS-Images.zip") as archive:
     assert sorted(archive.namelist()) == current, "Update the image download ZIP"
     for filename in current:
         assert archive.read(filename) == Path(filename).read_bytes(), filename

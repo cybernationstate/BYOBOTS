@@ -1,16 +1,16 @@
-# BotCoin on BotChain
+# BYOBOTS · BotCoin on BotChain
 
 **BotCoin is the currency. BotChain is the independent, permissioned blockchain for robots.** Each enrolled Derby, FoxyBot or Riff-Deck installation owns a wallet. The paired phone approves a payment. The robot signs it, a proposer assembles a block and the other robots check the block before voting.
 
 This is a development network with no exchange value. It has a new genesis format, network identifier, peer protocol, address space and validation rules. There is no upstream blockchain daemon, RPC connection, peg, conversion, public-chain address support or migration of old wallets. Keep previous wallet directories separate. See the [security assessment scope](SECURITY.md) before testing. Independent certification is outstanding.
 
-## Upgrading the ground robots
+## Upgrading an existing installation
 
-Profiles 0 and 1 now display Derby and FoxyBot. Keep the same instance label. The launcher reuses an existing state directory under the old name and stops if both names have state. See the [upgrade notes](../docs/Ground-models.md#upgrade-an-installation).
+Keep the same data root and instance label for all three products. The launcher looks for the current and earlier state locations before starting. It reuses a single existing directory in place and stops on ambiguity. Read the [upgrade notes](../docs/BYOBOTS.md#keep-an-existing-wallet) before enrolling another robot.
 
 ## First run
 
-Use Linux, CMake 3.20+, a C++20 compiler, make and the OpenSSL 3.5+ development package and default provider. The tests use Python 3.10+ and the OpenSSL CLI. Commands below start in the repository root. Use a clean checkout of the feature branch.
+Use Linux, CMake 3.20+, a C++20 compiler, make and the OpenSSL 3.5+ development package and default provider. The tests use Python 3.10+ and the OpenSSL CLI. Commands below start in the repository root. Use a clean BYOBOTS checkout.
 
 ```sh
 cmake -S botchain -B build/validator -DCMAKE_BUILD_TYPE=Release
@@ -37,7 +37,7 @@ For a local three-robot exercise, these commands do all three enrollments on one
 
 ```sh
 export BC_INSTANCE=fleet
-export FLEET="${XDG_DATA_HOME:-$HOME/.local/share}/ssotabots/botchain"
+export FLEET="${XDG_DATA_HOME:-$HOME/.local/share}/byobots/botchain"
 umask 077
 mkdir -p "$FLEET"
 for robot in Derby FoxyBot Riff-Deck; do
@@ -104,7 +104,7 @@ Radio transports use numbered fragments, retries and duplicate handling. The sma
 
 ## Send a payment
 
-- Start from a stopped simulator. For ROS 2 Jazzy, source its environment and set `SOTA_ROS2=ON` before running the launcher. ROS publishes only height, pending count, health and the network label at `sota/botchain/status`. Use distinct ROS namespaces or domains for multiple hosts. The motion API, MCP and AI providers have no spending route.
+- Start from a stopped simulator. For ROS 2 Jazzy, source its environment and set `BYOBOTS_ROS2=ON` before running the launcher. ROS publishes only height, pending count, health and the network label at `byobots/botchain/status`. Use distinct ROS namespaces or domains for multiple hosts. The motion API, MCP and AI providers have no spending route.
 - On a mobile device, use the served page. Set `--bind "$LAN_IP" --cert "$CERT" --key "$KEY"` with a certificate trusted for that exact IP. The default console ports are 8830, 8831 and 8832. Keep the URL private. The offline HTML and archived R3 executables are unchanged.
 - Open **Tools → BotCoin wallet**. A local owner code is required in addition to the normal controller pairing. A new pairing replaces the old one. Closing the panel, choosing **Lock wallet** or waiting five minutes ends the mobile session. A restart rotates the owner code.
 - On FoxyBot, select **Receive → Reserve** and copy the address. On Derby, select **Send**, use the primary policy, paste the reserve address and enter 2. Check the destination robot, amount and fee. Enter the passphrase and approve within 60 seconds. The transaction ID acknowledges a queued spend. Use **Refresh** until the activity shows a block height.

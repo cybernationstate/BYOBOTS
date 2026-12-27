@@ -15,7 +15,7 @@ def check(p,r):
 def url(r):
  return 'https://huggingface.co/'+r['source']+'/resolve/'+r['revision']+'/'+r['path']
 def request(r,start,end=None):
- h={'Accept-Encoding':'identity','User-Agent':'SOTABOTS-weight-installer/3'}
+ h={'Accept-Encoding':'identity','User-Agent':'BYOBOTS-weight-installer/3'}
  if start or end is not None:h['Range']=f'bytes={start}-'+(str(end) if end is not None else '')
  return urllib.request.urlopen(urllib.request.Request(url(r),headers=h),timeout=90)
 def fetch(r,p,opener=request):

@@ -30,15 +30,15 @@ From the repository root on Linux, install the build dependencies in the [setup 
 ```bash
 set -euo pipefail
 for product in Derby FoxyBot Riff-Deck; do
-  cmake -S "$product" -B "build/$product" -DSOTA_BOTCHAIN=ON
+  cmake -S "$product" -B "build/$product" -DBYOBOTS_BOTCHAIN=ON
   cmake --build "build/$product" --parallel 2
   ctest --test-dir "build/$product" --output-on-failure --output-junit "$PWD/build/$product/tests.xml"
 done
-hosts=(build/Derby/sota build/FoxyBot/sota build/Riff-Deck/sota)
+hosts=(build/Derby/byobots build/FoxyBot/byobots build/Riff-Deck/byobots)
 python3 botchain/tests/swarm.py "${hosts[@]}"
 python3 botchain/tests/radio.py uart "${hosts[@]}"
 python3 botchain/tests/radio.py kiss "${hosts[@]}"
-python3 botchain/tests/offline.py build/Derby/sota
+python3 botchain/tests/offline.py build/Derby/byobots
 python3 botchain/tests/evidence.py build/Derby > build/botchain-evidence.json
 ```
 
@@ -49,10 +49,10 @@ For a mobile browser check, install Playwright for Python and set the path of a 
 ```bash
 CHROMIUM_PATH=/usr/bin/chromium python3 botchain/tests/mobile.py "${hosts[@]}"
 product=Derby
-cmake -S "$product" -B "build/ros-$product" -DSOTA_ROS2=ON -DSOTA_BOTCHAIN=ON
+cmake -S "$product" -B "build/ros-$product" -DBYOBOTS_ROS2=ON -DBYOBOTS_BOTCHAIN=ON
 cmake --build "build/ros-$product" --parallel 2
 ctest --test-dir "build/ros-$product" --output-on-failure
-python3 botchain/tests/ros_status.py "build/ros-$product/sota_ros" "$product"
+python3 botchain/tests/ros_status.py "build/ros-$product/byobots_ros" "$product"
 ```
 
 The separate sanitizer job builds the standalone node with GCC address and undefined-behavior instrumentation and runs the ledger and quorum suites. To reproduce it in a runtime allowing LeakSanitizer, run the following.

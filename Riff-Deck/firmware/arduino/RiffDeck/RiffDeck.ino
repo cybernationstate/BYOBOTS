@@ -1,6 +1,6 @@
 // SAMD21 Nano 33 IoT. D2/3 are guard inputs only. No motor or relay writes.
 #include "link.h"
-pip::Link linkState;
+byobots::Link linkState;
 void setup(){
  pinMode(2,OUTPUT);pinMode(3,OUTPUT);digitalWrite(2,LOW);digitalWrite(3,LOW);
  for(int i=4;i<=8;i++)pinMode(i,INPUT);

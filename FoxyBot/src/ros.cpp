@@ -3,7 +3,7 @@
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
 #include <std_msgs/msg/string.hpp>
-using namespace sota;
+using namespace byobots;
 using Text = std_msgs::msg::String;
 using Twist = geometry_msgs::msg::Twist;
 using Joint = sensor_msgs::msg::JointState;
@@ -32,14 +32,14 @@ class Controller : public rclcpp::Node {
   }
 
 public:
-  Controller(Hub &h) : Node("sotabots"), hub(h) {
+  Controller(Hub &h) : Node("byobots"), hub(h) {
     names = read(hub.root / "assets/axes.json")
                 .at(hub.bot.type)
                 .get<vector<string>>();
     frame.resize(names.size());
     auto q = rclcpp::QoS(1).durability_volatile();
     command =
-        create_subscription<Text>("sota/command", q, [this](const Text &m) {
+        create_subscription<Text>("byobots/command", q, [this](const Text &m) {
           try {
             auto j = J::parse(m.data);
             if (j.at("op") == "manual" || j.at("op") == "stop")
@@ -50,7 +50,7 @@ public:
           }
         });
     drive =
-        create_subscription<Twist>("sota/cmd_vel", q, [this](const Twist &t) {
+        create_subscription<Twist>("byobots/cmd_vel", q, [this](const Twist &t) {
           frame.assign(names.size(), 0);
           frame[0] = t.linear.x;
           frame[1] = -t.linear.y;
@@ -59,7 +59,7 @@ public:
           request({{"op", "frame"}, {"axes", frame}});
         });
     motion =
-        create_subscription<Joint>("sota/axes", q, [this](const Joint &cmd) {
+        create_subscription<Joint>("byobots/axes", q, [this](const Joint &cmd) {
           if (cmd.name.size() != cmd.position.size())
             return;
           V next(names.size());
@@ -71,8 +71,8 @@ public:
           }
           request({{"op", "frame"}, {"axes", next}});
         });
-    status = create_publisher<Text>("sota/status", q);
-    ledger_status = create_publisher<Text>("sota/botchain/status", q);
+    status = create_publisher<Text>("byobots/status", q);
+    ledger_status = create_publisher<Text>("byobots/botchain/status", q);
     ledger_timer = create_wall_timer(std::chrono::seconds(1), [this]() {
       if (!hub.ledger_enabled.load()) return;
       Text t;
@@ -80,7 +80,7 @@ public:
                  {"pending", hub.ledger_pending.load()}, {"healthy", hub.ledger_ok.load()}}.dump();
       ledger_status->publish(t);
     });
-    joints = create_publisher<Joint>("sota/normalized_output", q);
+    joints = create_publisher<Joint>("byobots/normalized_output", q);
     timer = create_wall_timer(std::chrono::milliseconds(50), [this]() {
       auto s = hub.call({{"op", "state"}}, "ros");
       Text t;
@@ -112,11 +112,11 @@ int main(int argc, char **argv) {
     }
   });
   if (argc >= 2 && string(argv[1]) == "--smoke") {
-    auto tx = node->create_publisher<Text>("sota/command", 1);
-    auto vel = node->create_publisher<Twist>("sota/cmd_vel", 1);
+    auto tx = node->create_publisher<Text>("byobots/command", 1);
+    auto vel = node->create_publisher<Twist>("byobots/cmd_vel", 1);
     double observed = 0;
     auto rx =
-        node->create_subscription<Text>("sota/status", 1, [&](const Text &t) {
+        node->create_subscription<Text>("byobots/status", 1, [&](const Text &t) {
           observed = J::parse(t.data)["v"][1];
         });
     for (int i = 0; i < 100; i++) {

@@ -2,7 +2,7 @@
 from pathlib import Path
 import http.server,threading,subprocess,os,json,time,urllib.request as u,urllib.error,tempfile,ssl
 r=Path(__file__).resolve().parents[1]
-exe=str(r/'bin/linux/sota')
+exe=str(r/'bin/linux/byobots')
 def command(cmd,**kwargs):return subprocess.check_output([exe]+cmd,text=True,cwd=r,**kwargs)
 class LLM(http.server.BaseHTTPRequestHandler):
  def do_POST(self):
@@ -13,12 +13,13 @@ class LLM(http.server.BaseHTTPRequestHandler):
   self.wfile.write(b'{"choices":[{"message":{"content":"received"}}]}')
 server=http.server.HTTPServer(('127.0.0.1',0),LLM)
 threading.Thread(target=server.serve_forever,daemon=True).start()
-assert json.loads(command(['--ask','hello'],env=dict(os.environ,SOTA_API_ORIGIN='http://127.0.0.1:'+str(server.server_port),SOTA_API_KEY='')))['advice']=='received'
+assert json.loads(command(['--ask','hello'],env=dict(os.environ,BYOBOTS_API_ORIGIN='http://127.0.0.1:'+str(server.server_port),BYOBOTS_API_KEY='')))['advice']=='received'
 server.shutdown()
 print('OpenAI-style loopback fixture passed')
 def req(i,method,params):return {'jsonrpc':'2.0','id':i,'method':method,'params':params}
 messages=[req(0,'initialize',{}),req(1,'tools/list',{}),req(2,'tools/call',{'name':'catalog','arguments':{}})]
 a=[json.loads(line) for line in command(['--mcp'],input=''.join(json.dumps(x)+'\n' for x in messages)).splitlines()]
+assert a[0]['result']['serverInfo']['name']=='byobots'
 assert len(a)==3 and 'tools' in a[1]['result'] and len(json.loads(a[2]['result']['content'][0]['text']))>=12
 print('MCP initialize, tools/list and tools/call passed')
 with tempfile.TemporaryDirectory() as t:

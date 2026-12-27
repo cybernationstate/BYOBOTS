@@ -1,7 +1,7 @@
 #pragma once
 #include "field.hpp"
 #include <atomic>
-namespace sota {
+namespace byobots {
 struct Hub {
   fs::path root;
   std::atomic<bool> shutdown_requested{false};
@@ -165,7 +165,7 @@ inline J mcp(Hub &hub, const J &q, const string &pilot) {
       if (ver != "2024-11-05" && ver != "2025-03-26" && ver != "2025-11-25")
         ver = "2025-06-18";
       result = {{"protocolVersion", ver},
-                {"serverInfo", {{"name", "sotabots"}, {"version", "3.0.0"}}},
+                {"serverInfo", {{"name", "byobots"}, {"version", "4.0.0"}}},
                 {"capabilities", {{"tools", J::object()}}}};
     } else if (method == "ping")
       result = J::object();
@@ -211,7 +211,7 @@ inline J mcp(Hub &hub, const J &q, const string &pilot) {
         }
         a.push_back({{"name", s},
                      {"description",
-                      "SOTABOTS simulator / " + s +
+                      "BYOBOTS simulator / " + s +
                           ". Manual first. Send a fresh frame or heartbeat "
                           "every 100 ms. Stop releases control."},
                      {"inputSchema", schema}});
@@ -242,4 +242,4 @@ inline J mcp(Hub &hub, const J &q, const string &pilot) {
 }
 int serve(Hub &, const J &);
 J ask(const J &);
-} // namespace sota
+} // namespace byobots

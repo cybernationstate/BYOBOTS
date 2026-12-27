@@ -1,6 +1,10 @@
-# BYOBOTS
+# ![BYOBOTS™ · Build Your Own Bots](brand/BYOBOTS.svg)
 
-[![Derby skates with a child on a rooftop rink. FoxyBot greets a guest on four paws while Riff-Deck flies over the party.](images/SSOTABOTS-Party.jpg)](images/SSOTABOTS-Party.png)
+**BYOBOTS™** (Build Your Own Bots) is a Cyber Nation State, Incorporated project. Explore three robot designs, run their motion controllers in your browser, or build a native C++20 host with ROS 2.
+
+[Try the simulators](#run-offline) · [Upgrade an existing installation](docs/BYOBOTS.md) · [Build from source](#build-the-native-host) · [Gallery](images/README.md) · [Astra production brief](docs/Astra.md)
+
+[![Derby skates with a child on a rooftop rink. FoxyBot greets a guest on four paws while Riff-Deck flies over the party.](images/BYOBOTS-Party.jpg)](images/BYOBOTS-Party.png)
 
 **Derby** dances on eight wheels. **FoxyBot** walks on four paws and moves nine ringed tails. **Riff-Deck** carries the sound system. Each simulator includes a self-contained 3D console, a C++20 controller and optional ROS 2 transport.
 
@@ -22,7 +26,7 @@ Derby wears the blue Cyber Nation racing emblem. FoxyBot wears the rust, amber a
 
 Save a console with GitHub’s **Download raw file** button and open it locally. In **Manual**, try Derby’s **Two-step** or choose **Rear** and **Fan wave** on FoxyBot. Drag to orbit. Select **Sheet** for the full reference.
 
-[Download the image collection](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Individual files](images/README.md) · [Controller changes and migration](docs/Ground-models.md)
+[Download the image collection](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/images/BYOBOTS-Images.zip) · [Individual files](images/README.md) · [Controller changes and migration](docs/Ground-models.md)
 
 ## BotCoin on BotChain
 
@@ -37,12 +41,12 @@ This is a test network with no real-money value or independent certification. Th
 Download the desired `Console.html` and open it in a current browser with WebGL 2. All three pages are self-contained. To run the native host or inspect the restored packages, clone this repository and restore the files with Python 3.9 or newer.
 
 ```sh
-git clone https://github.com/cybernationstate/SSOTABOTS.git
-cd SSOTABOTS
+git clone https://github.com/cybernationstate/BYOBOTS.git
+cd BYOBOTS
 python3 restore.py
 ```
 
-On Windows, use `py -3 restore.py`. To restore one product, append its exact directory name, for example `python3 restore.py FoxyBot`. The restore requires no network connection. It reads the [package index](packages/index.json), verifies each part, installs the shared model weights, executables and geometry into the product folders and checks each product manifest. Identical local files are skipped. Only matching earlier executables are upgraded automatically. Other local edits stop verification. Use `python3 restore.py --check` to verify a restored checkout.
+On Windows, use `py -3 restore.py`. To restore one product, append its exact directory name, for example `python3 restore.py FoxyBot`. The restore requires no network connection. It reads the [package index](packages/index.json), verifies each part, installs the shared model weights, executables and geometry into the product folders and checks each product manifest. Identical local files are skipped. The renamed hosts install alongside any previous binaries. If a destination file differs, restoration stops to protect local changes. Use `python3 restore.py --check` to verify a restored checkout.
 
 Run `sh Riff-Deck/run.sh` on Linux x86-64 or open `Riff-Deck\Start.cmd` on Windows x64. Substitute either other product name to launch it. Linux was tested. The cross-built Windows application remains untested. For installation, phone pairing and troubleshooting see the product guides.
 
@@ -61,9 +65,9 @@ product=Riff-Deck
 cmake -S "$product" -B "build/$product" -DCMAKE_BUILD_TYPE=Release
 cmake --build "build/$product" --parallel 2
 ctest --test-dir "build/$product" --output-on-failure
-"./build/$product/sota" --root "$product" --self-test
-"./build/$product/sota" --root "$product" --replay
-"./build/$product/sota" --root "$product"
+"./build/$product/byobots" --root "$product" --self-test
+"./build/$product/byobots" --root "$product" --replay
+"./build/$product/byobots" --root "$product"
 ```
 
 For the paired console, open the complete address printed by the host. Keep the pairing key private. Stop the server with Ctrl+C.
@@ -79,6 +83,10 @@ These are engineering simulations. The software does not actuate a physical robo
 - [Radio design](FoxyBot/docs/Radio.md) describes the shared PCB design and 24,693 records from 144 files. The database includes closed, private and off-air listings. The default peer test runs in loopback. Listing a channel grants no permission to transmit.
 - [R4 build and model checks](docs/Ground-models.md) cover the updated console, radio labels, pose controls and CAD. Prior ground-product drawings and source bundles remain in each product’s `archive/r3/` directory for provenance. Riff-Deck retains its original airframe.
 - The STEP models are concept assemblies. The measured standing height and counts refer to the neutral pose. Dynamic balance, structural suitability, heat dissipation and safe physical operation require separate validation.
+
+## Project identity
+
+The [BYOBOTS wordmark and usage notes](brand/) cover all three products. The Cyber Nation racing crest identifies the maker. Derby uses the original colors, and FoxyBot uses copper and cream.
 
 ## Terms
 

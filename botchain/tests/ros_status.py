@@ -12,7 +12,7 @@ def check(exe, product):
     node = rclpy.create_node("test_wallet_liveness")
     node.create_subscription(
         String,
-        "sota/botchain/status",
+        "byobots/botchain/status",
         lambda msg: received.append(json.loads(msg.data)),
         1,
     )

@@ -5,7 +5,7 @@
 // Units: metres, seconds, radians. Inputs are normalized, positive yaw turns
 // right. A fixed-memory control node. Each instance owns its command lease and
 // state. Freestanding code is shared with the offline WebAssembly build.
-namespace sota {
+namespace byobots {
 constexpr double pi = 3.141592653589793;
 inline double clip(double x, double l = -1, double h = 1) {
   return x < l ? l : x > h ? h : x;
@@ -253,4 +253,4 @@ struct Bot {
     return k >= 42 && k < 54 ? drive[k - 42] : 0;
   }
 };
-} // namespace sota
+} // namespace byobots

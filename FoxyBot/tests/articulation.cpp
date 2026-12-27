@@ -1,7 +1,7 @@
 #include "core.hpp"
 #include <array>
 #include <stdexcept>
-using namespace sota;
+using namespace byobots;
 static void check(bool ok) {
   if (!ok) throw std::logic_error("articulation or timeout");
 }

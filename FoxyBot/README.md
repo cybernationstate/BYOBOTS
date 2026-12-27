@@ -1,12 +1,14 @@
 # FoxyBot
 
-**A red panda with nine ringed tails** · 32 axes and 65 menu entries · SSOTABOTS R4
+**BYOBOTS™ · Build Your Own Bots**
+
+**A red panda with nine ringed tails** · 32 axes and 65 menu entries · R4
 
 [![FoxyBot character design and turnaround](design/Character.jpg)](design/Character.jpg)
 
 Round ears, white cheek markings and dark legs identify the red panda (*Ailurus fulgens*). FoxyBot has four articulated legs. Nine striped tails spread from a bronze carrier, with four on either side of the central tail. The setting draws on the bamboo and mountain forests of the eastern Himalayas and southwestern China.
 
-[Save the interactive console](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/FoxyBot/Console.html) · [Field guide](Guide.pdf) · [STEP assembly](mechanical/FoxyBot.step) · [Motion catalog](docs/Maneuvers.csv)
+[Save the interactive console](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/FoxyBot/Console.html) · [Field guide](Guide.pdf) · [STEP assembly](mechanical/FoxyBot.step) · [Motion catalog](docs/Maneuvers.csv)
 
 ## Try it
 
@@ -24,7 +26,7 @@ The model uses copper, rust, cream and amber. The viewer projects the brand artw
 
 ## Local host
 
-From the SSOTABOTS root, run `python3 restore.py FoxyBot` and then `sh FoxyBot/run.sh` on Linux x86-64. On Windows x64, run `py -3 restore.py FoxyBot` and open `FoxyBot/Start.cmd`. Windows execution is untested. Use the complete private address from the host to pair the control room. For the optional test wallet see [BotChain](../botchain/README.md).
+From the BYOBOTS root, run `python3 restore.py FoxyBot` and then `sh FoxyBot/run.sh` on Linux x86-64. On Windows x64, run `py -3 restore.py FoxyBot` and open `FoxyBot/Start.cmd`. Windows execution is untested. Use the complete private address from the host to pair the control room. For the optional test wallet see [BotChain](../botchain/README.md).
 
 ## Development
 

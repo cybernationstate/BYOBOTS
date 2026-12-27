@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 184" width="1120" height="184" role="img" aria-labelledby="brand motto">
+  <title id="brand">BYOBOTS™</title>
+  <desc id="motto">Build Your Own Bots</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".2">
+      <stop stop-color="#0d2739"/><stop offset=".5" stop-color="#08101a"/><stop offset="1" stop-color="#10263a"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#73fbff"/><stop offset="1" stop-color="#1ed7ef"/>
+    </linearGradient>
+    <path id="B" fill-rule="evenodd" d="M0 0H50Q71 0 71 20V23Q71 34 61 39Q74 43 74 56V60Q74 80 53 80H0ZM20 17V31H45Q51 31 51 24Q51 17 45 17ZM20 47V63H47Q54 63 54 55Q54 47 47 47Z"/>
+    <path id="O" fill-rule="evenodd" d="M25 0H54Q79 0 79 25V55Q79 80 54 80H25Q0 80 0 55V25Q0 0 25 0ZM29 18Q20 18 20 27V53Q20 62 29 62H50Q59 62 59 53V27Q59 18 50 18Z"/>
+    <g id="circuit">
+      <path d="M0 55H127L157 85H221M0 65H122L152 95H195M0 126H67L83 110H163M0 137H71L88 120H114" stroke="#387994" fill="none" stroke-width="2"/>
+      <g fill="#43e6f0"><circle cx="221" cy="85" r="4"/><circle cx="195" cy="95" r="3"/><circle cx="163" cy="110" r="3"/><circle cx="114" cy="120" r="3"/></g>
+      <g transform="translate(132 39) skewX(-12)" fill="#4acbe0">
+        <path opacity=".25" d="M0 0H12V12H0ZM12 12H24V24H12Z"/>
+        <path opacity=".55" d="M24 0H36V12H24ZM36 12H48V24H36Z"/>
+        <path d="M48 0H60V12H48ZM60 12H72V24H60Z"/>
+        <path fill="#ffba46" d="M72 0H84V12H72Z"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1120" height="184" rx="18" fill="url(#night)"/>
+  <use xlink:href="#circuit"/><use xlink:href="#circuit" transform="translate(1120 0) scale(-1 1)"/>
+  <g transform="translate(281 34) skewX(-8)" fill="#f7fbff">
+    <use xlink:href="#B"/>
+    <path transform="translate(74)" d="M0 0H24L41 30L58 0H81L51 49V80H30V49Z"/>
+    <use xlink:href="#O" x="153"/>
+    <g fill="url(#ice)">
+      <use xlink:href="#B" x="247"/>
+      <g transform="translate(329)">
+        <rect width="81" height="80" rx="24"/>
+        <rect x="8" y="20" width="65" height="43" rx="16" fill="#071320"/>
+        <rect x="21" y="30" width="10" height="22" rx="5"/>
+        <rect x="50" y="30" width="10" height="22" rx="5"/>
+        <path fill="#ffae3d" d="M33 0H48V11L44 15H37L33 11Z"/>
+      </g>
+      <path transform="translate(416)" d="M0 0H74V18H47V80H27V18H0Z"/>
+      <path transform="translate(496)" d="M72 0V18H26Q19 18 19 24Q19 29 26 30L51 33Q74 35 74 55V58Q74 80 50 80H1V62H47Q54 62 54 56Q54 51 47 50L22 47Q0 45 0 25V22Q0 0 23 0Z"/>
+    </g>
+    <path transform="translate(578)" fill="#ffba46" d="M0 0H13V3H8V15H5V3H0ZM15 0H19L23 7L27 0H31V15H28V5L23 13L18 5V15H15Z"/>
+  </g>
+  <path stroke="#ffba46" stroke-width="3" d="M273 146H367M753 146H847"/>
+  <text x="563" y="153" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="5" fill="#f0f7ff">BUILD YOUR OWN BOTS</text>
+</svg>

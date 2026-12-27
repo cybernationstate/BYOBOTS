@@ -1504,7 +1504,7 @@
 			)
 		)
 	)
-	(gr_text "SOTA   /   FOXYBOT    RF-03"
+	(gr_text "BYOBOTS  /  FOXYBOT   RF-03"
 		(at 112 63 0)
 		(layer "F.SilkS")
 		(uuid "f564eb20-63ab-4e6e-bf22-069734bd6752")

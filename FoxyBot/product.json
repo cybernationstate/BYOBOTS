@@ -3,11 +3,13 @@
   "profile": 1,
   "revision": 4,
   "design": "design/Character.jpg",
-  "brand": "design/CyberNation.jpg",
+  "brand": "BYOBOTS",
   "scene": "Forest",
   "legs": 4,
   "axes": 32,
   "species": "Ailurus fulgens",
   "tails": 9,
-  "habitat": "Eastern Himalayas and southwestern China"
+  "habitat": "Eastern Himalayas and southwestern China",
+  "tagline": "Build Your Own Bots",
+  "crest": "design/CyberNation.jpg"
 }

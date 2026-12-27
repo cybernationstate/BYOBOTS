@@ -1,6 +1,6 @@
 #pragma once
 #include "common.hpp"
-namespace sota {
+namespace byobots {
 // Create an API-format ComfyUI graph. Do not submit or play music on startup.
 inline J ace_graph(const J &request) {
   auto caption = request.at("caption").get<string>();
@@ -57,7 +57,7 @@ inline J ace_graph(const J &request) {
   node("11", "VAEDecodeAudio",
        {{"samples", edge("10")}, {"vae", edge("1", 2)}});
   node("13", "SaveAudio",
-       {{"audio", edge("11")}, {"filename_prefix", "audio/SOTABOTS"}});
+       {{"audio", edge("11")}, {"filename_prefix", "audio/BYOBOTS"}});
   return {{"prompt", graph}};
 }
-} // namespace sota
+} // namespace byobots

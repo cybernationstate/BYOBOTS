@@ -1504,7 +1504,7 @@
 			)
 		)
 	)
-	(gr_text "SOTA   /   RIFF-DECK    RF-03"
+	(gr_text "BYOBOTS  /  RIFF-DECK   RF-03"
 		(at 112 63 0)
 		(layer "F.SilkS")
 		(uuid "44dfc8c8-0615-42f4-a200-f37159f3ed02")

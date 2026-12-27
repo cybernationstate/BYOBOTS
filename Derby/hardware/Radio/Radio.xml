@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>Derby/hardware/Radio/Radio.kicad_sch</source>
-    <date>2026-12-27T03:14:49</date>
+    <source>Radio.kicad_sch</source>
+    <date>2026-12-27T07:59:55</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Derby   /   Peer link and 50 ohm receive pad</title>
-        <company>SOTABOTS   /   ENGINEERING SAMPLE</company>
+        <company>BYOBOTS   /   ENGINEERING SAMPLE</company>
         <rev>A0</rev>
         <date/>
-        <source>Derby/hardware/Radio/Radio.kicad_sch</source>
+        <source>Radio.kicad_sch</source>
         <comment number="1" value="BENCH REVIEW ONLY  -  TRANSMIT LINK OPEN"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>

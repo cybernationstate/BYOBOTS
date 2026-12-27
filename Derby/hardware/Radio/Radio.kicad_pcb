@@ -1504,7 +1504,7 @@
 			)
 		)
 	)
-	(gr_text "SOTA   /   DERBY    RF-03"
+	(gr_text "BYOBOTS  /  DERBY   RF-03"
 		(at 112 63 0)
 		(layer "F.SilkS")
 		(uuid "e8349d99-4ca3-4313-ab0d-b0fe83267f48")

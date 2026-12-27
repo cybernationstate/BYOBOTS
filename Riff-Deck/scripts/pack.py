@@ -120,7 +120,10 @@ if typ != 2:
         sheet=url("Character"),
     )
 
+icon = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 82"><rect width="82" height="82" rx="24" fill="#@@ACCENT@@"/><rect x="8" y="20" width="66" height="43" rx="16" fill="#071320"/><path d="M26 35V47M56 35V47" stroke="#@@ACCENT@@" stroke-width="10" stroke-linecap="round"/><path fill="#ffae3d" d="M33 0H49V11L45 15H37L33 11Z"/></svg>'''.replace("@@ACCENT@@", palette[2])
 for k, v in dict(
+    ICON=encode(icon.encode()),
+    WORDMARK=(w / "wordmark.svg").read_text().strip(),
     QR=(
         "\n".join((w / f).read_text() for f in ["qrcode.js", "jsQR.js"])
         if typ == 2

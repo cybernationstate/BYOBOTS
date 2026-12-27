@@ -1,7 +1,7 @@
 #pragma once
 #include "common.hpp"
 #include <complex>
-namespace sota {
+namespace byobots {
 // Finite, receive-only SDR bench. Input is complex baseband after sampling.
 // The frequency plan describes the legacy high-side path, not U1's 2.4 GHz PLL.
 inline J receive(const J &p) {
@@ -88,4 +88,4 @@ inline J receive(const J &p) {
           {"samples", out},
           {"tx", false}};
 }
-} // namespace sota
+} // namespace byobots

@@ -11,11 +11,11 @@ class HostAttachment {
   std::jthread telemetry;
 
 public:
-  HostAttachment(sota::Hub &hub, const Json &args, httplib::Server &server,
+  HostAttachment(byobots::Hub &hub, const Json &args, httplib::Server &server,
                  string &html, const string &base, const string &key) {
     if (!args.contains("wallet-dir"))
       return;
-    check(hub.bot.type == sota::read(hub.root / "product.json").at("profile"),
+    check(hub.bot.type == byobots::read(hub.root / "product.json").at("profile"),
           "wallet profile mismatch");
     auto storage = fs::weakly_canonical(args.at("wallet-dir").get<string>());
     auto rel =

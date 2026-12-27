@@ -14,7 +14,7 @@
 #include <random>
 #include <thread>
 #include <vector>
-namespace sota {
+namespace byobots {
 using J = nlohmann::json;
 namespace fs = std::filesystem;
 using std::string;
@@ -61,4 +61,4 @@ J fit(const fs::path &, const fs::path &);
 J skills(const fs::path &, const J &);
 J replay(const fs::path &);
 J route(const fs::path &, const J &);
-} // namespace sota
+} // namespace byobots

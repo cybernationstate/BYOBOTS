@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-namespace pip {
+namespace byobots {
 // Bytes: start, wrapping sequence, 0=stop / 1=preview, L+50, R+50, light, CRC8.
 inline uint8_t crc8(const uint8_t* p,unsigned n) {
  uint8_t r=0; while(n--){ r^=*p++; for(unsigned b=0;b<8;b++)r=(r&128)?(r<<1)^7:r<<1; }return r;

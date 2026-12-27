@@ -1,14 +1,14 @@
 #include "runtime.hpp"
 #include <httplib/httplib.h>
-#ifdef SOTA_BOTCHAIN
+#ifdef BYOBOTS_BOTCHAIN
 #include "host.hpp"
 #endif
 #ifdef _WIN32
 #include <shellapi.h>
 #endif
-namespace sota {
+namespace byobots {
 string token() {
-#ifdef SOTA_BOTCHAIN
+#ifdef BYOBOTS_BOTCHAIN
   return botchain::hex(botchain::random_bytes(20));
 #else
   std::random_device r;
@@ -45,11 +45,11 @@ int serve(Hub &hub, const J &args) {
   auto page = raw(hub.root / "Console.html");
   string base =
       string(tls ? "https://" : "http://") + bind + ":" + std::to_string(port);
-#ifdef SOTA_BOTCHAIN
+#ifdef BYOBOTS_BOTCHAIN
   botchain::HostAttachment attachment(hub, args, s, page, base, key);
 #else
   require(!args.contains("wallet-dir"),
-          "rebuild with SOTA_BOTCHAIN and OpenSSL 3.5+");
+          "rebuild with BYOBOTS_BOTCHAIN and OpenSSL 3.5+");
 #endif
   s.set_default_headers({{"Cache-Control", "no-store"},
                          {"X-Frame-Options", "DENY"},
@@ -102,14 +102,14 @@ int serve(Hub &hub, const J &args) {
   s.Post("/mcp", post);
   s.Post("/camera", post);
   require(s.bind_to_port(bind, port), "cannot bind address and port");
-  std::cout << "SOTABOTS | bench simulator\n"
+  std::cout << "BYOBOTS | Build Your Own Bots | bench simulator\n"
             << base << "/#" << key << "\nPair key " << key << std::endl;
 #ifdef _WIN32
   if (!args.contains("no-open") && bind == "127.0.0.1")
     ShellExecuteA(nullptr, "open", (base + "/#" + key).c_str(), nullptr,
                   nullptr, SW_SHOWNORMAL);
 #endif
-#ifdef SOTA_BOTCHAIN
+#ifdef BYOBOTS_BOTCHAIN
   // ROS catches termination signals. Close the paired console and peer sockets
   // when its executor finishes, even if no further HTTP requests arrive.
   std::jthread shutdown([&](std::stop_token done) {
@@ -129,8 +129,12 @@ J ask(const J &a) {
     auto v = std::getenv(k.c_str());
     return string(v ? v : "");
   };
-  string url = get("SOTA_API_ORIGIN"), model = get("SOTA_API_MODEL"),
-         secret = get("SOTA_API_KEY");
+  // Read settings as a group. Never combine an old key with a new endpoint.
+  const bool current = std::getenv("BYOBOTS_API_ORIGIN") ||
+                       std::getenv("BYOBOTS_API_MODEL") || std::getenv("BYOBOTS_API_KEY");
+  const string prefix = current ? "BYOBOTS_API_" : "SOTA_API_";
+  string url = get(prefix + "ORIGIN"), model = get(prefix + "MODEL"),
+         secret = get(prefix + "KEY");
   if (url.empty())
     url = "http://127.0.0.1:8080";
   if (model.empty())
@@ -165,4 +169,4 @@ J ask(const J &a) {
        J::parse(reply->body).at("choices").at(0).at("message").at("content")},
       {"actuated", false}};
 }
-} // namespace sota
+} // namespace byobots

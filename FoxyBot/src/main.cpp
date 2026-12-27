@@ -4,7 +4,7 @@
 #define NOMINMAX
 #include <windows.h>
 #endif
-using namespace sota;
+using namespace byobots;
 fs::path base() {
 #ifdef _WIN32
   wchar_t file[32768];
@@ -96,7 +96,7 @@ int main(int argc, char **argv) try {
       a[k] = true;
   }
   if (a.contains("help")) {
-    std::cout << "SOTABOTS 4   --self-test --replay --infer NAME [--input "
+    std::cout << "BYOBOTS 4 | Build Your Own Bots\n  --self-test --replay --infer NAME [--input "
                  "file.json] --fit [--output new.f32] --job job.json --mcp "
                  "--ask TEXT --profile 0..3 --port PORT --bind IP --cert PEM "
                  "--key PEM --camera latest.jpg --modem TTY --rx-port PORT --no-open\n"
@@ -172,6 +172,6 @@ int main(int argc, char **argv) try {
   }
   return 0;
 } catch (const std::exception &e) {
-  std::cerr << "SOTABOTS | " << e.what() << std::endl;
+  std::cerr << "BYOBOTS | " << e.what() << std::endl;
   return 2;
 }

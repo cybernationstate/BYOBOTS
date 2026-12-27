@@ -1,0 +1,25 @@
+<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 624 82" role="img" aria-label="BYOBOTS™">
+  <title>BYOBOTS™ · Build Your Own Bots</title>
+  <defs>
+    <path id="byobots-B" fill-rule="evenodd" d="M0 0H50Q71 0 71 20V23Q71 34 61 39Q74 43 74 56V60Q74 80 53 80H0ZM20 17V31H45Q51 31 51 24Q51 17 45 17ZM20 47V63H47Q54 63 54 55Q54 47 47 47Z"/>
+    <path id="byobots-O" fill-rule="evenodd" d="M25 0H54Q79 0 79 25V55Q79 80 54 80H25Q0 80 0 55V25Q0 0 25 0ZM29 18Q20 18 20 27V53Q20 62 29 62H50Q59 62 59 53V27Q59 18 50 18Z"/>
+  </defs>
+  <g transform="translate(12 1) skewX(-8)" fill="#f7fbff">
+    <use xlink:href="#byobots-B"/>
+    <path transform="translate(74)" d="M0 0H24L41 30L58 0H81L51 49V80H30V49Z"/>
+    <use xlink:href="#byobots-O" x="153"/>
+    <g fill="currentColor">
+      <use xlink:href="#byobots-B" x="247"/>
+      <g transform="translate(329)">
+        <rect width="81" height="80" rx="24"/>
+        <rect x="8" y="20" width="65" height="43" rx="16" fill="#071320"/>
+        <rect x="21" y="30" width="10" height="22" rx="5"/>
+        <rect x="50" y="30" width="10" height="22" rx="5"/>
+        <path fill="#ffae3d" d="M33 0H48V11L44 15H37L33 11Z"/>
+      </g>
+      <path transform="translate(416)" d="M0 0H74V18H47V80H27V18H0Z"/>
+      <path transform="translate(496)" d="M72 0V18H26Q19 18 19 24Q19 29 26 30L51 33Q74 35 74 55V58Q74 80 50 80H1V62H47Q54 62 54 56Q54 51 47 50L22 47Q0 45 0 25V22Q0 0 23 0Z"/>
+    </g>
+    <path transform="translate(578)" fill="#ffba46" d="M0 0H13V3H8V15H5V3H0ZM15 0H19L23 7L27 0H31V15H28V5L23 13L18 5V15H15Z"/>
+  </g>
+</svg>

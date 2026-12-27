@@ -1,4 +1,4 @@
-# Derby and FoxyBot · R4
+# BYOBOTS · Derby and FoxyBot · R4
 
 Each model has three views of the same design intent. The character sheet sets the palette, stance and markings. The STEP assembly fixes the neutral dimensions. The viewer uses vertices and joint pivots exported from those same CAD solids. Measurements below are from a fresh STEP import in CadQuery 2.7.0.
 
@@ -24,7 +24,7 @@ Both assemblies reserve a 323 × 140 × 56 mm graphics card volume, with a verti
 
 ## Controller changes
 
-The C++20 controller, its WebAssembly build and the optional ROS 2 bridge share the same axis order. Rebuild older clients that send fixed-width frames. Keep existing channel values and append zeroes for the additional axes. The named ROS 2 input topic is `/sota/axes`. Use `/sota/normalized_output` to inspect feedback.
+The C++20 controller, its WebAssembly build and the optional ROS 2 bridge share the same axis order. Rebuild older clients that send fixed-width frames. Keep existing channel values and append zeroes for the additional axes. The named ROS 2 input topic is `/byobots/axes`. Use `/byobots/normalized_output` to inspect feedback.
 
 | Profile | Zero-based command indices | Function |
 | --- | --- | --- |
@@ -40,20 +40,20 @@ Select **Manual** before starting a pattern. The menu adds `rink-step`, `slalom`
 ## Upgrade an installation
 
 1. Stop the current host. Keep any private wallet directory outside the checkout. Use a fresh checkout or keep local changes backed up.
-2. Run `python3 restore.py` in the repository root. It verifies the local chunks, restores models, and installs the updated hosts from `packages/hosts-r4.zip`. Only recognized, unmodified previous executables are eligible for automatic replacement.
+2. Run `python3 restore.py` in the repository root. It verifies the local chunks, restores models, and installs the updated hosts from `packages/hosts-r4.zip`. New host filenames keep previous installations separate. See [BYOBOTS upgrades](BYOBOTS.md) for the ROS topic changes and wallet locations.
 3. Open the new product’s `Console.html` or run `sh Derby/run.sh` or `sh FoxyBot/run.sh`. For a new installation use the product-specific installer. The Linux builds require x86-64 and OpenSSL 3.5. Windows x64 was cross-compiled with Zig. Windows execution and macOS ARM64 remain untested.
-4. For [BotChain](../botchain/README.md), retain the same instance label and state location. The launcher checks the former product path before creating an identity. If both paths exist it stops, preserving both. Keep only one host active for each wallet. The address format, profile numbers, balances and signing rules are unchanged.
+4. For [BotChain](../botchain/README.md), retain the same instance label and state location. The launcher checks the former product path before creating an identity. If multiple paths exist it stops, preserving both. Keep only one host active for each wallet. The address format, profile numbers, balances and signing rules are unchanged.
 5. Historical drawings, source snapshots and guides remain in `archive/r3/` in each ground product. The RF-03 schematic and silkscreen carry the current product names. The archived mechanical toolpaths do not describe these bodies.
 
 ## Verify the build
 
-From the checkout root on Linux, after restoring the packages, run the following commands. For the optional ROS 2 tests, source Jazzy and add `-DSOTA_ROS2=ON`. Use `-DSOTA_GGUF=ON -DSOTA_RELEASE_TESTS=ON` for the extended model tests. See each product’s `docs/Build.md` for CAD dependencies and viewer regeneration.
+From the checkout root on Linux, after restoring the packages, run the following commands. For the optional ROS 2 tests, source Jazzy and add `-DBYOBOTS_ROS2=ON`. Use `-DBYOBOTS_GGUF=ON -DBYOBOTS_RELEASE_TESTS=ON` for the extended model tests. See each product’s `docs/Build.md` for CAD dependencies and viewer regeneration.
 
 ```sh
 python3 restore.py --check
 python3 .github/scripts/check_design.py
 for d in Derby FoxyBot Riff-Deck; do
-    cmake -S "$d" -B "build/$d" -DSOTA_BOTCHAIN=ON
+    cmake -S "$d" -B "build/$d" -DBYOBOTS_BOTCHAIN=ON
     cmake --build "build/$d" --parallel 2
     ctest --test-dir "build/$d" --output-on-failure
     python3 "$d/tests/menu.py"

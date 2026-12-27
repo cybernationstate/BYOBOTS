@@ -1,5 +1,5 @@
 #include "core.hpp"
-sota::Bot bot;
+byobots::Bot bot;
 double frame[32];
 extern "C" {
 void reset(int t) { bot.init(t); }

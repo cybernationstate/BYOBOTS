@@ -1,7 +1,7 @@
 """Simulated RX rig, paired serial PTY and prize claim cycle. Never transmits RF."""
 import time,os,sys,subprocess,urllib.request as u,urllib.error,json,threading,socketserver,tempfile,select
 from pathlib import Path
-r=Path(__file__).resolve().parents[1];exe=r/'bin/linux/sota'
+r=Path(__file__).resolve().parents[1];exe=r/'bin/linux/byobots'
 master,slave=os.openpty()
 class Rig(socketserver.StreamRequestHandler):
  def handle(self):
