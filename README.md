@@ -1,4 +1,4 @@
-# SSOTABOTS
+# BYOBOTS
 
 [![Derby skates with a child on a rooftop rink. FoxyBot greets a guest on four paws while Riff-Deck flies over the party.](images/SSOTABOTS-Party.jpg)](images/SSOTABOTS-Party.png)
 
