@@ -32,7 +32,8 @@ def passed(path):
             raise RuntimeError("CTest evidence is incomplete")
         name = result.get("name")
         if not re.fullmatch(
-            "botchain_(consensus|quorum)|motion_[0-3]|ros_topic_loop", name
+            "botchain_(consensus|quorum)|motion_[0-3]|ros_topic_loop|ground_articulation",
+            name,
         ):
             raise RuntimeError("Unexpected test name")
         names.append(name)
