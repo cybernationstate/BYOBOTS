@@ -124,6 +124,34 @@ struct Radio {
       inbox.erase(inbox.begin());
     inbox.push_back(msg);
   }
+  // The firmware's transparent UART carries ordinary SOTA3 text and an
+  // isolated binary-safe BotChain stream. Only the latter is queued here.
+  std::vector<string> chain_rx;
+  bool chain_mode = false;
+  bool chain_read(string &line) {
+    std::scoped_lock l(mutex);
+    poll();
+    if (chain_rx.empty()) return false;
+    line = std::move(chain_rx.front());
+    chain_rx.erase(chain_rx.begin());
+    return true;
+  }
+  void chain_write(const string &payload) {
+#ifndef _WIN32
+    std::scoped_lock l(mutex);
+    require(chain_mode && serial>=0 && payload.size()<=460 && payload.find_first_not_of("0123456789abcdef")==string::npos);
+    string frame="BX1|"+payload+"\n";
+    size_t pos=0;
+    auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(1);
+    while(pos<frame.size()){
+      auto n=::write(serial,frame.data()+pos,frame.size()-pos);
+      if(n>0)pos+=size_t(n);
+      else if(n<0 && (errno==EINTR||errno==EAGAIN) && std::chrono::steady_clock::now()<deadline)
+        std::this_thread::sleep_for(std::chrono::milliseconds(3));
+      else throw std::runtime_error("board write failed");
+    }
+#endif
+  }
   void poll() {
 #ifndef _WIN32
     if (serial >= 0) {
@@ -132,12 +160,14 @@ struct Radio {
       for (int i = 0; i < n; i++) {
         char c = data[i];
         if (c == '\n') {
-          if (!overflow && buf.starts_with("SOTA3|") && buf.size() > 6)
+          if (!overflow && chain_mode && buf.starts_with("BX1|") && buf.size()>4 && chain_rx.size()<64)
+            chain_rx.push_back(buf.substr(4));
+          if (!overflow && buf.starts_with("SOTA3|") && buf.size() > 6 && buf.size()<=70)
             append(buf.substr(6));
           buf.clear();
           overflow = false;
         } else if (c != '\r') {
-          if (c < 32 || c > 126 || buf.size() >= 70)
+          if (c < 32 || c > 126 || buf.size() >= (chain_mode ? 464u : 70u))
             overflow = true;
           else
             buf += c;

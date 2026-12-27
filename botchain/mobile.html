@@ -1,0 +1,140 @@
+<style>
+#popup:has(#bcw){width:min(94vw,452px);max-width:94vw;max-height:92dvh;padding:18px;background:#101b2a}
+#bcw{border:0;border-radius:0;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr);gap:13px;font-size:14px;line-height:1.45}
+#bcw .bc-brand{display:flex;gap:11px;align-items:center}
+#bcw .coin{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;color:#171f28;background:#ffc96b;border:2px solid #ffe1a6;border-radius:50%;font:bold 28px Georgia}
+#bcw .bc-title{font:18px Space,sans-serif}#bcw .meta{color:#b7c6d9;font-size:13px;overflow-wrap:anywhere}
+#bcw p{margin:0}#bcw .warning{color:#ffcf83;font-weight:bold}
+#bcw label{display:grid;gap:5px;min-width:0}#bcw input,#bcw select,#bcw textarea{font:16px system-ui;width:100%;background:#091421;color:#f0f6ff;border:1px solid #42546a;border-radius:10px;min-width:0;padding:12px}
+#bcw button{min-height:44px}#bcw .primary{background:var(--accent);color:#091520;border:0;font-weight:bold}
+#bcw .balance{padding:16px;background:linear-gradient(122deg,var(--shade),#152538);border:1px solid var(--accent);border-radius:16px}
+#bcw .amount{display:block;color:#f3f8ff;font:24px Space,sans-serif;margin:4px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#bcw .bc-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bcw .bc-address{font:13px/1.65 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;padding:12px;border-radius:8px;background:#081320;color:#d7ebff}
+#bcw .bc-item{border-top:1px solid #344455;display:grid;gap:3px;padding-top:10px}
+#bcw .bc-item small{font:12px monospace;color:#abc3d5;overflow-wrap:anywhere}
+#bcw [role=alert]{color:#ffad9e;overflow-wrap:anywhere}#bcw [role=alert]:empty{display:none}
+#bcw .bc-label{font:11px ui-monospace,monospace;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+#bcw .bc-links{display:grid;gap:7px;font-size:13px;background:#0c1421;border-radius:12px;padding:12px}
+#bcw .bc-links>div{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}
+</style>
+<script>
+(()=>{
+ 'use strict';
+ const el=q=>document.getElementById('bc-'+q);
+ const title=['Pip','Kabosu P1G','Riff-Deck'][type];
+ let session='',robot='',snapshot,epoch=0,expiry,active=false;
+ const pass='<label>Wallet passphrase<input autocomplete="off" maxlength="256" id="bc-pass" type="password"></label>';
+ const back='<button id="bc-back">Back to wallet</button>';
+ const policies={m:'ML-DSA-44 + secp256k1',s:'SLH-DSA-SHA2-128s + secp256k1'};
+ function page(html){
+   if(!active)return;
+   modal('BotCoin wallet','<section id="bcw"><div class="bc-brand"><span class="coin">B</span><div><div id="bc-title" class="bc-title"></div><div class="warning">BotChain · Robot test network</div></div></div>'+html+'<div role="alert" id="bc-error"></div></section>');
+   el('title').textContent=title+(robot?'  /  '+robot.slice(-8):'');
+   if(el('back'))bind('back',refresh);
+   $('popup').scrollTop=0;
+ }
+ function bind(name,fn){
+   const b=el(name);b.onclick=async()=>{
+     if(b.disabled)return;
+     b.disabled=true;el('error').textContent='';const seq=epoch;
+     try{await fn()}catch(e){if(seq===epoch&&el('error'))el('error').textContent=e.message}
+     finally{b.disabled=false}
+   };
+ }
+ async function post(action,data={}){
+   const seq=epoch;
+   if(!online||!ctx)throw Error('Pair the console first.');
+   const res=await fetch('/wallet',{method:'POST',cache:'no-store',redirect:'error',
+     headers:{'Content-Type':'application/json','X-Pilot':id,Authorization:'Bearer '+key},
+     body:JSON.stringify({action,robot,session,...data}),signal:AbortSignal.timeout(30000)});
+   if(seq!==epoch)throw Error('Wallet closed');
+   if(res.status===403)throw Error('Robot pairing required.');
+   const r=await res.json();if(!res.ok)throw Error(r.error||'Request declined');return r;
+ }
+ function close(){
+   if(!active)return;
+   if(session)post('lock').catch(()=>{});
+   clearTimeout(expiry);epoch++;active=false;session='';robot='';snapshot=null;
+   if($('bcw'))$('popbody').replaceChildren();
+ }
+ function openWallet(){
+   if(!online){$('link').click();return}
+   if(mode)stop();
+   active=true;epoch++;
+   page('<p>Use the owner code on this robot to open its wallet for five minutes. Closing this panel locks it.</p><label>Owner code<input id="bc-code" type="password" autocomplete="off" maxlength="32" placeholder="32 characters"></label><button class="primary" id="bc-pair">Pair wallet</button>');
+   bind('pair',async()=>{
+     const owner=el('code').value.trim();el('code').value='';
+     const r=await post('pair',{owner});
+     session=r.session;delete r.session;robot=r.robot;
+     expiry=setTimeout(()=>{if(active)$('popup').close()},299000);
+     if(r.enrolled)home(r);else setup();
+   });
+ }
+ function setup(){
+   page('<p>New encrypted wallet</p><p class="meta">The robot keeps your keys. Use at least 12 characters and store your passphrase separately. There is no password reset.</p>'+pass+'<label>Repeat passphrase<input id="bc-confirm" type="password" maxlength="256" autocomplete="off"></label><button id="bc-create" class="primary">Create test wallet</button>');
+   bind('create',async()=>{
+     const pw=el('pass').value;
+     if(pw.length<12||pw!==el('confirm').value)throw Error('Enter two matching passphrases of at least 12 characters.');
+     el('pass').value=el('confirm').value='';home(await post('create',{passphrase:pw}));
+   });
+ }
+ async function refresh(){home(await post('status'))}
+ function home(r){
+   snapshot=r;
+   page('<div class="balance"><span class="bc-label">Available · BotCoin</span><span id="bc-balance" class="amount"></span><p id="bc-reserve"></p></div><div class="bc-cols"><button id="bc-receive">Receive</button><button id="bc-send" class="primary">Send</button></div><div id="bc-chain" class="meta"></div><div class="bc-links" id="bc-links"></div><div class="bc-cols"><button id="bc-refresh">Refresh</button><button id="bc-lock">Lock wallet</button></div><span class="bc-label">Activity · Last 12 blocks</span><div id="bc-log"></div>');
+   el('balance').textContent=r.balance+' BotCoin';
+   el('reserve').textContent='SLH reserve  ·  '+r.backupBalance;
+   el('chain').textContent=r.role+' · '+(r.healthy?'online':'check peer')+' · height '+r.height+' · '+r.pending+' pending · '+r.chain.slice(0,12);
+   const links=el('links');
+   function link(label,detail,on){
+     const line=document.createElement('div'),name=document.createElement('span'),value=document.createElement('b');
+     name.textContent=label;value.textContent=detail;value.style.color=on?'#79e8b7':'#ffcf83';
+     line.append(name,value);links.append(line)
+   }
+   link('Required signatures',r.quorum+' of '+r.members,true);
+   if(r.internet)link('Internet',r.ip?r.ip+' connected':'Waiting',r.ip);
+   if(r.radio)link(r.radio==='uart'?'RF-03 · Serial':'DigiPi · KISS',r.rf?'Connected':'Waiting',r.rf);
+   if(!r.internet&&!r.radio)link('Local only','No peer link',false);
+   if(!r.history.length)el('log').textContent='No recent transfers.';
+   for(const h of r.history){
+     const row=document.createElement('div'),label=document.createElement('span'),details=document.createElement('small');
+     row.className='bc-item';label.textContent=(h.sent?'Sent ':'Received ')+h.value+' · '+(h.height?'block '+h.height:'pending');
+     details.textContent=h.id+' · '+h.weight+' WU';row.append(label,details);el('log').append(row)
+   }
+   bind('refresh',refresh);bind('lock',()=>$('popup').close());
+   bind('receive',receive);bind('send',sendForm);
+ }
+ function receive(){
+   page('<label>Receive policy<select id="bc-policy"><option value="m">Primary · ML-DSA-44</option><option value="s">Reserve · SLH-DSA-SHA2-128s</option></select></label><p class="meta">Both require secp256k1. Fund the reserve separately.</p><span class="bc-label">Receive address</span><div id="bc-address" class="bc-address"></div><button id="bc-copy">Copy address</button>'+back);
+   el('address').textContent=snapshot.address;
+   el('policy').onchange=()=>{el('address').textContent=el('policy').value==='m'?snapshot.address:snapshot.reserve;el('copy').textContent='Copy address'};
+   bind('copy',async()=>{await navigator.clipboard.writeText(el('address').textContent);el('copy').textContent='Copied'});
+ }
+ function sendForm(){
+   const options=snapshot.role==='validator' ? '<label>Submit through<select id="bc-route"><option value="auto">All configured links</option>'+(snapshot.internet?'<option value="internet">Internet</option>':'')+(snapshot.radio?'<option value="radio">Data radio</option>':'')+'</select></label><p class="meta">Confirmed blocks replicate over all links.</p>':'';
+   page('<label>Spend from<select id="bc-source"><option value="m">Primary · ML-DSA-44</option><option value="s">Reserve · SLH-DSA-SHA2-128s</option></select></label>'+options+'<label>Robot address<textarea id="bc-to" rows="3" autocapitalize="none" spellcheck="false" maxlength="110"></textarea></label><label>Amount in BotCoin<input id="bc-amount" inputmode="decimal" placeholder="0.00000000" maxlength="15"></label><button class="primary" id="bc-review">Review transfer</button>'+back);
+   bind('review',async()=>{
+     const r=await post('review',{policy:el('source').value,route:el('route')?.value||'auto',to:el('to').value.trim(),amount:el('amount').value.trim()});
+     page('<span class="bc-label">Confirm within 60 seconds</span><div id="bc-sum" class="amount"></div><div id="bc-network"></div><div class="bc-address" id="bc-destination"></div><div id="bc-cost" class="meta"></div>'+pass+'<button class="primary" id="bc-sign">Confirm and send</button>'+back);
+     el('sum').textContent=r.amount+' BotCoin';el('destination').textContent=r.to;
+     el('network').textContent=['Pip','Kabosu P1G','Riff-Deck'][Number(r.recipient[0])]+' / '+r.recipient.slice(-8)+' · '+r.route+' · '+policies[r.policy];el('cost').textContent='Fee · '+r.fee;
+     bind('sign',async()=>{
+       const passphrase=el('pass').value;el('pass').value='';el('sign').textContent='Signing…';
+       try{
+         const receipt=await post('confirm',{review:r.review,passphrase});
+         page('<span class="bc-label">Queued · awaiting a signed block</span><div class="bc-address" id="bc-tx"></div>'+back);
+         el('tx').textContent=receipt.txid;
+       }catch(e){if(active){page('<p>Check activity before trying again.</p>'+back);el('error').textContent=e.message}}
+     });
+   });
+ }
+ $('popup').addEventListener('close',close);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)$('popup').close()});
+ // The three R3 consoles select their Tools panel through this synchronous function.
+ const original=apps;
+ apps=function(){original();const cards=$('panel').querySelector('.cards');
+ const button=document.createElement('button');button.id='bc-open';button.innerHTML='BotCoin wallet<span>BotChain · Robot payments</span>';
+ button.onclick=openWallet;cards.prepend(button)};
+})();
+</script>

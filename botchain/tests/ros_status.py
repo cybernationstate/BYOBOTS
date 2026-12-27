@@ -12,7 +12,7 @@ def check(exe, product):
     node = rclpy.create_node("test_wallet_liveness")
     node.create_subscription(
         String,
-        "sota/robotdoge/status",
+        "sota/botchain/status",
         lambda msg: received.append(json.loads(msg.data)),
         1,
     )
@@ -36,7 +36,7 @@ def check(exe, product):
                     assert proc.poll() is None, "ROS console exited early"
                     rclpy.spin_once(node, timeout_sec=0.2)
                 assert received and received[-1] == {
-                    "network": "robotdoge-test",
+                    "network": "botchain",
                     "height": 0,
                     "pending": 0,
                     "healthy": True,

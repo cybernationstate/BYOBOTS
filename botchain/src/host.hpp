@@ -1,8 +1,9 @@
 #pragma once
+#include "board.hpp"
 #include "runtime.hpp"
 #include "service.hpp"
 
-namespace robotdoge {
+namespace botchain {
 // A separate route keeps spending and enrollment out of ROS, control and MCP
 // dispatch. The wallet lock never blocks the 10 ms motion clock.
 class HostAttachment {
@@ -21,7 +22,8 @@ public:
         storage.lexically_relative(fs::canonical(hub.root).parent_path());
     check(!rel.empty() && *rel.begin() == "..",
           "keep wallet state outside the checkout");
-    wallet = std::make_unique<Service>(args, hub.bot.type);
+    wallet =
+        std::make_unique<Service>(args, hub.bot.type, onboard(hub.radio, args));
     auto at = html.rfind("</body>");
     check(at != string::npos, "missing console body");
     html.insert(at, mobile);
@@ -58,4 +60,4 @@ public:
     });
   }
 };
-} // namespace robotdoge
+} // namespace botchain

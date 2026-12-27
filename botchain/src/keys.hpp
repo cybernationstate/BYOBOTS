@@ -16,7 +16,7 @@
 #include <utility>
 #include <vector>
 
-namespace robotdoge {
+namespace botchain {
 using std::string;
 using std::string_view;
 using std::vector;
@@ -261,8 +261,8 @@ inline string vault(bool seal, string_view data, string_view password,
   check(password.size() >= 12 && password.size() <= 256,
         "use 12 to 256 passphrase bytes");
   check(data.size() < 100000 && (seal || data.size() > 48), "invalid wallet");
-  string head = seal ? "RDV1" + random_bytes(28) : string(data.substr(0, 32));
-  check(head.starts_with("RDV1"));
+  string head = seal ? "BCV1" + random_bytes(28) : string(data.substr(0, 32));
+  check(head.starts_with("BCV1"));
   string aes(32, 0);
   Wipe wipe{aes};
   ssl(EVP_PBE_scrypt(password.data(), password.size(), bytes(head) + 4, 16,
@@ -293,4 +293,4 @@ inline string vault(bool seal, string_view data, string_view password,
   ssl(EVP_CIPHER_CTX_ctrl(ctx.get(), EVP_CTRL_GCM_GET_TAG, 16, tag.data()));
   return head + out + tag;
 }
-} // namespace robotdoge
+} // namespace botchain

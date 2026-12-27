@@ -1,3 +1,0 @@
-[submodule "dogecoin-core"]
-	path = robotdoge/dogecoin
-	url = https://github.com/dogecoin/dogecoin.git

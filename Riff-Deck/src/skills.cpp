@@ -1,4 +1,7 @@
 #include "receiver.hpp"
+#ifdef SOTA_BOTCHAIN
+#include "packet.hpp"
+#endif
 #include <bit>
 #include <queue>
 namespace sota {
@@ -463,6 +466,10 @@ J skills(const fs::path &root, const J &req) {
     return plan(req);
   if (req.contains("kiss")) {
     auto wire = bytes(req.at("kiss"));
+#ifdef SOTA_BOTCHAIN
+    auto packet = digipi::decode(string(wire.begin(), wire.end()));
+    return {{"from",packet.from},{"to",packet.to},{"info",packet.info},{"transmit",false}};
+#else
     require(wire.size() > 3 && wire.front() == 192 && wire.back() == 192 &&
             (wire[1] & 15) == 0);
     Bytes d;
@@ -493,6 +500,7 @@ J skills(const fs::path &root, const J &req) {
             {"to", call(0)},
             {"info", string(d.begin() + i + 2, d.end())},
             {"transmit", false}};
+#endif
   }
   return flight(req.at("id"), req.at("data"));
 }

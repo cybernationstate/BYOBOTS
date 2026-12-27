@@ -13,9 +13,13 @@ Three independently runnable robot simulators share a C++20 motion engine, a mob
 
 [Download all 25 images in PNG and JPEG](https://raw.githubusercontent.com/cybernationstate/SSOTABOTS/main/images/SSOTABOTS-Images.zip) · [Browse individual images and direct downloads](images/README.md)
 
-## Try the paired wallet
+## BotCoin on BotChain
 
-[Set up RobotDoge and Dogecoin Core regtest](robotdoge/README.md) for Pip, Kabosu P1G or Riff-Deck. On Linux with OpenSSL 3.5+ and the C++ build tools, run `sh robotdoge/run.sh Pip` and open **Tools → Robot wallet** in the served console. The new C++20 test network uses hybrid signatures and encrypted peer links. A separate local Dogecoin Core wallet works in regtest only. Both use valueless test balances. The offline HTML and existing R3 executables retain their original behavior.
+Pip, Kabosu P1G and Riff-Deck can exchange **BotCoin** on **BotChain**, an independent C++20 ledger for an enrolled robot fleet. Use the paired mobile wallet to approve payments. The robots verify and sign blocks over IP, the RF-03 serial board, or a local DigiPi KISS modem. A pair can reach consensus entirely over the data radio.
+
+[Install the validator and pair a wallet](botchain/README.md) · [Network and radio setup](botchain/README.md#connect-the-fleet) · [Security assessment scope](botchain/SECURITY.md)
+
+This is a test network with no real-money value or independent certification. The source build enables the wallet. The historical R3 downloads and offline HTML retain their original features.
 
 ## Run offline
 

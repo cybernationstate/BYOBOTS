@@ -100,7 +100,7 @@ int main(int argc, char **argv) try {
                  "file.json] --fit [--output new.f32] --job job.json --mcp "
                  "--ask TEXT --profile 0..3 --port PORT --bind IP --cert PEM "
                  "--key PEM --camera latest.jpg --modem TTY --rx-port PORT --no-open\n"
-                 "Optional Linux test wallet: --wallet-dir /absolute/private/path [--core-port PORT]\n";
+                 "Optional Linux test wallet: --wallet-dir /absolute/private/path [--network FILE] [--bot-radio uart|kiss]\n";
     return 0;
   }
   auto root =
