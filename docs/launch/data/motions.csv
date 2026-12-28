@@ -1,0 +1,107 @@
+product,id,caption,fps,frames,seconds,use,observe
+Derby,wave,Wave,20,100,5.0,Check the greeting arc,Right wrist + Right swing · 2.25 s
+Derby,bow,Bow,20,100,5.0,Study torso timing,Torso pitch + Head tilt · 2.45 s
+Derby,sway,Sway,20,100,5.0,Compare lateral weight shift,Lean right + Waist twist · 1.9 s
+Derby,reach,Reach,20,100,5.0,See the reach envelope,Left grip + Right grip · 2.45 s
+Derby,spin,Slow spin,20,100,5.0,Observe heading change,Turn right · 2.45 s
+Derby,boxing,Boxing,25,297,11.88,Compare opposing arm accents,Right swing + Left swing · 6.72 s
+Derby,boxing_2,Boxing 2,25,465,18.6,Watch recovery after a strike,Right swing + Head pan · 9 s
+Derby,pop_1,Pop 1,25,444,17.76,Identify the first sharp accent,Right swing + Head pan · 9.84 s
+Derby,pop_2,Pop 2,25,286,11.44,Contrast the second rhythm,Left swing + Right swing · 5.4 s
+Derby,warmup_1,Warmup 1,25,344,13.76,Rehearse the opening reach,Head pan + Left swing · 11.48 s
+Derby,warmup_2,Warmup 2,25,474,18.96,Match the second warm-up,Right swing + Head pan · 5.6 s
+Derby,traj_1,Traj 1,25,98,3.92,Compare the first projection,Right swing + Left swing · 0 s
+Derby,traj_17_1,Traj 17 1,25,123,4.92,Study the opening phase,Left swing + Right swing · 0 s
+Derby,traj_17_2,Traj 17 2,25,135,5.4,Compare elbow changes,Right swing + Head pan · 1.52 s
+Derby,traj_17_3,Traj 17 3,25,139,5.56,Check the third variation,Left swing + Head pan · 0.16 s
+Derby,traj_17_4,Traj 17 4,25,146,5.84,Time the final accent,Right swing + Left swing · 1.84 s
+Derby,traj_2,Traj 2,25,151,6.04,Study the second path,Right swing + Head pan · 0.12 s
+Derby,traj_3,Traj 3,25,122,4.88,Study the third path,Left swing + Head pan · 0 s
+Derby,segment_01,Segment 01,25,105,4.2,Compare the first excerpt,Left swing + Head pan · 0 s
+Derby,segment_02,Segment 02,25,67,2.68,Compare the second excerpt,Right swing + Left swing · 0.6 s
+Derby,20260224_001_robot,20260224 001,25,243,9.72,Inspect the first dated take,Right swing + Head pan · 0 s
+Derby,20260408_001_robot,20260408 001,25,243,9.72,Inspect the second dated take,Right swing + Left swing · 9.68 s
+Derby,20260814_001_robot,20260814 001,25,250,10.0,Inspect the third dated take,Left raise + Right raise · hold
+Derby,g1_moves,G1 Moves,20,80,4.0,Preview the policy projection,Right raise + Right elbow · 3.1 s
+Derby,sonic_k1,SONIC K1,20,80,4.0,Compare the second policy,Left swing + Right swing · 0.2 s
+Derby,rink-step,Rink two-step,20,161,8.05,Practice alternate steps,Left wrist + Right wrist · 1 s
+Derby,slalom,Disco slalom,20,161,8.05,Trace alternating arcs,Left wrist + Right wrist · 1.5 s
+Derby,toe-jam,Toe jam,20,161,8.05,Rehearse toe-stop rhythm,Left wrist + Right wrist · 1 s
+FoxyBot,stand,Stand,20,80,4.0,Inspect neutral stance,Pose lock · hold
+FoxyBot,bow,Bow,20,80,4.0,Time a front-leg dip,FL • knee + FR • knee · 0.4 s
+FoxyBot,paw,Paw,20,80,4.0,Check single-paw lift,FL • thigh + FL • knee · 2.95 s
+FoxyBot,trot,Trot,20,80,4.0,Read diagonal timing,RL • knee + FL • knee · 0.6 s
+FoxyBot,crawl,Crawl,20,80,4.0,Watch low travel,FL • knee + FR • knee · 0.7 s
+FoxyBot,bittle-bdF,Bound  /  bdF,20,75,3.75,See the bounding phase,RL • knee + RR • knee · 0.6 s
+FoxyBot,bittle-bk,Back up  /  bk,20,66,3.3,Check reverse sequencing,FR • thigh + FL • thigh · 0.05 s
+FoxyBot,bittle-bkL,Back left  /  bkL,20,72,3.6,Compare a reverse turn,FR • thigh + RR • thigh · 0.15 s
+FoxyBot,bittle-crF,Crawl forward  /  crF,20,68,3.4,Look for low forward motion,FL • thigh + FR • thigh · 1.4 s
+FoxyBot,bittle-crL,Crawl left  /  crL,20,68,3.4,Inspect asymmetric crawl,FR • thigh + RR • thigh · 1.4 s
+FoxyBot,bittle-jpF,Jump forward  /  jpF,20,75,3.75,Preview an airborne pose,FL • knee + FR • knee · 0 s
+FoxyBot,bittle-phF,Step forward  /  phF,20,66,3.3,Check a small advance,RR • knee + RL • knee · 0.4 s
+FoxyBot,bittle-phL,Step left  /  phL,20,64,3.2,Compare the left-side step,RR • knee + RR • thigh · 0.65 s
+FoxyBot,bittle-trF,Trot forward  /  trF,20,63,3.15,Read the forward gait,FL • thigh + RR • knee · 0.4 s
+FoxyBot,bittle-trL,Trot left  /  trL,20,63,3.15,Compare the turning gait,RR • knee + FR • thigh · 0.3 s
+FoxyBot,bittle-vtF,Trot in place  /  vtF,20,75,3.75,Focus on cadence,FL • knee + FR • knee · 0.3 s
+FoxyBot,bittle-vtL,Pivot left  /  vtL,20,72,3.6,Watch the pivot,FL • thigh + FR • thigh · 1.35 s
+FoxyBot,bittle-wkF,Walk forward  /  wkF,20,78,3.9,Compare slow forward gait,FR • thigh + FL • thigh · 1.6 s
+FoxyBot,bittle-wkL,Walk left  /  wkL,20,78,3.9,Check left-biased walking,FR • thigh + RR • thigh · 1.7 s
+FoxyBot,bittle-balance,Balance  /  balance,20,40,2.0,Compare with up,Pose lock + FL • knee · hold
+FoxyBot,bittle-buttUp,buttUp,20,40,2.0,Check high rear posture,Pose lock + FL • thigh · hold
+FoxyBot,bittle-calib,calib,20,40,2.0,Compare with zero,Pose lock · hold
+FoxyBot,bittle-dropped,dropped,20,40,2.0,Study the lowered pose,Pose lock + FL • thigh · hold
+FoxyBot,bittle-lifted,lifted,20,40,2.0,Inspect lifted limb shape,Pose lock + RL • knee · hold
+FoxyBot,bittle-lnd,lnd,20,40,2.0,Review landing pose,Pose lock + RL • thigh · hold
+FoxyBot,bittle-rest,Rest  /  rest,20,40,2.0,Inspect rest height,Pose lock + Head tilt · hold
+FoxyBot,bittle-sit,Sit  /  sit,20,40,2.0,Compare seated rear legs,Pose lock + RL • thigh · hold
+FoxyBot,bittle-str,Stretch  /  str,20,40,2.0,See foreleg extension,Pose lock + FL • thigh · hold
+FoxyBot,bittle-up,Stand up  /  up,20,40,2.0,Alias of balance,Pose lock + FL • knee · hold
+FoxyBot,bittle-zero,zero,20,40,2.0,Alias of calib,Pose lock · hold
+FoxyBot,bittle-ang,Angry  /  ang,20,80,4.0,Read a tense posture,FL • thigh + FL • knee · 0.8 s
+FoxyBot,bittle-bf,bf,20,38,1.9,Compare knee extremes,FL • knee + FR • knee · 0.6 s
+FoxyBot,bittle-bx,bx,20,144,7.2,Study left-right timing,FL • knee + FR • knee · 0.2 s
+FoxyBot,bittle-chr,chr,20,26,1.3,Inspect the opening gesture,FR • knee + FR • thigh · 0.5 s
+FoxyBot,bittle-ck,ck,20,28,1.4,Watch the second beat,Head pan + FL • knee · 0 s
+FoxyBot,bittle-cmh,cmh,20,281,14.05,Compare front and rear,Head pan + FR • knee · 12.6 s
+FoxyBot,bittle-dg,dg,20,198,9.9,Track the changing stance,FR • knee + FL • knee · 1.2 s
+FoxyBot,bittle-ff,ff,20,24,1.2,See the front-leg response,FL • knee + FR • knee · 0.8 s
+FoxyBot,bittle-fiv,High five  /  fiv,20,69,3.45,Check a greeting reach,FL • thigh + RL • knee · 3.05 s
+FoxyBot,bittle-gdb,gdb,20,40,2.0,Compare the recovery beat,Fan sweep + FL • knee · 0.2 s
+FoxyBot,bittle-hds,hds,20,48,2.4,Look at mirrored hips,RL • thigh + RR • thigh · 1 s
+FoxyBot,bittle-hg,hg,20,128,6.4,Read the low pose,FR • thigh + FL • thigh · 3.6 s
+FoxyBot,bittle-hi,Say hello  /  hi,20,40,2.0,Study the greeting,FL • thigh + RR • thigh · 0.4 s
+FoxyBot,bittle-hsk,Shake  /  hsk,20,101,5.05,Review the shake gesture,FL • thigh + RR • thigh · 0 s
+FoxyBot,bittle-hu,hu,20,117,5.85,Inspect front-leg symmetry,FR • thigh + FR • knee · 0.2 s
+FoxyBot,bittle-jmp,Jump  /  jmp,20,40,2.0,Check jump timing,RL • knee + RR • knee · 1.8 s
+FoxyBot,bittle-kc,kc,20,46,2.3,Watch the hind-leg phase,FL • thigh + FL • knee · 0.8 s
+FoxyBot,bittle-mw,mw,20,297,14.85,Observe the lateral accent,RL • knee + FL • knee · 0.2 s
+FoxyBot,bittle-nd,Nod  /  nd,20,34,1.7,Watch nod timing,FL • knee + FR • knee · 0.5 s
+FoxyBot,bittle-pd,pd,20,82,4.1,Find the peak pose,RR • knee + RL • knee · 0 s
+FoxyBot,bittle-pee,pee,20,56,2.8,Inspect one-sided stance,RR • thigh + FL • knee · 0.2 s
+FoxyBot,bittle-pu,Push-up  /  pu,20,62,3.1,Rehearse repeated lowering,FL • knee + FR • knee · 1.4 s
+FoxyBot,bittle-pu1,pu1,20,100,5.0,Compare push-up timing,FR • thigh + Head pan · 2 s
+FoxyBot,bittle-rc,rc,20,28,1.4,Check the return to center,FR • knee + FL • thigh · 0.2 s
+FoxyBot,bittle-rl,rl,20,30,1.5,Check side-to-side shift,FL • thigh + FR • thigh · 0.9 s
+FoxyBot,bittle-scrh,Scratch  /  scrh,20,56,2.8,Inspect a scratch gesture,RL • thigh + Head pan · 0.4 s
+FoxyBot,bittle-snf,Sniff  /  snf,20,36,1.8,Examine a low sniff,FL • knee + FR • knee · 0.6 s
+FoxyBot,bittle-tbl,tbl,20,41,2.05,Study trunk and legs,Head pan + FL • knee · 0.8 s
+FoxyBot,bittle-ts,ts,20,16,0.8,Locate the widest range,FL • knee + FR • knee · 0.2 s
+FoxyBot,bittle-wh,wh,20,20,1.0,Check turn timing,Head pan + Fan sweep · 0.8 s
+FoxyBot,bittle-zz,Sleep  /  zz,20,4,0.2,Read the sleeping pose,Pose lock · hold
+FoxyBot,go1,Walk These Ways,20,80,4.0,Preview a locomotion probe,RR • hip + FR • hip · 0.55 s
+FoxyBot,himloco,HIMLoco,20,80,4.0,Compare the second policy,RL • hip + RL • knee · 1.9 s
+FoxyBot,fan-wave,Bamboo wave,20,161,8.05,Follow a wave across roots,Tail 1 trim + Tail 2 trim · 1.6 s
+FoxyBot,fan-bloom,Nine-tail bloom,20,161,8.05,Compare a simultaneous fan,Tail 1 trim + Tail 9 trim · 1 s
+Riff-Deck,rise,Take off,20,40,2.0,Watch initial climb,Climb · hold
+Riff-Deck,land,Land,20,360,18.0,Return to the ground,Land · hold
+Riff-Deck,orbit,Orbit,20,160,8.0,Study curved flight,Pitch forward + Yaw right · hold
+Riff-Deck,box,Square survey,20,240,12.0,Check four straight legs,Yaw right + Pitch forward · 1.9 s
+Riff-Deck,eight,Figure eight,20,200,10.0,Compare two turning directions,Roll right + Pitch forward · 0 s
+Riff-Deck,yaw,Panorama,20,100,5.0,Rotate the view in place,Yaw right · hold
+Riff-Deck,sweep,Gimbal sweep,20,100,5.0,Aim the virtual camera,Camera pan · 1.25 s
+Riff-Deck,swerve,S-curve,20,140,7.0,Track a change of direction,Roll right + Pitch forward · 6.95 s
+Riff-Deck,spline,Quadratic pass,20,140,7.0,Compare curve smoothing,Roll right + Pitch forward · 6.95 s
+Riff-Deck,hover,Hover,20,80,4.0,Observe a steady target,Centered input
+Riff-Deck,crab,Lateral pass,20,100,5.0,Check sideways translation,Roll right · 1.25 s
+Riff-Deck,roller,Gear cycle,20,80,4.0,Inspect the gear travel,Gear travel · 2 s
+Riff-Deck,mat-hover,Mat hover,20,24,1.2,Recall the mat target without dispensing,Climb · 0 s

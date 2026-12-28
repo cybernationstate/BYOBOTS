@@ -1,0 +1,11 @@
+product,reference,characteristic,unit,design_nominal,approved_tolerance_ref,actual,gauge_id,lot,disposition,approval_role
+Derby,step.json,neutral height,mm,1000,,,,,HOLD,Mechanical
+Derby,parts.csv,wheel count,count,8,,,,,HOLD,Mechanical
+FoxyBot,step.json,paw count,count,4,,,,,HOLD,Mechanical
+FoxyBot,step.json,tail root count,count,9,,,,,HOLD,Mechanical
+Riff-Deck,hatch.json,rail throat narrow axis,mm,118,,,,,HOLD,Mechanical
+Riff-Deck,hatch.json,shutter travel,mm,155,,,,,HOLD,Mechanical
+All,Radio.kicad_pcb,board thickness,mm,1.6,,,,,HOLD,PCB
+All,Radio.kicad_pcb,hole diameter,mm,3.4,,,,,HOLD,PCB
+All,wiring,host transmit shunt,state,open,,,,,HOLD,Electronics
+All,approved drawings,energy isolation,procedure,pending,,,,,HOLD,Safety

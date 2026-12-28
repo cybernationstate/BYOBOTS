@@ -1,0 +1,77 @@
+product,index,name,use
+Derby,0,Forward,Roll forward for a straight pass
+Derby,1,Lean right,Lean for a carve
+Derby,2,Turn right,Steer around the rink
+Derby,3,Torso pitch,Tilt the torso independently
+Derby,4,Head pan,Aim the visor horizontally
+Derby,5,Head tilt,Look up or down
+Derby,6,Waist twist,Turn the waist without steering
+Derby,7,Left swing,Swing this arm fore and aft
+Derby,8,Left raise,Raise this arm for a wave
+Derby,9,Left elbow,Change elbow bend
+Derby,10,Left wrist,Rotate the wrist for a gesture
+Derby,11,Left grip,Close or open the grip
+Derby,12,Right swing,Swing this arm fore and aft
+Derby,13,Right raise,Raise this arm for a wave
+Derby,14,Right elbow,Change elbow bend
+Derby,15,Right wrist,Rotate the wrist for a gesture
+Derby,16,Right grip,Close or open the grip
+Derby,17,Left front axle,"With Axle override, isolate this truck"
+Derby,18,Right front axle,"With Axle override, isolate this truck"
+Derby,19,Left rear axle,"With Axle override, isolate this truck"
+Derby,20,Right rear axle,"With Axle override, isolate this truck"
+Derby,21,Axle override,Let truck inputs replace the assisted drive
+Derby,22,Left stride,Set stride in place of the cruise cycle
+Derby,23,Left knee lift,Flex this knee for weight transfer
+Derby,24,Left skate yaw,Change the skate heading
+Derby,25,Right stride,Set stride in place of the cruise cycle
+Derby,26,Right knee lift,Flex this knee for weight transfer
+Derby,27,Right skate yaw,Change the skate heading
+FoxyBot,0,Forward,Advance the gait
+FoxyBot,1,Side step,Move laterally
+FoxyBot,2,Turn right,Turn through an arc
+FoxyBot,3,Body height,Adjust stance height
+FoxyBot,4,Head pan,Look left or right
+FoxyBot,5,Head tilt,Nod the head
+FoxyBot,6,Fan sweep,Sweep all nine roots
+FoxyBot,7,Body roll,Lean the body sideways
+FoxyBot,8,Body pitch,Pitch the body
+FoxyBot,9,Fan lift,Raise the fan as a unit
+FoxyBot,10,FL • hip,"Pose lock, then isolate this hip"
+FoxyBot,11,FL • thigh,"Pose lock, then swing this thigh"
+FoxyBot,12,FL • knee,"Pose lock, then flex this knee"
+FoxyBot,13,FR • hip,"Pose lock, then isolate this hip"
+FoxyBot,14,FR • thigh,"Pose lock, then swing this thigh"
+FoxyBot,15,FR • knee,"Pose lock, then flex this knee"
+FoxyBot,16,RL • hip,"Pose lock, then isolate this hip"
+FoxyBot,17,RL • thigh,"Pose lock, then swing this thigh"
+FoxyBot,18,RL • knee,"Pose lock, then flex this knee"
+FoxyBot,19,RR • hip,"Pose lock, then isolate this hip"
+FoxyBot,20,RR • thigh,"Pose lock, then swing this thigh"
+FoxyBot,21,RR • knee,"Pose lock, then flex this knee"
+FoxyBot,22,Pose lock,Suppress automatic gait for individual leg poses
+FoxyBot,23,Tail 1 trim,"Adjust root 1 independently, rear-view left"
+FoxyBot,24,Tail 2 trim,"Adjust root 2 independently, rear-view left"
+FoxyBot,25,Tail 3 trim,"Adjust root 3 independently, rear-view left"
+FoxyBot,26,Tail 4 trim,"Adjust root 4 independently, rear-view left"
+FoxyBot,27,Tail 5 trim,"Adjust root 5 independently, center"
+FoxyBot,28,Tail 6 trim,"Adjust root 6 independently, rear-view right"
+FoxyBot,29,Tail 7 trim,"Adjust root 7 independently, rear-view right"
+FoxyBot,30,Tail 8 trim,"Adjust root 8 independently, rear-view right"
+FoxyBot,31,Tail 9 trim,"Adjust root 9 independently, rear-view right"
+Riff-Deck,0,Pitch forward,Translate along the nose direction
+Riff-Deck,1,Roll right,Translate across the lane
+Riff-Deck,2,Yaw right,Rotate aircraft heading
+Riff-Deck,3,Climb,Increase the height target
+Riff-Deck,4,Camera pan,Pan independently of yaw
+Riff-Deck,5,Camera tilt,Change the camera elevation
+Riff-Deck,6,Rotor 01 trim,Offset only this simulated rotor channel
+Riff-Deck,7,Rotor 02 trim,Offset only this simulated rotor channel
+Riff-Deck,8,Rotor 03 trim,Offset only this simulated rotor channel
+Riff-Deck,9,Rotor 04 trim,Offset only this simulated rotor channel
+Riff-Deck,10,Rotor 05 trim,Offset only this simulated rotor channel
+Riff-Deck,11,Rotor 06 trim,Offset only this simulated rotor channel
+Riff-Deck,12,Rotor 07 trim,Offset only this simulated rotor channel
+Riff-Deck,13,Rotor 08 trim,Offset only this simulated rotor channel
+Riff-Deck,14,Gear travel,Check the retractable gear envelope
+Riff-Deck,15,Land,Request a descent to the floor

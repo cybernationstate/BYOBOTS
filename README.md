@@ -2,7 +2,7 @@
 
 **BYOBOTS™** (Build Your Own Bots) is a Cyber Nation State, Incorporated project. Explore three robot designs, run their motion controllers in your browser, or build a native C++20 host with ROS 2.
 
-[Try the simulators](#run-offline) · [Upgrade an existing installation](docs/BYOBOTS.md) · [Build from source](#build-the-native-host) · [Gallery](images/README.md) · [Astra production brief](docs/Astra.md)
+[Try the simulators](#run-offline) · [Upgrade an existing installation](docs/BYOBOTS.md) · [Build from source](#build-the-native-host) · [Gallery](images/README.md) · [Launch library](docs/launch/README.md) · [Astra production brief](docs/Astra.md)
 
 [![Derby skates with a child on a rooftop rink. FoxyBot greets a guest on four paws while Riff-Deck flies over the party.](images/BYOBOTS-Party.jpg)](images/BYOBOTS-Party.png)
 
@@ -15,6 +15,14 @@
 | 1,000 mm tall · 28 axes · 28 routines | 4 paws · 32 axes · 65 routines | 8 rotors · 16 axes · 13 routines |
 | [Character sheet](Derby/design/Character.jpg) · [Guide](Derby/Guide.pdf) | [Character sheet](FoxyBot/design/Character.jpg) · [Guide](FoxyBot/Guide.pdf) | [Hatch view](images/Riff-Deck-Hatch.jpg) · [Guide](Riff-Deck/Guide.pdf) |
 | [Console](Derby/Console.html) · [STEP](Derby/mechanical/Derby.step) | [Console](FoxyBot/Console.html) · [STEP](FoxyBot/mechanical/FoxyBot.step) | [Console](Riff-Deck/Console.html) · [STEP](Riff-Deck/mechanical/Riff-Deck.step) |
+
+## The Invitation
+
+A radio signal brings the city to the waterfront. Riff Jester takes the mic. The last invitation is yours.
+
+[**Read the illustrated storyboard**](docs/launch/print/Signal.pdf) · [Operator fieldbook](docs/launch/print/Fieldbook.pdf) · [Workshop book](docs/launch/print/Workshop.pdf) · [Production notes and artwork](docs/launch/README.md)
+
+The [24-shot plan](docs/launch/Storyboard.md) ends where the viewer takes control. The film and combined player are planned for a later session. Try the three individual consoles above today.
 
 ## The Singularity
 

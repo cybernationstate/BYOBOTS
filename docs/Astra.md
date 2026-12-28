@@ -4,6 +4,8 @@
 
 Audio, video and simulation development guide for Astra · Revision 1.1
 
+> **For the launch party, use [The Invitation](launch/README.md).** Its 96-second [shot list](launch/Storyboard.md), [AI sound direction](launch/Sound.md) and [live handoff](launch/Demo.md) govern that cut. The 60-second workbench film below is a separate concept.
+
 ## 01  Production brief
 
 **Astra assignment** • Build a browser pitch that opens as a photorealistic film and ends with the viewer in control of the same scene. Give teachers, families and event producers a hands-on trial without installing an app.

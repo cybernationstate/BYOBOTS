@@ -2,7 +2,11 @@
 
 [Project home](../README.md) · [Wordmark](../brand/BYOBOTS.svg)
 
-[Download the complete current image set](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/images/BYOBOTS-Images.zip) · [Return to the project](../README.md)
+[Download the product image set](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/images/BYOBOTS-Images.zip) · [Return to the project](../README.md)
+
+[Launch library](../docs/launch/README.md) · [Nine new manga plates](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/images/BYOBOTS-Launch.zip) · [Reference sheets 01–12](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/images/BYOBOTS-References-A.zip) · [Reference sheets 13–24](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/images/BYOBOTS-References-B.zip)
+
+The four ZIP files together cover the current gallery. Browse [the illustrated sequence](../docs/launch/Storyboard.md) or [the full cast](../docs/launch/Cast.md) to open an individual image.
 
 | [Derby](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/Derby/design/Character.jpg) | [FoxyBot](https://raw.githubusercontent.com/cybernationstate/BYOBOTS/main/FoxyBot/design/Character.jpg) |
 | --- | --- |

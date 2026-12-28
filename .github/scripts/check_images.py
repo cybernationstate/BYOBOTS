@@ -18,10 +18,20 @@ if not images:
     raise RuntimeError("No images found")
 # R3 historical snapshots remain decodable. Only current art goes in the download.
 current = [path for path in images if "archive" not in Path(path).parts]
-with zipfile.ZipFile("images/BYOBOTS-Images.zip") as archive:
-    assert sorted(archive.namelist()) == current, "Update the image download ZIP"
-    for filename in current:
-        assert archive.read(filename) == Path(filename).read_bytes(), filename
+# Keep the robot, launch and reference downloads small enough to fetch separately.
+# Require a complete partition. A duplicate, omission or stale member is an error.
+volumes = {
+    "BYOBOTS-Images.zip": [p for p in current if not p.startswith("docs/launch/")],
+    "BYOBOTS-Launch.zip": [p for p in current if p.startswith("docs/launch/art/")],
+    "BYOBOTS-References-A.zip": [f"docs/launch/refs/{i:02}.jpg" for i in range(1, 13)],
+    "BYOBOTS-References-B.zip": [f"docs/launch/refs/{i:02}.jpg" for i in range(13, 25)],
+}
+assert sorted(p for group in volumes.values() for p in group) == current
+for volume, files in volumes.items():
+    with zipfile.ZipFile(root / "images" / volume) as archive:
+        assert sorted(archive.namelist()) == files, f"Update {volume}"
+        for filename in files:
+            assert archive.read(filename) == Path(filename).read_bytes(), filename
 for doc in ("README.md", "images/README.md"):
     text = Path(doc).read_text(encoding="utf8")
     for url in re.findall(r'\]\(([^)]+\.(?:jpg|png|zip))\)', text):
