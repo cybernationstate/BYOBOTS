@@ -1,12 +1,16 @@
 """Check local image downloads and browser decoding. Run from the repository root."""
+import contextlib
+import errno
 import http.server
 import json
 import queue
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import zipfile
 from pathlib import Path
 
@@ -85,10 +89,30 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
 
 
+@contextlib.contextmanager
+def browser_profile():
+    profile = tempfile.mkdtemp(prefix="byobots-images-")
+    try:
+        yield profile
+    finally:
+        # A browser helper can finish a profile write after the parent exits.
+        # Retry only a racing removal. Never suppress a persistent cleanup error.
+        for attempt in range(8):
+            try:
+                shutil.rmtree(profile)
+                break
+            except OSError as error:
+                if error.errno == errno.ENOENT and not Path(profile).exists():
+                    break
+                if error.errno not in (errno.ENOTEMPTY, errno.ENOENT) or attempt == 7:
+                    raise
+                time.sleep(min(0.05 * 2**attempt, 0.5))
+
+
 with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     for browser in sys.argv[1:] or ["google-chrome", "firefox"]:
-        with tempfile.TemporaryDirectory() as profile:
+        with browser_profile() as profile:
             args = (["--headless", "--no-remote", "--profile", profile] if "firefox" in browser
                     else ["--headless", "--disable-gpu", "--user-data-dir=" + profile])
             proc = subprocess.Popen([browser, *args, f"http://127.0.0.1:{server.server_port}/"])
