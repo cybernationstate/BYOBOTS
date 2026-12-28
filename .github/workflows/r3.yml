@@ -88,6 +88,11 @@ jobs:
           wait "$uart"
           wait "$kiss"
           wait "$offline"
+      - name: Exercise the station, hybrid TLS and local key recovery
+        run: |
+          python3 singularity/tests/keys.py build/Derby/byobots-pgp
+          python3 singularity/tests/tls.py build/Derby/byobots
+          python3 singularity/tests/links.py build/Derby/byobots
       - name: Collect public source and build fingerprints
         shell: bash
         run: python3 botchain/tests/evidence.py build/Derby > build/botchain-evidence.json

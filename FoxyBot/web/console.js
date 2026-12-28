@@ -132,13 +132,14 @@ function sliders(){
  });
 }
 function apps(){
- $('panel').innerHTML='<div class=cards><button id=brain>XTiny inference<span>Local synthetic trial</span></button><button id=story>Story shelf<span>Six fables</span></button><button id=quiz>Math practice<span>WebAssembly</span></button><button id=usb>Import game<span>Local .wasm file</span></button><button id=inspect>Motion monitor<span>All normalized axes</span></button><button id=reset>Reset position<span>Offline simulator</span></button></div><input id=file hidden type=file accept=".wasm"><p>The radio pauses motion. Use Manual for the prize exercise. Model outputs are advisory. The simulator sends no motor commands.</p>';
- document.querySelector('.cards').insertAdjacentHTML('afterbegin','<button id=radio>Radio<span>Channels · peer text</span></button>'+(flight?'<button id=prize>Prize hatch<span>Scan · hover · release</span></button>':''));
+ $('panel').innerHTML='<div class=cards><button id=brain>Local inference<span>Local synthetic trial</span></button><button id=story>Story shelf<span>Six fables</span></button><button id=quiz>Math practice<span>WebAssembly</span></button><button id=usb>Import game<span>Local .wasm file</span></button><button id=inspect>Motion monitor<span>All normalized axes</span></button><button id=reset>Reset position<span>Offline simulator</span></button></div><input id=file hidden type=file accept=".wasm"><p>The radio pauses motion. Use Manual for the prize exercise. Model outputs are advisory. The simulator sends no motor commands.</p>';
+ document.querySelector('.cards').insertAdjacentHTML('afterbegin','<button id=radio>Radio<span>Channel memory · drafts</span></button>'+(flight?'<button id=prize>Prize hatch<span>Scan · hover · release</span></button>':''));
+ if(!window.openStation)$('panel').insertAdjacentHTML('beforeend','<p><strong>The Singularity</strong> · Pair with the Linux host to exchange private messages and create OpenPGP keys. Offline drafts stay on this device.</p>');
  $('radio').onclick=()=>{if(mode)stop();radioTool().catch(e=>toast(e.message))};if(flight)$('prize').onclick=prizeTool;
  $('story').onclick=()=>{stop();modal('Story shelf',cfg.fables.map(([title,...a])=>'<details><summary style="padding:12px">'+title+'</summary>'+a.map(t=>'<p>'+t+'</p>').join('')+'</details>').join(''))};
  $('inspect').onclick=()=>{modal('Live motion','<pre id=trace></pre>')};
  $('reset').onclick=()=>{if(ctx){toast('Reset is offline only');return}stop();api.reset(type);visual('whole')};
- $('brain').onclick=async()=>{stop();modal('XTiny · four-channel fixture','<p id=cue>Open this console through the native executable for CPU inference.</p>');if(!online)return;
+ $('brain').onclick=async()=>{stop();modal('Local inference · four-channel fixture','<p id=cue>Open this console through the native executable for CPU inference.</p>');if(!online)return;
   try{const r=await send('infer',{model:'student'});if($('cue'))$('cue').textContent='Synthetic cue · '+r.cue+'   /   '+Object.keys(r.predictions).length+' readouts   /   '+r.donor_sessions+' donors loaded by the student. No actuator output.'}catch(e){toast(e.message)}
  };
  $('quiz').onclick=()=>game(math);$('usb').onclick=()=>$('file').click();$('file').onchange=async()=>{let f=$('file').files[0];if(f&&f.size<262144)game(new Uint8Array(await f.arrayBuffer()));else toast('Game too large')};

@@ -90,7 +90,7 @@ struct RadioIO {
     if (a.at("bot-radio") == "kiss") {
       from = a.at("kiss-from");
       to = a.at("kiss-to");
-      digipi::encode(from, to, "check");
+      packet_radio::encode(from, to, "check");
       tnc = std::make_unique<File>(tcp_open(
           endpoint("127.0.0.1", port_of(a, "kiss-port")), false, stop));
     } else
@@ -124,7 +124,7 @@ struct RadioIO {
         started = true;
         if (wire.size() > 1) {
           try {
-            auto p = digipi::decode(wire + char(192), true);
+            auto p = packet_radio::decode(wire + char(192), true);
             if (p.from == to && p.to == from) {
               data = std::move(p.info);
               cache.erase(0, i + 1);
@@ -149,7 +149,7 @@ struct RadioIO {
       board.write(hex(data));
       return;
     }
-    auto wire = digipi::encode(from, to, data);
+    auto wire = packet_radio::encode(from, to, data);
     size_t pos = 0;
     while (pos < wire.size()) {
       check(ready(tnc->fd, POLLOUT, 500), "KISS busy");

@@ -240,6 +240,6 @@ inline J mcp(Hub &hub, const J &q, const string &pilot) {
             {"error", {{"code", -32601}, {"message", e.what()}}}};
   }
 }
-int serve(Hub &, const J &);
+int serve(Hub &, J);
 J ask(const J &);
 } // namespace byobots

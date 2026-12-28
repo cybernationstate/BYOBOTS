@@ -38,7 +38,7 @@ for name in ("Derby", "FoxyBot", "Riff-Deck"):
     assert "byobots/axes" in read(root / "src/ros.cpp")
     print(name, "identity and launch paths verified")
 with zipfile.ZipFile("packages/hosts-r4.zip") as z:
-    assert set(z.namelist()) == {"bin/linux/byobots", "bin/ros/byobots_ros",
+    assert set(z.namelist()) == {"bin/linux/byobots", "bin/linux/byobots-pgp", "bin/ros/byobots_ros",
                                 "bin/windows/BYOBOTS.exe"}
     for filename in z.namelist():
         app = z.read(filename)

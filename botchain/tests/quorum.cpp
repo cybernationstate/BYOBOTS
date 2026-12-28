@@ -108,15 +108,15 @@ void test() {
   string all;
   for (int i = 0; i < 256; ++i)
     all += char(i);
-  auto wire = digipi::encode("BOT12-3", "UNIT01", all);
-  auto packet = digipi::decode(wire, true);
+  auto wire = packet_radio::encode("BOT12-3", "UNIT01", all);
+  auto packet = packet_radio::decode(wire, true);
   expect(packet.info == all && packet.from == "BOT12-3" &&
          packet.to == "UNIT01");
-  reject([&] { digipi::encode("BOT12", "BOT12", all); });
-  reject([&] { digipi::encode("BOT12", "BOT34-16", all); });
-  reject([&] { digipi::encode("BOT12", "BOT34", all + "a"); });
+  reject([&] { packet_radio::encode("BOT12", "BOT12", all); });
+  reject([&] { packet_radio::encode("BOT12", "BOT34-16", all); });
+  reject([&] { packet_radio::encode("BOT12", "BOT34", all + "a"); });
   wire[1] = 1;
-  reject([&] { digipi::decode(wire, true); });
+  reject([&] { packet_radio::decode(wire, true); });
 }
 } // namespace
 int main() try {

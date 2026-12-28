@@ -1,0 +1,2 @@
+#pragma once
+inline constexpr char station_page[]=R"SGPAGE(@STATION_PAGE@)SGPAGE";

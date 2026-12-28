@@ -86,11 +86,11 @@ sh botchain/run.sh FoxyBot --network "$GENESIS" --modem "$TTY" \
   --bot-radio uart --allow-data-radio yes
 ```
 
-No IP peer is required. The operator still needs a local connection to the robot console. The shared reader routes ordinary `SOTA3|` text to the existing inbox and isolates `BX1|` hexadecimal data frames. Radio transport sends encrypted synchronization traffic and acknowledgments automatically while enabled. Starting the node with the opt-in flag authorizes that data traffic. Stop the host and omit the radio options to disable it.
+No IP peer is required. The operator still needs a local connection to the robot console. The shared reader separates SG1 station envelopes from BX1 validator frames. Plaintext UART chat is disabled. Radio transport sends encrypted synchronization traffic and acknowledgments automatically while enabled. Starting the node with the opt-in flag authorizes that data traffic. Stop the host and omit the radio options to disable it.
 
-### DigiPi KISS packet modem
+### Optional local KISS packet modem
 
-The C++ packet codec shared with the existing DigiPi skill handles KISS escaping and AX.25 UI addressing. This path uses a locally configured modem presenting a loopback KISS TCP port, independent of the RF-03 transparent UART. Choose the configured port and authorized endpoint identifiers. The following example uses shell variables for those values. Exchange source and destination on the other end.
+The C++ packet codec shared with the native station handles KISS escaping and AX.25 UI addressing. This path uses a locally configured modem presenting a loopback KISS TCP port, independent of the RF-03 transparent UART. Choose the configured port and authorized endpoint identifiers. The following example uses shell variables for those values. Exchange source and destination on the other end.
 
 ```sh
 sh botchain/run.sh Derby --network "$GENESIS" \
@@ -98,17 +98,17 @@ sh botchain/run.sh Derby --network "$GENESIS" \
   --kiss-from "$LOCAL_ID" --kiss-to "$PEER_ID" --allow-data-radio yes
 ```
 
-Port zero, direct UI frames and PID 0xF0 are supported. Each station ID contains one to six uppercase letters or digits and an optional SSID from 1 to 15. The TNC handles the physical modulation and frame check sequence. The host does not install a DigiPi image or provide every mode in [DigiPi Plus](https://github.com/KD9YQK/digipi_plus). The configured link must permit these transmissions. Do not route these encrypted payments over amateur repeaters, APRS, an IGate or the onboard repeater list. In the US, see [47 CFR § 97.113](https://www.law.cornell.edu/cfr/text/47/97.113).
+Port zero, direct UI frames and PID 0xF0 are supported. Each station ID contains one to six uppercase letters or digits and an optional SSID from 1 to 15. The TNC handles the physical modulation and frame check sequence. No gateway login or third-party station image is required. The configured link must permit these transmissions. Do not route these encrypted payments over amateur repeaters, APRS, an IGate or the onboard repeater list. In the US, see [47 CFR § 97.113](https://www.law.cornell.edu/cfr/text/47/97.113).
 
 Radio transports use numbered fragments, retries and duplicate handling. The small frame checksum detects line corruption. End-to-end TLS authenticates the encrypted byte stream. A large transaction or block can take longer than one block interval at low radio rates. A timeout leaves an unconfirmed payment pending. Check the peer and transaction history before retrying.
 
 ## Send a payment
 
 - Start from a stopped simulator. For ROS 2 Jazzy, source its environment and set `BYOBOTS_ROS2=ON` before running the launcher. ROS publishes only height, pending count, health and the network label at `byobots/botchain/status`. Use distinct ROS namespaces or domains for multiple hosts. The motion API, MCP and AI providers have no spending route.
-- On a mobile device, use the served page. Set `--bind "$LAN_IP" --cert "$CERT" --key "$KEY"` with a certificate trusted for that exact IP. The default console ports are 8830, 8831 and 8832. Keep the URL private. The offline HTML and archived R3 executables are unchanged.
+- On a mobile device, use the served page. Set `--bind "$LAN_IP" --cert "$CERT" --key "$KEY"` with a certificate trusted for that exact IP. The default console ports are 8830, 8831 and 8832. Keep the URL private. For mobile access, use a browser that supports the required hybrid TLS group. See [The Singularity](../singularity/README.md) for transport settings.
 - Open **Tools → BotCoin wallet**. A local owner code is required in addition to the normal controller pairing. A new pairing replaces the old one. Closing the panel, choosing **Lock wallet** or waiting five minutes ends the mobile session. A restart rotates the owner code.
 - On FoxyBot, select **Receive → Reserve** and copy the address. On Derby, select **Send**, use the primary policy, paste the reserve address and enter 2. Check the destination robot, amount and fee. Enter the passphrase and approve within 60 seconds. The transaction ID acknowledges a queued spend. Use **Refresh** until the activity shows a block height.
-- Send 1.25 from FoxyBot's reserve to Riff-Deck's primary address. A validator can submit via Internet, data radio or all configured links. The choice governs submission and persists with the pending transaction. Blocks and votes replicate over all configured links. A proposer queues its own payments locally.
+- Send 1.25 from FoxyBot's reserve to Riff-Deck's primary address. A validator can use the automatic radio-first route or restrict submission to a configured link. The choice governs submission and persists with the pending transaction. When both are enabled, a follower gives the radio a 45-second head start and parks IP while authenticated radio is healthy, except for explicitly IP-routed transactions. The proposer can still serve IP-only members. A proposer queues its own payments locally.
 - After the two confirmations, Derby has 997.99999000, FoxyBot has 0.74999000 and Riff-Deck has 1.25000000 BotCoin. Fees reduce outstanding supply. Available amounts exclude pending inputs. Do not resubmit after a timeout without checking activity first.
 
 ## Verify a chain offline

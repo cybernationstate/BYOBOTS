@@ -100,6 +100,7 @@ int main(int argc, char **argv) try {
                  "file.json] --fit [--output new.f32] --job job.json --mcp "
                  "--ask TEXT --profile 0..3 --port PORT --bind IP --cert PEM "
                  "--key PEM --camera latest.jpg --modem TTY --rx-port PORT --no-open\n"
+                 "Linux station: --station-dir PATH --modem TTY --allow-data-radio yes [--sg-kiss-port N --sg-from ID --sg-to ID] [--sg-listen IP:PORT --sg-peer IP:PORT]\n"
                  "Optional Linux test wallet: --wallet-dir /absolute/private/path [--network FILE] [--bot-radio uart|kiss]\n";
     return 0;
   }

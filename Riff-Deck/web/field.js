@@ -29,13 +29,15 @@ async function radioTool(){
  <div class=twos><select id=rxagc aria-label="AGC"><option value=slow>Slow AGC</option><option value=fast>Fast AGC</option><option value=off>AGC off</option></select><label><input id=rxpad type=checkbox>20 dB pad</label></div>
  <label>Passband ±1500 Hz<input id=pbt type=number min=-1500 max=1500 value=0></label><label>RIT ±9900 Hz<input id=rit type=number min=-9900 max=9900 value=0></label><label>Notch in Hz<input id=notch min=0 max=8000 type=number value=0></label>
  <button id=rxrun>Run receiver test</button><p id=rxresult></p></details>
- <small>Peer text / ${peer.modem?'UART • RF enabled':'Local loopback • RF off'}</small>
- <p>Peer text goes only to the paired modem. Repeater memories never key a transmitter.</p>
+ <small>Message draft</small>
+ ${window.openStation?'<button id=stationInbox>Open private inbox</button>':'<p>Pair with the Linux station for private messages. Offline messages stay here.</p>'}
+ <p>Channel recall never transmits.</p>
  <input id=outbox maxlength=64 placeholder="Message · 64 ASCII characters" aria-label="Peer message">
- <div class=twos><button id=compose>AI draft</button><button id=refreshPeer>Check inbox</button></div>
- <button id=acceptDraft hidden>Use model draft</button><p id=proposed></p>
- <label><input type=checkbox id=txOK> I reviewed the message and destination</label>
- <button class=on id=tx>${peer.modem?'Send to configured peer':'Test local message'}</button><p id=result role=status></p><pre id=inbox></pre></div>`);
+ <div class=twos><button id=compose>AI draft</button><button id=refreshPeer>Refresh draft</button></div>
+ <button id=acceptDraft hidden>Use draft</button><p id=proposed></p>
+ <label><input type=checkbox id=txOK> I reviewed this draft</label>
+ <button class=on id=tx>${window.openStation?'Review in The Singularity':'Test local message'}</button><p id=result role=status></p><pre id=inbox></pre></div>`);
+ if($('stationInbox'))bind('stationInbox',()=>window.openStation());
  let start=0,filtered=rows,openOnly=false,slot=peer.slot;
  function detail(){
   const r=rows[Number($('mem').value)-1];$('tune').disabled=!r;
@@ -54,7 +56,7 @@ async function radioTool(){
  function sync(){
   $('slot').textContent='VFO '+(slot?'B':'A')+' · #'+peer.vfo[slot];
   $('tuned').textContent='A  '+mhz(rows[peer.vfo[0]-1][6])+'   /   B  '+mhz(rows[peer.vfo[1]-1][6])+'   MHz';
-  $('inbox').textContent=peer.inbox.slice().reverse().join('\n')||'No peer messages';
+  $('inbox').textContent=peer.inbox.slice().reverse().join('\n')||(window.openStation?'Private messages are in The Singularity.':'No local messages');
   $('proposed').textContent=peer.draft?'Draft · '+peer.draft:'';$('acceptDraft').hidden=!peer.draft;
  }
  $('searchRadio').oninput=$('service').onchange=filter;$('mem').onchange=detail;
@@ -66,20 +68,31 @@ async function radioTool(){
  bind('acceptDraft',()=>{$('outbox').value=peer.draft;$('txOK').checked=false});
  $('outbox').oninput=()=>$('txOK').checked=false;
  bind('compose',async()=>{
-  if(!online)throw Error('Start the C++ host with Qwen installed or submit an MCP radio draft.');
-  $('result').textContent='Composing locally…';
-  const r=await send('infer',{model:'qwen',prompt:'Write one plain English robot status message, under 55 ASCII characters, no plus signs. '+cfg.theme[0]+' simulation '+$('status').textContent+' '+$('outbox').value});
-  let msg=r.reply.replace(/[^ -~]|[+]/g,' ').trim().slice(0,64);
-  peer=await send('radio',{action:'draft',message:msg});sync();$('result').textContent='Review before sending.'
+  if(!online)throw Error('Pair with a running robot to prepare a draft.');
+  const output=$('result'),prompt=$('outbox').value;
+  output.textContent='Composing locally…';
+  let msg='',source='Local model';
+  try{
+   const r=await send('infer',{model:'qwen',prompt:'Write one plain English robot status message under 55 ASCII characters without plus signs. '+cfg.theme[0]+' simulation '+$('status').textContent+' '+prompt});
+   msg=String(r.reply||'').replace(/[^ -~]|[+]/g,' ').trim().slice(0,64)
+  }catch(e){ /* Drafts can also be made from the local status with no model installed. */ }
+  if(!output.isConnected)return;
+  if(!msg){
+   source='Model unavailable. Using a status template';
+   msg=(cfg.theme[0]+' simulation - '+$('status').textContent).replace(/[^ -~]|[+]/g,' ').trim().slice(0,64)
+  }
+  peer=await send('radio',{action:'draft',message:msg});
+  if(output.isConnected){sync();output.textContent=source+'. Review before sending.'}
  });
  bind('tx',async()=>{
   const message=$('outbox').value.trim();
   if(!message||/[^ -~]|[+]/.test(message)||!$('txOK').checked)throw Error('Review and confirm up to 64 ASCII characters without +.');
   $('txOK').checked=false;
+  if(window.openStation)return window.openStation(message);
   if(online)peer=await send('radio',{action:'send',confirm:true,message});
   else if(!ctx){peer.inbox.push('LOOP | '+message);peer.inbox=peer.inbox.slice(-16)}
   else throw Error('Pair first');
-  $('result').textContent=peer.modem?'Written to UART · receipt unconfirmed':'Loopback only · no RF';sync()
+  $('result').textContent='Loopback only · no RF';sync()
  });
  $('rxmode').onchange=()=>{$('rxwidth').disabled=$('rxmode').value==='NBFM';$('rxwidth').value=$('rxmode').value==='CW'?500:2400};
  bind('rxrun',async()=>{

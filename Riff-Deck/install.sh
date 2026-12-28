@@ -9,7 +9,7 @@ mkdir -p "$target"
 for file in bin models product.json assets Console.html scripts run.sh ros.sh Guide.pdf; do
  cp -R "$file" "$target/"
 done
-chmod +x "$target"/run.sh "$target"/ros.sh "$target"/bin/linux/byobots "$target"/bin/ros/byobots_ros
+chmod +x "$target"/run.sh "$target"/ros.sh "$target"/bin/linux/byobots "$target"/bin/linux/byobots-pgp "$target"/bin/ros/byobots_ros
 "$target"/run.sh --self-test
 echo "Installed $product in $target"
 if [ "${2:-}" != "--no-launch" ];then exec "$target"/run.sh;fi

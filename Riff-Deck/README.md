@@ -1,12 +1,14 @@
 # Riff-Deck
 
+**[The Singularity](../singularity/README.md)** · Launch the upgraded Linux host, pair with the console, then open **Tools → The Singularity → Create key pair**. The integrated RF-03 board is the first choice for encrypted messages. The separate Windows simulator and offline page have no station.
+
 **BYOBOTS™ · Build Your Own Bots**
 
 Eight-rotor Amp Cruiser design with onboard compute, speaker pockets and a bottom prize cassette.
 
 [Field guide](Guide.pdf) · [Motion catalog](docs/Maneuvers.csv) · [Flight assembly](mechanical/Flight.png)
 
-**Engineering prototype and software simulator.** The mobile console controls 16 simulated inputs and 13 maneuvers. No motor driver, live flight stack or physical payload output is enabled. Radio text uses local loopback unless a Linux operator explicitly attaches a modem. This project is for private research and engineering review.
+**Engineering prototype and software simulator.** The mobile console controls 16 simulated inputs and 13 maneuvers. No motor driver, live flight stack or physical payload output is enabled. The standalone page keeps drafts local. This project is for private research and engineering review.
 
 ## Start in one minute
 

@@ -2,6 +2,7 @@
 #include <httplib/httplib.h>
 #ifdef BYOBOTS_BOTCHAIN
 #include "host.hpp"
+#include "station_api.hpp"
 #endif
 #ifdef _WIN32
 #include <shellapi.h>
@@ -18,7 +19,10 @@ string token() {
   return t;
 #endif
 }
-int serve(Hub &hub, const J &args) {
+int serve(Hub &hub, J args) {
+#ifdef BYOBOTS_BOTCHAIN
+  singularity::defaults(args);
+#endif
   hub.radio.init(args);
   string bind = args.value("bind", "127.0.0.1"), key = token();
   bool tls = args.contains("cert") && args.contains("key");
@@ -46,9 +50,19 @@ int serve(Hub &hub, const J &args) {
   string base =
       string(tls ? "https://" : "http://") + bind + ":" + std::to_string(port);
 #ifdef BYOBOTS_BOTCHAIN
+  if(tls && bind!="127.0.0.1"){
+    auto *context=static_cast<httplib::SSLServer&>(s).ssl_context();
+    require(SSL_CTX_set_min_proto_version(context,TLS1_3_VERSION)==1 &&
+            SSL_CTX_set1_groups_list(context,"X25519MLKEM768")==1,
+            "Hybrid TLS 1.3 required on this interface");
+  }
   botchain::HostAttachment attachment(hub, args, s, page, base, key);
+  auto station=singularity::attach(hub,args,s,page,base,key);
 #else
-  require(!args.contains("wallet-dir"),
+  require(bind=="127.0.0.1" && !args.contains("wallet-dir") &&
+          !args.contains("station-dir") && !args.contains("sg-kiss-port") &&
+          !args.contains("sg-listen") && !args.contains("sg-peer") &&
+          !args.contains("allow-data-radio"),
           "rebuild with BYOBOTS_BOTCHAIN and OpenSSL 3.5+");
 #endif
   s.set_default_headers({{"Cache-Control", "no-store"},

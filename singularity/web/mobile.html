@@ -1,0 +1,302 @@
+<style>
+#popup:has(#sg){width:min(96vw,520px);max-width:96vw;max-height:92dvh;padding:16px;background:#0b1521}
+#sg{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;text-align:left;color:#e9f4ff;font:14px/1.48 system-ui,sans-serif;overflow:visible;border:0;padding:0}
+#sg *{min-width:0;overflow-wrap:anywhere;letter-spacing:normal}
+#sg .row,#sg .tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#sg .row>*{flex:1}#sg .tabs{gap:3px;border-bottom:1px solid #31465a}
+#sg button,#sg select,#sg input,#sg textarea{font:600 14px/1.35 system-ui;min-height:44px;white-space:normal;padding:10px;border-radius:11px;color:#e8f2ff;background:#192738;border:1px solid #31465a}
+#sg .tabs button{border:0;border-radius:0;background:none;color:#a4afc2;padding:8px;flex:1;border-bottom:2px solid transparent}
+#sg .tabs .active{border-color:var(--accent);color:var(--accent)}
+#sg .primary{color:#081725;background:var(--accent);border:0}#sg button:disabled{opacity:.5}
+#sg input:not([type=checkbox]),#sg textarea,#sg select{width:100%;text-align:left;background:#0a111b;font-size:16px;font-weight:400}
+#sg input[type=checkbox]{height:20px;width:20px;min-height:20px;vertical-align:middle;accent-color:var(--accent);margin-right:8px}
+#sg textarea{resize:vertical;min-height:90px}#sg label,#sg .stack{display:grid;gap:6px}#sg label.check{display:block;min-height:32px}
+#sg .block,#sg .path{display:grid;gap:8px;border-radius:16px;background:#132335;padding:14px;border:1px solid #293e54;text-transform:none;font-size:inherit;color:inherit}
+#sg .path{background:linear-gradient(114deg,#1a3448,#0f1e2c 82%);grid-template-columns:42px 1fr;align-items:center;gap:14px}
+#sg .path svg{color:var(--accent);width:42px}#sg .eyebrow{font:600 11px/1.45 ui-monospace,monospace;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+#sg strong{font:600 19px/1.4 system-ui}#sg p{margin:0}#sg small,#sg label{text-transform:none;font-size:13px;line-height:1.5;color:#b7c7db}
+#sg code,#sg .text{display:block;white-space:pre-wrap;user-select:text;color:#e5f5ff;background:#080f19;padding:12px;border-radius:10px}
+#sg code{font:14px/1.55 ui-monospace,monospace;user-select:all}
+#sg .text{font-size:16px}#sg [role=alert]{color:#ffae99}#sg [role=alert]:empty{display:none}
+#sg canvas,#sg video{position:static;inset:auto;touch-action:auto;height:auto;width:100%;max-height:300px;object-fit:contain;background:#080f18;border-radius:12px}
+#sg [hidden]{display:none!important}#sg .item{display:grid;text-align:left;gap:3px;padding:12px}#sg button:focus-visible,#sg input:focus-visible,#sg textarea:focus-visible{outline:2px solid var(--accent)}
+</style>
+<script>
+(()=>{
+'use strict';
+const E=k=>document.getElementById('sg-'+k),title=['Derby','FoxyBot','Riff-Deck','Custom'][type];
+const codec=WebAssembly.instantiate(bytes('__STATION_WASM__'),{math:{sin:Math.sin}}).then(x=>x.instance.exports);
+const mark='<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 10a20 20 0 0 0 0 28M39 10a20 20 0 0 1 0 28M15 16a12 12 0 0 0 0 16M33 16a12 12 0 0 1 0 16M24 27v13"/><circle cx="24" cy="23" r="4"/></svg>';
+let snap,alive=false,epoch=0,refresh,capture,stream,context,preferred='',lastDraft='',tick,view=0;
+const modes={chat:'Message',mail:'Packet mail',bulletin:'Bulletin',image:'Picture',video:'Video clip',voice:'Voice note',sstv:'Slow-scan TV',file:'File',location:'Position',form:'Field form',report:'Signal report',qsl:'Contact confirmation',log:'Log entry',telemetry:'Telemetry',weather:'Weather'};
+const peer=fp=>snap.contacts.find(c=>c.id===fp)?.name||fp.slice(-10);
+function release(){
+ clearInterval(tick);clearInterval(refresh);capture=null;
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ if(context){context.close().catch(()=>{});context=null}
+}
+function close(){if(!alive)return;alive=false;epoch++;view++;release();lastDraft=''}
+$('popup').addEventListener('close',close);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&alive&&stream){release();$('popup').close()}});
+async function post(action,fields={}){
+ if(!online||!ctx)throw Error('Pair this phone with the running robot first.');
+ const seq=epoch;
+ const r=await fetch('/station',{method:'POST',cache:'no-store',redirect:'error',
+ headers:{'Content-Type':'application/json',Authorization:'Bearer '+key,'X-Pilot':id},
+ body:JSON.stringify({action,...fields}),signal:AbortSignal.timeout(45000)});
+ if(!alive||seq!==epoch)throw Error('View closed');
+ if(r.status===403)throw Error('Pair this phone again.');
+ const out=await r.json();if(!r.ok)throw Error(out.error||'Request failed');return out;
+}
+function fail(e){if(E('error')){E('error').textContent=e.message;E('error').scrollIntoView({block:'nearest'})}}
+function bind(name,fn){
+ const b=E(name);if(!b)return;
+ b.onclick=async()=>{if(b.disabled)return;b.disabled=true;E('error').textContent='';
+ try{await fn()}catch(e){if(b.isConnected)fail(e)}finally{b.disabled=false}};
+}
+function page(tab,content){
+ if(!alive)return;release();view++;
+ const l=snap.links;
+ const state=l.board?(l.enabled?'RF-03 ready':'RF-03 · receive only'):l.kiss?'Local KISS configured':l.ip?'IP fallback configured':'No radio attached';
+ const nav=snap.unlocked?'<div class="tabs">'+['Inbox','Send','Keys','Links'].map(t=>'<button id="sg-'+t+'" class="'+(tab===t?'active':'')+'">'+t+'</button>').join('')+'</div>':'';
+ modal('The Singularity','<section id="sg"><div class="path">'+mark+'<div><div class="eyebrow">BYOBOTS / '+title+'</div><strong>'+state+'</strong><div><small>Radio first · '+(l.ip?'IP by request':'Internet off')+'</small></div></div></div>'+nav+'<div role="alert" id="sg-error"></div>'+content+'</section>');
+ bind('Inbox',inbox);bind('Send',compose);bind('Keys',keysPage);bind('Links',links);$('popup').scrollTop=0;
+}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function setup(){
+ const create=!snap.created;
+ page('Keys','<strong>'+(create?'Your robot’s key pair':'Unlock this station')+'</strong><p>'+(create?'Create a signing key and an encryption subkey on '+title+'. Share only the public key.':'Enter the passphrase set when these keys were created.')+'</p>'+
+ (create?'<details class="block"><summary>Key settings · OpenPGP v6</summary><div class="stack"><label>Signature<select id="sg-sign"><option value="30">ML-DSA-65 + Ed25519</option><option value="31">ML-DSA-87 + Ed448</option><option value="32">SLH-DSA SHAKE 128s</option><option value="33">SLH-DSA SHAKE 128f</option><option value="34">SLH-DSA SHAKE 256s</option></select></label><label>Encryption<select id="sg-kem"><option value="35">ML-KEM-768 + X25519</option><option value="36">ML-KEM-1024 + X448</option></select></label></div></details>':'')+
+ '<label>Passphrase'+(create?' · optional, 12–256 bytes':'')+'<input type="password" id="sg-pass" maxlength="256" autocomplete="off"></label>'+
+ (create?'<small>Without a passphrase the private keys rely on the robot account’s file permissions. With one, you must unlock after each restart.</small>':'')+
+ '<button class="primary" id="sg-create">'+(create?'Create key pair':'Unlock')+'</button><small id="sg-work" role="status"></small>');
+ bind('create',async()=>{E('work').textContent='Checking keys on the robot…';const passphrase=E('pass').value;E('pass').value='';
+ try{snap=await post(create?'generate':'unlock',create?{sign:+E('sign').value,kem:+E('kem').value,passphrase}:{passphrase});await keysPage()}finally{if(E('work'))E('work').textContent=''}});
+}
+async function keysPage(){
+ page('Keys','<div class="block"><div class="eyebrow">My fingerprint · '+snap.sign+' / '+snap.kem+'</div><code id="sg-fp"></code><details><summary>Share public key</summary><textarea id="sg-public" readonly aria-label="Public key"></textarea><div class="row"><button id="sg-copy">Copy</button><button id="sg-save">Save .asc</button></div></details></div><strong>Add a contact</strong><label>Local name<input id="sg-alias" maxlength="48" placeholder="Other robot"></label><label>Public key<textarea id="sg-key" placeholder="Paste the complete public key block"></textarea></label><input type="file" id="sg-keyfile" accept=".asc,.txt" aria-label="Open public key"><button id="sg-inspect">Check public key</button><div id="sg-trustbox" class="block" hidden><code id="sg-theirs"></code><label class="check"><input id="sg-match" type="checkbox">I compared this full fingerprint with the other robot in person or on a trusted channel.</label><button class="primary" id="sg-trust">Trust contact</button></div><div id="sg-list" class="stack"></div>');
+ E('fp').textContent=snap.id;
+ for(const c of snap.contacts){
+  const w=document.createElement('details');w.className='block';w.innerHTML='<summary></summary><code></code><button>Forget contact</button>';
+  w.firstChild.textContent=c.name;w.children[1].textContent=c.id;
+  w.lastChild.onclick=async()=>{if(confirm('Forget this key and stop queued deliveries?'))try{snap=await post('forget',{to:c.id});await keysPage()}catch(e){fail(e)}};E('list').append(w);
+ }
+ let fp='';E('key').oninput=()=>{E('trustbox').hidden=true;fp=''};
+ E('keyfile').onchange=async()=>{const f=E('keyfile').files[0];if(f&&f.size<150000){E('key').value=await f.text();E('key').oninput()}};
+ bind('inspect',async()=>{let r=await post('inspect',{block:E('key').value.trim()});fp=r.id;E('theirs').textContent=fp;E('trustbox').hidden=false;E('match').checked=false;E('trustbox').scrollIntoView({block:'nearest'})});
+ bind('trust',async()=>{snap=await post('trust',{block:E('key').value.trim(),fingerprint:fp,verified:E('match').checked,name:E('alias').value.trim()});preferred=fp;compose()});
+ const r=await post('public');if(!E('public'))return;
+ E('public').value=r.block;
+ bind('save',()=>download('BYOBOTS-public.asc',new Blob([r.block],{type:'text/plain'})));
+ bind('copy',async()=>{await navigator.clipboard.writeText(r.block);E('copy').textContent='Copied'});
+}
+function links(){
+ const l=snap.links;
+ page('Links','<div class="block"><div class="eyebrow">Delivery order</div><strong>01 &nbsp; RF-03</strong><small>'+(l.board?(l.enabled?'Onboard serial · 9600 8N1':'Receive only · sending disabled'):'Waiting for the serial board')+'</small><strong>02 &nbsp; Local KISS</strong><small>'+(l.kiss?'Local packet port configured':'Optional modem not configured')+'</small><strong>03 &nbsp; IP fallback</strong><small>'+(l.ip?'Requires permission on each automatic send.':'Off · no network peer configured.')+'</small></div><p>Only a signed receipt confirms delivery. If an enabled path fails or times out, the next permitted path carries the same encrypted message.</p><small>Use only private links authorized for encrypted data. Repeater entries are separate. A camera clip can take minutes over serial.</small><div class="block">Queue · '+snap.pending+'<br>Rejected frames or link errors · '+snap.drops+'</div><label>Sender<select id="sg-peer"></select></label><label>Encrypted letter<textarea id="sg-import"></textarea></label><button id="sg-open">Open letter</button>');
+ peers();bind('open',async()=>{await post('import',{from:E('peer').value,block:E('import').value.trim()});await inbox()});
+}
+function peers(){for(const c of snap.contacts)E('peer').add(new Option(c.name+' · '+c.id.slice(-8),c.id));if(snap.contacts.some(c=>c.id===preferred))E('peer').value=preferred;E('peer').onchange=()=>preferred=E('peer').value}
+async function activity(){
+ const state=await post('activity');if(!E('mail'))return;
+ page('Inbox','<strong>Station log</strong><small id="sg-tally"></small><div id="sg-map"></div><div id="sg-sites" class="stack"></div><label>Filter by message type<select id="sg-filter"><option value="">All received</option></select></label><div class="stack" id="sg-events"></div>');
+ E('tally').textContent=Object.entries(state.links).map(([l,n])=>l+' · '+n).join('   /   ')||'No messages';
+ if(state.skipped)E('tally').textContent+=' · '+state.skipped+' could not be verified';
+ if(state.sites.length){
+  const grid=document.createElement('canvas');grid.width=600;grid.height=300;
+  grid.ariaLabel='Global position grid. See numbered stations below.';
+  const g=grid.getContext('2d');
+  for(let i=0;i<=12;i++){
+   g.strokeStyle=i%6===0?'#547488':'#203447';
+   g.beginPath();g.moveTo(i*50,0);g.lineTo(i*50,300);g.stroke();
+   if(i%2===0){g.beginPath();g.moveTo(0,i*25);g.lineTo(600,i*25);g.stroke()}
+  }
+  g.font='18px system-ui';g.fillStyle='#b7c7db';g.fillText('90° N',8,24);g.fillText('90° S',8,290);g.fillText('0°',304,170);
+  g.font='bold 21px system-ui';g.textAlign='center';g.textBaseline='middle';
+  state.sites.forEach((s,i)=>{
+   const x=Math.max(15,Math.min(585,600*s.x)),y=Math.max(15,Math.min(285,300*s.y));
+   g.beginPath();g.arc(x,y,15,0,Math.PI*2);g.fillStyle='#9ef6ce';g.fill();g.fillStyle='#081722';g.fillText(i+1,x,y);
+   const row=document.createElement('small');
+   row.textContent=(i+1)+' · '+peer(s.from)+' · '+s.grid+' · '+new Date(s.time*1000).toLocaleString();
+   E('sites').append(row)
+  });
+  E('map').append(grid);
+  const note=document.createElement('small');note.textContent='Last shared positions · offline grid · not live tracking';E('map').append(note)
+ }else E('map').textContent='Shared positions appear here after a verified message.';
+ const filter=E('filter');
+ for(const k of new Set(state.log.map(x=>x.kind)))filter.add(new Option(modes[k],k));
+ filter.onchange=()=>{
+   E('events').replaceChildren();
+   for(const item of state.log){
+     if(filter.value && item.kind!==filter.value)continue;
+     const b=document.createElement('button');b.className='item';
+     b.textContent=peer(item.from)+' · '+modes[item.kind]+' · '+item.via+' · '+new Date(item.time*1000).toLocaleString();
+     b.onclick=async()=>{try{const m=await post('read',{id:item.id,from:item.from});if(E('events'))await show(m)}catch(e){fail(e)}};
+     E('events').append(b)
+   }
+ };filter.onchange()
+}
+async function inbox(){
+ page('Inbox','<div class="row"><strong>Received</strong><button id="sg-activity">Station log</button><button id="sg-refresh">Refresh</button></div><div id="sg-mail" class="stack"></div><div class="eyebrow">Sent this session</div><div id="sg-queue" class="stack"></div><button class="primary" id="sg-write">New message</button>');
+ const update=async()=>{
+ const r=await post('status');if(!E('mail'))return;snap=r;
+ const box=E('mail'),queue=E('queue');box.replaceChildren();queue.replaceChildren();
+ if(!r.inbox.length)box.textContent='No verified messages yet.';
+ for(const msg of r.inbox.slice().reverse()){
+  const b=document.createElement('button');b.className='item';b.innerHTML='<b></b><small></small>';b.firstChild.textContent=peer(msg.from);b.lastChild.textContent=msg.via+' · '+msg.id.slice(-8);
+  b.onclick=async()=>{try{const m=await post('read',msg);if(E('mail'))await show(m)}catch(e){fail(e)}};box.append(b)
+ }
+ for(const q of r.sent.slice().reverse()){
+   const div=document.createElement('div');div.className='block';div.textContent=peer(q.to)+' / '+modes[q.kind]+' · '+q.state+' · '+q.bytes+' B';
+   if(!/^(Delivered|Unconfirmed|Stopped|Cancelled)/.test(q.state)){
+    const b=document.createElement('button');b.textContent='Stop sending';b.onclick=async()=>{try{await post('cancel',{id:q.id});await update()}catch(e){fail(e)}};div.append(b)
+   }queue.append(div)
+ }
+ if(!r.sent.length)queue.textContent='No outgoing messages.';
+ };
+ bind('activity',activity);bind('refresh',update);bind('write',compose);refresh=setInterval(()=>update().catch(fail),3000);await update()
+}
+function to64(b){let s='';for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode(...b.subarray(i,i+16384));return btoa(s)}
+async function bitmap(source,w,h){
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(source,0,0,w,h);
+ const a=await codec;new Uint8Array(a.memory.buffer,a.rgba_ptr(),4*w*h).set(g.getImageData(0,0,w,h).data);
+ a.pack(w*h);return new Uint8Array(a.memory.buffer,a.index_ptr(),w*h).slice()
+}
+function draw(a,canvas,p,w,h){
+ canvas.width=w;canvas.height=h;new Uint8Array(a.memory.buffer,a.index_ptr(),p.length).set(p);a.unpack(w*h);
+ canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(a.memory.buffer,a.rgba_ptr(),4*w*h),w,h),0,0)
+}
+async function scanWave(a,p){
+ new Uint8Array(a.memory.buffer,a.index_ptr(),p.length).set(p);a.unpack(p.length);
+ const parts=[];let total=0;
+ function part(n){total+=n;parts.push(new Uint8Array(a.memory.buffer,a.audio_ptr(),n).slice())}
+ part(a.leader());for(let y=0;y<256;y++)part(a.scan(y));
+ const header=new ArrayBuffer(44),v=new DataView(header),s=(n,t)=>[...t].forEach((c,i)=>v.setUint8(n+i,c.charCodeAt(0)));
+ s(0,'RIFF');v.setUint32(4,total+36,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,96000,true);v.setUint32(28,576000,true);v.setUint16(32,6,true);v.setUint16(34,24,true);s(36,'data');v.setUint32(40,total,true);
+ return new Blob([header,...parts],{type:'audio/wav'})
+}
+async function show(m){
+ page('Inbox','<div class="eyebrow" id="sg-format"></div><strong id="sg-who"></strong><small id="sg-when"></small><div id="sg-detail" class="stack"></div><button id="sg-reply">Reply</button>');
+ E('format').textContent=modes[m.kind]+' / '+m.via;
+ E('who').textContent=peer(m.from);E('when').textContent='Verified · '+new Date(m.time*1000).toLocaleString();
+ bind('reply',()=>{preferred=m.from;compose()});
+ const w=E('detail');
+ if(['video','image','sstv'].includes(m.kind)){
+  w.innerHTML='<canvas id="sg-canvas"></canvas>';
+  const p=bytes(m.body),a=await codec;if(!E('canvas'))return;
+  if(m.kind==='video'){
+   let i=0;const f=()=>{draw(a,E('canvas'),p.subarray(i,i+3072),64,48);i=(i+3072)%p.length};f();tick=setInterval(f,250);
+   w.insertAdjacentHTML('beforeend','<button id="sg-pause">Pause</button>');
+   bind('pause',()=>{if(tick){clearInterval(tick);tick=0;E('pause').textContent='Play'}else{tick=setInterval(f,250);E('pause').textContent='Pause'}})
+  }else{
+   draw(a,E('canvas'),p,m.kind==='sstv'?320:160,m.kind==='sstv'?256:120);
+   w.insertAdjacentHTML('beforeend','<button id="sg-picture">Save picture</button>');
+   bind('picture',()=>E('canvas').toBlob(b=>download('BYOBOTS-frame.png',b)));
+   if(m.kind==='sstv'){
+    w.insertAdjacentHTML('beforeend','<button id="sg-wave">Save Martin M1 audio</button><small>115 seconds · 66 MB WAV · local conversion only</small>');
+    bind('wave',async()=>download('BYOBOTS-M1.wav',await scanWave(a,p)))
+   }
+  }
+ }else if(m.kind==='voice'){
+  w.innerHTML='<button id="sg-play">Play voice note</button>';
+  bind('play',async()=>{context=context||new AudioContext();await context.resume();const p=bytes(m.body),buf=context.createBuffer(1,p.length,8000);buf.copyToChannel(Float32Array.from(p,x=>(x-128)/128),0);
+   const src=context.createBufferSource();src.buffer=buf;src.connect(context.destination);src.start()})
+ }else if(m.kind==='file'){
+  w.innerHTML='<small>Only open files you expected from this sender.</small><button id="sg-file">Save binary attachment</button>';
+  bind('file',()=>download('BYOBOTS-'+m.id.slice(-8)+'.bin',new Blob([bytes(m.body)],{type:'application/octet-stream'})))
+ }else{
+  w.className='text';w.textContent=(m.grid?'Grid '+m.grid+'\n':'')+m.body;
+ }
+}
+async function recordVideo(){
+ const rev=++view;release();const v=E('camera');
+ const src=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240},audio:false});
+ if(!alive||view!==rev||!v.isConnected){src.getTracks().forEach(t=>t.stop());return}
+ stream=src;v.srcObject=src;v.hidden=false;
+ try{
+  await v.play();const chunks=[];
+  for(let i=0;i<16;i++){
+   if(rev!==view||!v.isConnected)return;
+   E('meter').textContent='Capturing '+(i+1)+' / 16';chunks.push(await bitmap(v,64,48));
+   await new Promise(r=>setTimeout(r,250))
+  }
+  if(view===rev){
+   const packed=new Uint8Array(16*3072);chunks.forEach((p,i)=>packed.set(p,i*3072));
+   capture=to64(packed);E('meter').textContent='Ready · 16 frames / 4 fps · 48 KiB'
+  }
+ }finally{src.getTracks().forEach(t=>t.stop());v.hidden=true;if(stream===src)stream=null}
+}
+async function recordVoice(){
+ const rev=++view;release();const out=E('meter');const src=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+ if(!alive||rev!==view||!out.isConnected){src.getTracks().forEach(t=>t.stop());return}
+ stream=src;const ac=new AudioContext();context=ac;
+ try{
+  await ac.resume();const rec=new MediaRecorder(src),parts=[];
+  rec.ondataavailable=e=>parts.push(e.data);
+  const done=new Promise((r,j)=>{rec.onstop=r;rec.onerror=()=>j(Error('Microphone unavailable'))});
+  rec.start();out.textContent='Recording · 5 seconds';const end=setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},5000);
+  await done;clearTimeout(end);if(!alive||view!==rev||!out.isConnected)return;
+  const wave=await ac.decodeAudioData(await new Blob(parts,{type:rec.mimeType}).arrayBuffer());
+  const offline=new OfflineAudioContext(1,Math.min(64000,Math.ceil(wave.duration*8000)),8000),s=offline.createBufferSource();s.buffer=wave;s.connect(offline.destination);s.start();
+  const raw=(await offline.startRendering()).getChannelData(0);
+  if(!alive||view!==rev||!out.isConnected)return;
+  capture=to64(Uint8Array.from(raw,x=>Math.min(255,Math.max(0,Math.round(128+x*127)))));out.textContent='Ready · '+(raw.length/8000).toFixed(1)+' seconds'
+ }finally{src.getTracks().forEach(t=>t.stop());if(stream===src)stream=null;if(context===ac){await ac.close();context=null}}
+}
+function compose(){
+ if(!snap.contacts.length){page('Send','<strong>Add a recipient first</strong><p>Exchange public keys with another robot and compare fingerprints on the Keys tab.</p>');return}
+ const l=snap.links;
+ page('Send','<label>Contact<select id="sg-peer"></select></label><label>Format<select id="sg-kind"></select></label><div id="sg-box" class="stack"></div><label>Route<select id="sg-route"><option value="auto">Automatic · RF-03 first</option><option value="uart">RF-03 only</option>'+(l.kiss?'<option value="kiss">Local KISS only</option>':'')+'</select></label>'+(l.ip?'<label class="check"><input type="checkbox" id="sg-ip">Allow IP as a last resort for this message</label>':'')+'<small>Private data links only. Allow several minutes for camera clips over serial.</small><button class="primary" id="sg-send">Encrypt &amp; send</button><button id="sg-export">Save encrypted letter instead</button>');
+ peers();for(const k in modes)E('kind').add(new Option(modes[k],k));
+ E('route').onchange=()=>{if(E('ip')){E('ip').disabled=E('route').value!=='auto';E('ip').checked=false}};
+ const choose=()=>{
+  ++view;release();let k=E('kind').value,box=E('box');
+  if(k==='location'){
+   box.innerHTML='<small>Coordinates are shared only with this recipient.</small><div class="row"><label>Latitude<input type="number" step="any" min="-90" max="90" id="sg-lat"></label><label>Longitude<input type="number" step="any" min="-180" max="180" id="sg-lon"></label></div><button id="sg-locate">Use my position</button>';
+   bind('locate',()=>new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(x=>{if(E('lat')){E('lat').value=x.coords.latitude.toFixed(5);E('lon').value=x.coords.longitude.toFixed(5)}resolve()},reject)));
+  }else if(k==='image'||k==='sstv'||k==='file'){
+   box.innerHTML='<label>'+(k==='file'?'Attachment · 128 KiB maximum':'Choose a picture')+'<input id="sg-photo" type="file" '+(k==='file'?'':'accept="image/png,image/jpeg,image/webp"')+'></label><canvas id="sg-preview" hidden></canvas><small id="sg-meter"></small>';
+   E('photo').onchange=async()=>{
+    const seq=++view;capture=null;const f=E('photo').files[0];if(!f)return;
+    try{
+     if(k==='file'){if(!f.size||f.size>131072)throw Error('Select 1 byte to 128 KiB.');const b=await f.arrayBuffer();if(seq===view)capture=to64(new Uint8Array(b))}
+     else{
+      if(f.size>16000000)throw Error('Choose an image under 16 MB');
+      const w=k==='sstv'?320:160,h=k==='sstv'?256:120,img=await createImageBitmap(f);
+      const p=await bitmap(img,w,h),a=await codec;img.close();if(seq!==view)return;
+      capture=to64(p);E('preview').hidden=false;draw(a,E('preview'),p,w,h)
+     }
+     if(seq===view&&E('meter'))E('meter').textContent='Ready · '+atob(capture).length+' bytes'
+    }catch(e){fail(e)}
+   }
+  }else if(k==='voice'||k==='video'){
+   box.innerHTML='<video muted playsinline hidden id="sg-camera"></video><button id="sg-record">'+(k==='voice'?'Record 5-second note':'Capture 4-second video')+'</button><small id="sg-meter"></small>';
+   bind('record',k==='voice'?recordVoice:recordVideo)
+  }else{
+   box.innerHTML='<label>Content<textarea maxlength="4096" id="sg-body" placeholder="Write to this robot"></textarea></label>';
+   const templates={mail:'Subject — \n\n',form:'Request — \nStatus — \nReply by — ',report:'Station — \nSignal — \nMode — ',qsl:'Confirming contact at '+new Date().toISOString(),weather:'Conditions — \nTemperature — \nWind — ',log:'UTC '+new Date().toISOString()+'\n',telemetry:title+' · '+$('status').textContent};
+   E('body').value=k==='chat'?lastDraft:templates[k]||'';
+  }
+ };
+ E('kind').onchange=choose;choose();
+ function entry(){
+   let body=capture;if(E('body'))body=E('body').value.trim();
+   if(E('lat')){
+    if(!E('lat').value||!E('lon').value)throw Error('Enter both coordinates.');
+    body=JSON.stringify({lat:+E('lat').value,lon:+E('lon').value})
+   }
+   if(!body)throw Error('Add content first.');
+   return {to:E('peer').value,kind:E('kind').value,body}
+ }
+ bind('send',async()=>{await post('send',{...entry(),confirm:true,route:E('route').value,allowIP:!!E('ip')?.checked});lastDraft='';await inbox()});
+ bind('export',async()=>{const out=await post('export',entry());download('BYOBOTS-message.asc',new Blob([out.block],{type:'text/plain'}))});
+}
+window.openStation=async draft=>{
+ if(mode)stop();close();alive=true;lastDraft=typeof draft==='string'?draft:'';
+ modal('The Singularity','<div id="sg"><p>Connecting to the robot…</p><div role="alert" id="sg-error"></div></div>');
+ try{snap=await post('status');if(!snap.unlocked)setup();else if(lastDraft)compose();else await inbox()}catch(e){fail(e)}
+};
+const tools=apps;
+apps=function(){tools();const deck=$('panel').querySelector('.cards');const button=document.createElement('button');button.id='sg-launch';button.innerHTML='The Singularity<span>Private messages · keys · media</span>';button.onclick=()=>window.openStation();deck.prepend(button)};
+})();
+</script>

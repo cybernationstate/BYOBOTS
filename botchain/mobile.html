@@ -94,7 +94,7 @@
    }
    link('Required signatures',r.quorum+' of '+r.members,true);
    if(r.internet)link('Internet',r.ip?r.ip+' connected':'Waiting',r.ip);
-   if(r.radio)link(r.radio==='uart'?'RF-03 · Serial':'DigiPi · KISS',r.rf?'Connected':'Waiting',r.rf);
+   if(r.radio)link(r.radio==='uart'?'RF-03 · Serial':'Local KISS',r.rf?'Connected':'Waiting',r.rf);
    if(!r.internet&&!r.radio)link('Local only','No peer link',false);
    if(!r.history.length)el('log').textContent='No recent transfers.';
    for(const h of r.history){
@@ -112,7 +112,7 @@
    bind('copy',async()=>{await navigator.clipboard.writeText(el('address').textContent);el('copy').textContent='Copied'});
  }
  function sendForm(){
-   const options=snapshot.role==='validator' ? '<label>Submit through<select id="bc-route"><option value="auto">All configured links</option>'+(snapshot.internet?'<option value="internet">Internet</option>':'')+(snapshot.radio?'<option value="radio">Data radio</option>':'')+'</select></label><p class="meta">Confirmed blocks replicate over all links.</p>':'';
+   const options=snapshot.role==='validator' ? '<label>Submit through<select id="bc-route"><option value="auto">Radio first</option>'+(snapshot.internet?'<option value="internet">Internet</option>':'')+(snapshot.radio?'<option value="radio">Data radio</option>':'')+'</select></label><p class="meta">Confirmed blocks replicate over all links.</p>':'';
    page('<label>Spend from<select id="bc-source"><option value="m">Primary · ML-DSA-44</option><option value="s">Reserve · SLH-DSA-SHA2-128s</option></select></label>'+options+'<label>Robot address<textarea id="bc-to" rows="3" autocapitalize="none" spellcheck="false" maxlength="110"></textarea></label><label>Amount in BotCoin<input id="bc-amount" inputmode="decimal" placeholder="0.00000000" maxlength="15"></label><button class="primary" id="bc-review">Review transfer</button>'+back);
    bind('review',async()=>{
      const r=await post('review',{policy:el('source').value,route:el('route')?.value||'auto',to:el('to').value.trim(),amount:el('amount').value.trim()});

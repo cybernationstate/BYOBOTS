@@ -99,7 +99,7 @@ class UART(Bridge):
 
 
 class KISS(Bridge):
-    label = "DigiPi KISS"
+    label = "Local KISS"
     delimiter = b"\xc0"
 
     def setup(self, stack):
