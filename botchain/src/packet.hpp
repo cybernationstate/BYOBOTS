@@ -1,12 +1,12 @@
 #pragma once
-// Shared DigiPi KISS / AX.25 UI codec. Port 0 and direct UI frames on the
+// Shared Local KISS / AX.25 UI codec. Port 0 and direct UI frames on the
 // BotChain bearer. Decode-only skill accepts configured digipeater paths.
 #include <cstdint>
 #include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
-namespace digipi {
+namespace packet_radio {
 using std::string;
 using std::string_view;
 inline void expect(bool ok) {
@@ -91,4 +91,4 @@ inline Packet decode(string_view wire, bool direct = false) {
                station(p.to, false, true) + station(p.from, true, false));
   return p;
 }
-} // namespace digipi
+} // namespace packet_radio

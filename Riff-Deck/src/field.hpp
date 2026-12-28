@@ -124,8 +124,17 @@ struct Radio {
       inbox.erase(inbox.begin());
     inbox.push_back(msg);
   }
-  // The firmware's transparent UART carries ordinary SOTA3 text and an
-  // isolated binary-safe BotChain stream. Only the latter is queued here.
+  // The two data services share a single, synchronized reader.
+  std::vector<string> station_rx;
+  bool station_mode = false;
+  bool station_read(string &line) {
+    std::scoped_lock l(mutex);
+    poll();
+    if(station_rx.empty())return false;
+    line=std::move(station_rx.front());
+    station_rx.erase(station_rx.begin());
+    return true;
+  }
   std::vector<string> chain_rx;
   bool chain_mode = false;
   bool chain_read(string &line) {
@@ -136,11 +145,11 @@ struct Radio {
     chain_rx.erase(chain_rx.begin());
     return true;
   }
-  void chain_write(const string &payload) {
+  void chain_write(const string &payload, bool station=false) {
 #ifndef _WIN32
     std::scoped_lock l(mutex);
-    require(chain_mode && serial>=0 && payload.size()<=460 && payload.find_first_not_of("0123456789abcdef")==string::npos);
-    string frame="BX1|"+payload+"\n";
+    require((station?station_mode:chain_mode) && serial>=0 && payload.size()<=460 && payload.find_first_not_of("0123456789abcdef")==string::npos);
+    string frame=(station?"SG1|":"BX1|")+payload+"\n";
     size_t pos=0;
     auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(1);
     while(pos<frame.size()){
@@ -162,12 +171,12 @@ struct Radio {
         if (c == '\n') {
           if (!overflow && chain_mode && buf.starts_with("BX1|") && buf.size()>4 && chain_rx.size()<64)
             chain_rx.push_back(buf.substr(4));
-          if (!overflow && buf.starts_with("SOTA3|") && buf.size() > 6 && buf.size()<=70)
-            append(buf.substr(6));
+          if (!overflow && station_mode && buf.starts_with("SG1|") && buf.size()>4 && station_rx.size()<64)
+            station_rx.push_back(buf.substr(4));
           buf.clear();
           overflow = false;
         } else if (c != '\r') {
-          if (c < 32 || c > 126 || buf.size() >= (chain_mode ? 464u : 70u))
+          if (c < 32 || c > 126 || buf.size() >= (station_mode || chain_mode ? 464u : 70u))
             overflow = true;
           else
             buf += c;
@@ -245,15 +254,8 @@ struct Radio {
         auto now = std::chrono::steady_clock::now();
         require(now - sent >= std::chrono::seconds(1), "wait a second");
         sent = now;
-        if (serial < 0)
-          append("LOOP | " + msg);
-#ifndef _WIN32
-        else {
-          string f = "SOTA3|" + msg + "\n";
-          require(write(serial, f.data(), f.size()) == (int)f.size(),
-                  "serial write failed");
-        }
-#endif
+        require(serial<0,"Use The Singularity for encrypted data");
+        append("LOOP | "+msg);
         last = msg;
         if (msg == draft)
           draft.clear();

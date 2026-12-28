@@ -37,11 +37,11 @@ try:
  assert call('radio')['draft']=='peer text'
  call('radio',action='send',message='+++',confirm=True,ok=False)
  call('radio',action='send',message='peer text',confirm=False,ok=False)
- call('radio',action='send',message='peer text',confirm=True)
- assert select.select([master],[],[],1)[0] and os.read(master,90)==b'SOTA3|peer text\n'
- os.write(master,b'SOTA3|manual\nNOTAFRAME\n')
- time.sleep(.02);assert call('radio')['inbox']==['manual'] and call('state')['mode']==0
- print('RX recall with readback, all memory boundaries, MCP draft, operator confirmation and PTY round trip passed')
+ call('radio',action='send',message='peer text',confirm=True,ok=False)
+ assert not select.select([master],[],[],0.2)[0]
+ os.write(master,b'SOTA3|manual\\nNOTAFRAME\\n')
+ time.sleep(.02);assert call('radio')['inbox']==[] and call('state')['mode']==0
+ print('RX recall, memory, MCP draft and plaintext rejection passed')
  call('manual')
  code=call(action='issue',packet='gift')['code']
  call(action='verify',code=code+'a',ok=False)

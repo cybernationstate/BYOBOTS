@@ -45,8 +45,13 @@ def read_archive(spec):
         raise
 
 
-# The runtime pack contains shared dependencies only. The active application
-# comes from hosts-r4, so upgrades never overwrite a previous installation.
+# Only unmodified, previously shipped host files may be replaced on upgrade.
+# Never replace locally built binaries or a user installation.
+PREVIOUS = {
+    "bin/linux/byobots": "23731afcb8b2f6a15e34f8dd17d7ea2fa0d60d04113935848e9cb05c5cd5e9e5",
+    "bin/ros/byobots_ros": "311f93419de73494e60ef3085bb166260d68731f7802840984ea0acadea6e255",
+}
+
 def install(z, record, root, checksums):
     name = record.filename
     # Preserve the original mesh archive byte for byte, outside the active CAD.
@@ -60,7 +65,8 @@ def install(z, record, root, checksums):
         actual = digest(dest) if dest.is_file() else ""
         if actual == expected:
             return 0
-        raise ValueError(f'Local changes at {dest}. Back up and move this file before retrying.')
+        if actual != PREVIOUS.get(name):
+            raise ValueError(f'Local changes at {dest}. Back up and move this file before retrying.')
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as out:
         staged = Path(out.name)
@@ -71,7 +77,7 @@ def install(z, record, root, checksums):
             if digest(staged) != expected:
                 raise ValueError(f'Incorrect release file {name}')
             staged.chmod(0o755 if (record.external_attr >> 16) & 0o111 else 0o644)
-            if dest.exists():
+            if dest.exists() and digest(dest) != PREVIOUS.get(name):
                 raise FileExistsError(dest)
             os.replace(staged, dest)
         finally:

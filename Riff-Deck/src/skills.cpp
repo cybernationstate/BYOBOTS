@@ -467,7 +467,7 @@ J skills(const fs::path &root, const J &req) {
   if (req.contains("kiss")) {
     auto wire = bytes(req.at("kiss"));
 #ifdef BYOBOTS_BOTCHAIN
-    auto packet = digipi::decode(string(wire.begin(), wire.end()));
+    auto packet = packet_radio::decode(string(wire.begin(), wire.end()));
     return {{"from",packet.from},{"to",packet.to},{"info",packet.info},{"transmit",false}};
 #else
     require(wire.size() > 3 && wire.front() == 192 && wire.back() == 192 &&

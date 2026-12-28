@@ -244,13 +244,13 @@ async function radioTool(){
  <div class=twos><select id=rxagc aria-label="AGC"><option value=slow>Slow AGC</option><option value=fast>Fast AGC</option><option value=off>AGC off</option></select><label><input id=rxpad type=checkbox>20 dB pad</label></div>
  <label>Passband ±1500 Hz<input id=pbt type=number min=-1500 max=1500 value=0></label><label>RIT ±9900 Hz<input id=rit type=number min=-9900 max=9900 value=0></label><label>Notch in Hz<input id=notch min=0 max=8000 type=number value=0></label>
  <button id=rxrun>Run receiver test</button><p id=rxresult></p></details>
- <small>Peer text / ${peer.modem?'UART • RF enabled':'Local loopback • RF off'}</small>
- <p>Peer text goes only to the paired modem. Repeater memories never key a transmitter.</p>
+ <small>Message draft</small>
+ <p>Open The Singularity to send an encrypted message. Channel recall never transmits.</p>
  <input id=outbox maxlength=64 placeholder="Message · 64 ASCII characters" aria-label="Peer message">
  <div class=twos><button id=compose>AI draft</button><button id=refreshPeer>Check inbox</button></div>
  <button id=acceptDraft hidden>Use model draft</button><p id=proposed></p>
  <label><input type=checkbox id=txOK> I reviewed the message and destination</label>
- <button class=on id=tx>${peer.modem?'Send to configured peer':'Test local message'}</button><p id=result role=status></p><pre id=inbox></pre></div>`);
+ <button class=on id=tx>${window.openStation?'Review in The Singularity':'Test local message'}</button><p id=result role=status></p><pre id=inbox></pre></div>`);
  let start=0,filtered=rows,openOnly=false,slot=peer.slot;
  function detail(){
   const r=rows[Number($('mem').value)-1];$('tune').disabled=!r;
@@ -291,10 +291,11 @@ async function radioTool(){
   const message=$('outbox').value.trim();
   if(!message||/[^ -~]|[+]/.test(message)||!$('txOK').checked)throw Error('Review and confirm up to 64 ASCII characters without +.');
   $('txOK').checked=false;
+  if(window.openStation)return window.openStation(message);
   if(online)peer=await send('radio',{action:'send',confirm:true,message});
   else if(!ctx){peer.inbox.push('LOOP | '+message);peer.inbox=peer.inbox.slice(-16)}
   else throw Error('Pair first');
-  $('result').textContent=peer.modem?'Written to UART · receipt unconfirmed':'Loopback only · no RF';sync()
+  $('result').textContent='Loopback only · no RF';sync()
  });
  $('rxmode').onchange=()=>{$('rxwidth').disabled=$('rxmode').value==='NBFM';$('rxwidth').value=$('rxmode').value==='CW'?500:2400};
  bind('rxrun',async()=>{
@@ -521,6 +522,7 @@ function sliders(){
 function apps(){
  $('panel').innerHTML='<div class=cards><button id=brain>XTiny inference<span>Local synthetic trial</span></button><button id=story>Story shelf<span>Six fables</span></button><button id=quiz>Math practice<span>WebAssembly</span></button><button id=usb>Import game<span>Local .wasm file</span></button><button id=inspect>Motion monitor<span>All normalized axes</span></button><button id=reset>Reset position<span>Offline simulator</span></button></div><input id=file hidden type=file accept=".wasm"><p>The radio pauses motion. Use Manual for the prize exercise. Model outputs are advisory. The simulator sends no motor commands.</p>';
  document.querySelector('.cards').insertAdjacentHTML('afterbegin','<button id=radio>Radio<span>Channels · peer text</span></button>'+(flight?'<button id=prize>Prize hatch<span>Scan · hover · release</span></button>':''));
+ if(!window.openStation)$('panel').insertAdjacentHTML('beforeend','<p><strong>The Singularity</strong> · Pair with the Linux host to exchange private messages and create OpenPGP keys. Offline drafts stay on this device.</p>');
  $('radio').onclick=()=>{if(mode)stop();radioTool().catch(e=>toast(e.message))};if(flight)$('prize').onclick=prizeTool;
  $('story').onclick=()=>{stop();modal('Story shelf',cfg.fables.map(([title,...a])=>'<details><summary style="padding:12px">'+title+'</summary>'+a.map(t=>'<p>'+t+'</p>').join('')+'</details>').join(''))};
  $('inspect').onclick=()=>{modal('Live motion','<pre id=trace></pre>')};

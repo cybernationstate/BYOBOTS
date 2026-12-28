@@ -116,6 +116,8 @@ int main(int argc, char **argv) try {
     Store db(argv[3], profile(argv[2]), args.value("network", ""));
     check(bool(db.chain), "enroll the robot and provide its network");
     byobots::Radio radio;
+    if(!args.contains("modem") && fs::exists("/dev/byobots-rf03"))args["modem"]="/dev/byobots-rf03";
+    if(!args.contains("bot-radio") && args.contains("modem") && args.value("allow-data-radio","")=="yes")args["bot-radio"]="uart";
     radio.init(args);
     std::mutex guard;
     Peer peer(db, guard);

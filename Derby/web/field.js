@@ -29,13 +29,13 @@ async function radioTool(){
  <div class=twos><select id=rxagc aria-label="AGC"><option value=slow>Slow AGC</option><option value=fast>Fast AGC</option><option value=off>AGC off</option></select><label><input id=rxpad type=checkbox>20 dB pad</label></div>
  <label>Passband ±1500 Hz<input id=pbt type=number min=-1500 max=1500 value=0></label><label>RIT ±9900 Hz<input id=rit type=number min=-9900 max=9900 value=0></label><label>Notch in Hz<input id=notch min=0 max=8000 type=number value=0></label>
  <button id=rxrun>Run receiver test</button><p id=rxresult></p></details>
- <small>Peer text / ${peer.modem?'UART • RF enabled':'Local loopback • RF off'}</small>
- <p>Peer text goes only to the paired modem. Repeater memories never key a transmitter.</p>
+ <small>Message draft</small>
+ <p>Open The Singularity to send an encrypted message. Channel recall never transmits.</p>
  <input id=outbox maxlength=64 placeholder="Message · 64 ASCII characters" aria-label="Peer message">
  <div class=twos><button id=compose>AI draft</button><button id=refreshPeer>Check inbox</button></div>
  <button id=acceptDraft hidden>Use model draft</button><p id=proposed></p>
  <label><input type=checkbox id=txOK> I reviewed the message and destination</label>
- <button class=on id=tx>${peer.modem?'Send to configured peer':'Test local message'}</button><p id=result role=status></p><pre id=inbox></pre></div>`);
+ <button class=on id=tx>${window.openStation?'Review in The Singularity':'Test local message'}</button><p id=result role=status></p><pre id=inbox></pre></div>`);
  let start=0,filtered=rows,openOnly=false,slot=peer.slot;
  function detail(){
   const r=rows[Number($('mem').value)-1];$('tune').disabled=!r;
@@ -76,10 +76,11 @@ async function radioTool(){
   const message=$('outbox').value.trim();
   if(!message||/[^ -~]|[+]/.test(message)||!$('txOK').checked)throw Error('Review and confirm up to 64 ASCII characters without +.');
   $('txOK').checked=false;
+  if(window.openStation)return window.openStation(message);
   if(online)peer=await send('radio',{action:'send',confirm:true,message});
   else if(!ctx){peer.inbox.push('LOOP | '+message);peer.inbox=peer.inbox.slice(-16)}
   else throw Error('Pair first');
-  $('result').textContent=peer.modem?'Written to UART · receipt unconfirmed':'Loopback only · no RF';sync()
+  $('result').textContent='Loopback only · no RF';sync()
  });
  $('rxmode').onchange=()=>{$('rxwidth').disabled=$('rxmode').value==='NBFM';$('rxwidth').value=$('rxmode').value==='CW'?500:2400};
  bind('rxrun',async()=>{

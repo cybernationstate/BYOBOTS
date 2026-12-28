@@ -67,7 +67,7 @@ See src/skills.cpp, assets/flight.json, assets/legs.json and verification/replay
 | Microduck | Pickup detector | Whole robot firmware |
 | Plato’s Key, Plato’s Imprint and TABULARASA | Aligned numerical targets, protected block update, bounded validation, donor-free reload | General latent communication, all-model imprinting or proof of saturated learning |
 | Universal Brain | XTiny and a laboratory student | Calibrated human control |
-| DigiPi Plus | Receive-frame parser, independent peer-message path and optional inspection tool | A complete station distribution or repeater transmit automation |
+| Packet communications | RF-03 serial, local KISS UI, signed and encrypted peer mail, WASM clips and slow-scan images. See [tests and limitations](../../singularity/README.md). | Complete station distribution, external network services, arbitrary gateways and repeater transmit automation |
 
 ## Buttons
 

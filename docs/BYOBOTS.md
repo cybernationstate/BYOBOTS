@@ -6,7 +6,9 @@ Stop running hosts. Back up local changes and private robot state outside the ch
 
 ```sh
 git remote set-url origin https://github.com/cybernationstate/BYOBOTS.git
-git pull --ff-only origin main
+git fetch origin feature/the-singularity
+git switch feature/the-singularity
+git pull --ff-only origin feature/the-singularity
 python3 restore.py
 python3 restore.py --check
 ```
@@ -25,7 +27,7 @@ Open the updated `Console.html` in any product folder for an offline preview. Re
 | Build options | `BYOBOTS_ROS2`, `BYOBOTS_TLS`, `BYOBOTS_GGUF`, `BYOBOTS_BOTCHAIN`, `BYOBOTS_RELEASE_TESTS` |
 | Remote inference | `BYOBOTS_API_ORIGIN`, `BYOBOTS_API_MODEL`, `BYOBOTS_API_KEY` |
 | MCP | Server name `byobots`. The `--mcp` argument and `/mcp` endpoint still work. |
-| DigiPi | Copy `lab/brain/digipi.py` to `/home/pi/byobots_probe.py` on the peer. |
+| Data radio | Remove any old remote status probe. Use the [integrated station](../singularity/README.md) on the robot. |
 
 The new program names leave existing binaries alone. Keep only one host on the active port. Re-pair at the private address printed by the new host. Reconfigure all three inference variables together. The host reads the previous variable group only if all new variables are absent. This keeps an earlier credential from following a changed endpoint.
 

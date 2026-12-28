@@ -12,6 +12,12 @@ struct Peer {
   std::unique_ptr<File> listener;
   string radio;
   bool internet = false;
+  bool standby_ip() {
+    if (!db.follower || !rf.load()) return false;
+    std::scoped_lock l(guard);
+    for(auto &item:db.routes)if(item.second=='i')return false;
+    return true;
+  }
   std::jthread blocks, net, air;
 
   explicit Peer(Store &store, std::mutex &mutex) : db(store), guard(mutex) {}
@@ -58,13 +64,14 @@ struct Peer {
     string vote;
     std::set<string> sent;
     while (!s.stop.stop_requested()) {
+      if (!wireless && standby_ip()) return;
       string req, tx, tid;
       {
         std::scoped_lock lock(guard);
         req = "BCP1" + db.network().id() + le(db.chain->height) + db.chain->tip;
         for (auto &t : db.pool) {
           auto route = db.routes.at(t.id());
-          if ((wireless && route == 'i') || (!wireless && route == 'r'))
+          if ((!wireless && route == 'a' && rf.load()) || (wireless && route == 'i') || (!wireless && route == 'r'))
             continue;
           if (!sent.contains(t.id())) {
             tx = t.wire();
@@ -189,7 +196,7 @@ struct Peer {
       else {
         check(radio == "kiss", "use uart or kiss");
         port_of(args, "kiss-port");
-        digipi::encode(args.at("kiss-from"), args.at("kiss-to"), "check");
+        packet_radio::encode(args.at("kiss-from"), args.at("kiss-to"), "check");
       }
     }
     if (internet) {
@@ -199,10 +206,14 @@ struct Peer {
       if (!db.follower)
         listener = std::make_unique<File>(tcp_open(addr, true));
       net = std::jthread([this, addr](std::stop_token stop) {
+        if(db.follower && !radio.empty()){
+          for(int i=0;i<450 && !stop.stop_requested() && !rf.load();++i)
+            std::this_thread::sleep_for(100ms);
+        }
         retry(stop, [&] {
           if (listener)
             accept_loop(stop);
-          else {
+          else if(!standby_ip()) {
             File f(tcp_open(addr, false, stop));
             talk(f.fd, stop, false);
           }

@@ -16,6 +16,14 @@
 | [Character sheet](Derby/design/Character.jpg) · [Guide](Derby/Guide.pdf) | [Character sheet](FoxyBot/design/Character.jpg) · [Guide](FoxyBot/Guide.pdf) | [Hatch view](images/Riff-Deck-Hatch.jpg) · [Guide](Riff-Deck/Guide.pdf) |
 | [Console](Derby/Console.html) · [STEP](Derby/mechanical/Derby.step) | [Console](FoxyBot/Console.html) · [STEP](FoxyBot/mechanical/FoxyBot.step) | [Console](Riff-Deck/Console.html) · [STEP](Riff-Deck/mechanical/Riff-Deck.step) |
 
+## The Singularity
+
+[Set up the radio and keys](singularity/README.md) · [C++ implementation](singularity/src/) · [Verification](singularity/tests/)
+
+Open **Tools → The Singularity → Create key pair** on the paired Linux console. Send a private message, voice note, file, video clip or slow-scan picture to a verified peer. The default route is the integrated **RF-03**. A local KISS modem is optional. IP fallback requires both a configured peer and approval on the message.
+
+The station runs independently of wallet enrollment. For this branch, the station guide supersedes the older radio instructions in printed guides. The offline HTML and Windows simulator do not run the station.
+
 ## Character sheets
 
 | [Derby on the rooftop rink](Derby/design/Character.jpg) | [FoxyBot in the mountain forest](FoxyBot/design/Character.jpg) |
@@ -30,7 +38,7 @@ Save a console with GitHub’s **Download raw file** button and open it locally.
 
 ## BotCoin on BotChain
 
-Derby, FoxyBot and Riff-Deck can exchange **BotCoin** on **BotChain**, an independent C++20 ledger for an enrolled robot fleet. Use the paired mobile wallet to approve payments. The robots verify and sign blocks over IP, the RF-03 serial board, or a local DigiPi KISS modem. A pair can reach consensus entirely over the data radio.
+Derby, FoxyBot and Riff-Deck can exchange **BotCoin** on **BotChain**, an independent C++20 ledger for an enrolled robot fleet. Use the paired mobile wallet to approve payments. The robots verify and sign blocks over the onboard RF-03, a local KISS modem or IP. A pair can reach consensus entirely over the data radio.
 
 [Install the validator and pair a wallet](botchain/README.md) · [Network and radio setup](botchain/README.md#connect-the-fleet) · [Security assessment scope](botchain/SECURITY.md)
 
@@ -41,7 +49,7 @@ This is a test network with no real-money value or independent certification. Th
 Download the desired `Console.html` and open it in a current browser with WebGL 2. All three pages are self-contained. To run the native host or inspect the restored packages, clone this repository and restore the files with Python 3.9 or newer.
 
 ```sh
-git clone https://github.com/cybernationstate/BYOBOTS.git
+git clone --branch feature/the-singularity https://github.com/cybernationstate/BYOBOTS.git
 cd BYOBOTS
 python3 restore.py
 ```
@@ -58,11 +66,11 @@ To try Riff-Deck’s prize exercise, open **Tools → Prize hatch**, issue a QR 
 
 ## Build the native host
 
-From this directory on Linux with a C++20 compiler, CMake 3.20 or later and OpenSSL development headers, run the following. Set `product` to any directory above.
+From this directory on Linux with a C++20 compiler, CMake 3.20 or later and OpenSSL 3.5 or newer development headers, run the following. Set `product` to any directory above.
 
 ```sh
 product=Riff-Deck
-cmake -S "$product" -B "build/$product" -DCMAKE_BUILD_TYPE=Release
+cmake -S "$product" -B "build/$product" -DBYOBOTS_BOTCHAIN=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build "build/$product" --parallel 2
 ctest --test-dir "build/$product" --output-on-failure
 "./build/$product/byobots" --root "$product" --self-test
@@ -80,7 +88,7 @@ These are engineering simulations. The software does not actuate a physical robo
 
 - [Motion and coverage](Riff-Deck/docs/Coverage.md) records 50 scoped behavior checks. The integration does not reproduce every feature of every upstream project.
 - [Model inventory](Derby/docs/Models.md) describes the XTiny research student, donor policies, offline inference and optional large downloads. The repository includes the installation scripts for Unsloth Q4_K_M and ComfyUI ACE Q4. The synthetic student tests do not establish human brain control.
-- [Radio design](FoxyBot/docs/Radio.md) describes the shared PCB design and 24,693 records from 144 files. The database includes closed, private and off-air listings. The default peer test runs in loopback. Listing a channel grants no permission to transmit.
+- [Radio design](FoxyBot/docs/Radio.md) describes the shared PCB design and 24,693 records from 144 files. The database includes closed, private and off-air listings. Offline tests run in loopback. The native station prioritizes the onboard serial link. Listing a channel grants no permission to transmit.
 - [R4 build and model checks](docs/Ground-models.md) cover the updated console, radio labels, pose controls and CAD. Prior ground-product drawings and source bundles remain in each product’s `archive/r3/` directory for provenance. Riff-Deck retains its original airframe.
 - The STEP models are concept assemblies. The measured standing height and counts refer to the neutral pose. Dynamic balance, structural suitability, heat dissipation and safe physical operation require separate validation.
 

@@ -8,7 +8,7 @@ F1-F2,2,92 x 92 x 25 mm variable speed fans,host PWM,ducting pressure noise and 
 U5,1,Raspberry Pi 5 on separate logic domain,local Ethernet,retain baseline
 U6-U7,1 each,P1 interposer and Arduino,diagnostics,retain interlock study
 DS1,1,5 inch display 143.5 x 91.5 x 16 mm,Pi display,orientation and mounts TBD
-RAD1,1 optional,Dedicated external DigiPi 2.0-1 node,SSH status and local browser,operator supplied
+RAD1,1,Integrated RF-03 serial carrier with fitted peer module,3.3 V UART to host,see hardware/Radio
 RAD2,1 optional,RTL-SDR receiver and matched antenna,USB to RAD1,external to body
 G01,4,20 x 20 x 272 mm corner posts,M4 tap and cross drills,review machining
 G02-G04,6,4 mm cover and wall blanks,see DXF,provisional stock

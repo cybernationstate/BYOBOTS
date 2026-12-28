@@ -1,5 +1,8 @@
 # BYOBOTS · Build and verification
 
+[Station installation and activation](../../singularity/README.md) · C++20 on Linux with OpenSSL 3.5 or newer. Build the full checkout with BYOBOTS_BOTCHAIN enabled. Builds without the station are restricted to local control.
+
+
 From the repository root, run `python3 restore.py Derby` to validate and restore local packages. Run the remaining commands in `Derby/`. The previous release is preserved in `archive/r3/`. Its scripts and dimensions are historical.
 
 ## Local C++ host

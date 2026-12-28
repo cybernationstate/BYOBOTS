@@ -1,5 +1,8 @@
 # BYOBOTS · Build and verification
 
+[Station installation and activation](../../singularity/README.md) · C++20 on Linux with OpenSSL 3.5 or newer. Build the full checkout with BYOBOTS_BOTCHAIN enabled. Builds without the station are restricted to local control.
+
+
 In a full BYOBOTS checkout, run `python3 restore.py Riff-Deck` in the repository root. Change to `Riff-Deck/` for the commands below. Source bundles contain the C++20 sources, fixed control assets, locally generated design sources, firmware, CPU backend sources, test cases, web source, and GitHub Actions workflow. The restored checkout adds binaries, model data, radio memories, the standalone console, CAD and verification results. No network is required to use those features. A Git-only checkout can build and run the motion tests. Use a restored checkout for model-dependent tests.
 
 ## Local C++ host

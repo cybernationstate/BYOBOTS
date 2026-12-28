@@ -32,7 +32,7 @@ def passed(path):
             raise RuntimeError("CTest evidence is incomplete")
         name = result.get("name")
         if not re.fullmatch(
-            "botchain_(consensus|quorum)|motion_[0-3]|ros_topic_loop|ground_articulation",
+            "botchain_(consensus|quorum)|motion_[0-3]|station_pgp|station_frames|ros_topic_loop|ground_articulation",
             name,
         ):
             raise RuntimeError("Unexpected test name")
@@ -54,6 +54,10 @@ files = [
 ]
 files += list((module / "src").glob("*.hpp")) + [module / "src/node.cpp"]
 files += list((module / "tests").glob("*.cpp")) + list((module / "tests").glob("*.py"))
+station = root / "singularity"
+files += [p for p in station.rglob("*") if p.is_file() and p.suffix in {
+    ".cpp", ".hpp", ".html", ".in", ".cmake", ".b64", ".py", ".sh"
+}]
 for product in ["Derby", "FoxyBot", "Riff-Deck"]:
     files.extend(
         root / product / name
@@ -84,7 +88,7 @@ report = {
     "sha256": {str(f.relative_to(root)): digest(f) for f in sorted(files)},
     "build_sha256": {
         name: digest(build / name)
-        for name in ["botchaind", "byobots", "botchain_test", "botchain_fleet"]
+        for name in ["botchaind", "byobots", "byobots-pgp", "station_frames_test", "station_pgp_test", "botchain_test", "botchain_fleet"]
     },
     "ctest_passed": passed(build / "tests.xml"),
     "scope": "Local build evidence only. Consult the corresponding CI run for multi-robot and transport results.",

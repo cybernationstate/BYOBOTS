@@ -1,5 +1,7 @@
 # FoxyBot
 
+**[The Singularity](../singularity/README.md)** · Launch the upgraded Linux host, pair with the console, then open **Tools → The Singularity → Create key pair**. The integrated RF-03 board is the first choice for encrypted messages. The separate Windows simulator and offline page have no station.
+
 **BYOBOTS™ · Build Your Own Bots**
 
 **A red panda with nine ringed tails** · 32 axes and 65 menu entries · R4
