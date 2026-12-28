@@ -19,3 +19,10 @@ proposal.bin
 vote.bin
 identity
 peer.crt
+
+# Private communication station state belongs outside source.
+*.skey
+*.sgbackup
+station.lock
+contacts.json
+received.json
