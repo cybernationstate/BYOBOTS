@@ -75,7 +75,7 @@ The validator has separate configuration. Its BX1 frames share the onboard reade
 | Voice note | Five-second microphone capture, 8 kHz mono, 8-bit samples. |
 | Video clip | Four seconds, 16 frames at 64 × 48, four frames per second. The embedded C++ WebAssembly module packs and unpacks RGB332 pixels. The camera clip is silent. |
 | Picture and slow-scan TV | 160 × 120 picture or 320 × 256 scan. The receiver can save a PNG or render a Martin M1 WAV locally at 96 kHz stereo, 24-bit. RF-03 carries encrypted digital image data. It does not key an analog audio transmitter. |
-| Assisted drafts | The radio menu accepts local model drafts or MCP proposals. The operator edits the draft, chooses a contact and decides whether to send it. Incoming text cannot issue motion, wallet or shell commands. |
+| Assisted drafts | The radio menu opens the private inbox and accepts local model drafts or MCP proposals. If a model reply is unavailable, it offers a labeled status template. The operator edits the draft, chooses a contact and decides whether to send it. Incoming text cannot issue motion, wallet or shell commands. |
 
 Allow minutes for pictures and clips over serial. Capture requires browser permissions. Closing the panel releases active capture devices.
 
@@ -130,4 +130,4 @@ CHROMIUM_PATH=/usr/bin/chromium python3 singularity/tests/mobile.py build/statio
 python3 singularity/tests/rfc9980.py build/station/station_pgp_test /path/to/rfc9980.txt
 ```
 
-The optional browser test needs Python Playwright and Chromium. It uses simulated capture devices. The last command accepts the [plain-text RFC](https://www.rfc-editor.org/rfc/rfc9980.txt) as a local fixture. It checks Appendix A.3's public certificate, detached signature, combiner with published intermediate values, session-key unwrap, protected data and embedded signature. It does not exercise decapsulation using the published secret key. Other profiles have local round-trip and negative tests only. See the [coverage inventory](COVERAGE.md).
+The optional browser test needs Python Playwright and Chromium. It uses simulated capture devices. The last command accepts the [plain-text RFC](https://www.rfc-editor.org/rfc/rfc9980.txt) as a local fixture. It checks Appendix A.3's public certificate, detached signature, combiner with published intermediate values, session-key unwrap, protected data and embedded signature. It does not exercise decapsulation using the published secret key. The script also verifies the public certificates and detached signatures from A.4 through A.7. All seven algorithm IDs have local round-trip and rejection tests. See the [coverage inventory](COVERAGE.md).
